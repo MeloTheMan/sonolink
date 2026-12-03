@@ -42,8 +42,13 @@ class GroupPolicy(private val myKeyTag: Int?) {        // null = no code
 }
 ```
 
-Ordering "better": more members; then older (`ageSec` larger); then lower session id. Groups with 2 or more members
-never move, which keeps the rule stable (two established groups in the same room stay separate; documented limit).
+Ordering "better" (initial choice): more members; then older (`ageSec` larger); then lower session id. The move of a
+lone phone (`recheck`) uses a ranking every phone knows exactly: more members, then lower session id. Beacon ages are
+rounded down to the second and heard 1 to 4 s late (channel access plus airtime), so two lone phones created about a
+second apart each saw the other as younger and both stayed forever (found by `GroupCoordinatorTest`); the id ranking
+guarantees that exactly one of two lone phones moves. Groups with 2 or more members never move, which keeps the rule
+stable (two established groups in the same room stay separate; documented limit). A session whose join failed is
+skipped until a newer beacon of it is heard (its `ageSec` changes).
 
 ## 4. Group coordinator (`domain/GroupCoordinator`)
 
@@ -83,7 +88,7 @@ and a snackbar. The collector is restarted when the group (session) changes.
   false); `write(text, sensitive)` sets the flag on API 33+ via `PersistableBundle` on the `ClipDescription`.
   Reads happen only on the button tap, while the activity has focus.
 - `MainScreen`: status card (searching animation, member names, lock icon when a code is set), large
-  "Share clipboard" button, estimate line, progress bar + Cancel, confirmation dialog, result snackbar, history
+  "Share clipboard" button, estimate (in the confirmation dialog, and next to the progress bar), progress bar + Cancel, confirmation dialog, result snackbar, history
   list (sender, relative time, text or masked text, Copy button).
 - `SettingsScreen`: device name, group code (password field, empty = none), "Replace my clipboard",
   "Share every copy" (optional task), sound profile. Changing name, code or profile stops the link, rebuilds it with

@@ -1,6 +1,9 @@
 package dev.sonolink.checkgames.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,7 +32,7 @@ import dev.sonolink.core.phy.Profile
 fun SettingsScreen(settings: Settings, onSave: (String, Profile) -> Unit, modifier: Modifier = Modifier) {
     var name by remember(settings) { mutableStateOf(settings.name) }
     var profile by remember(settings) { mutableStateOf(settings.profile) }
-    Column(modifier.fillMaxSize().padding(24.dp)) {
+    Column(modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(24.dp)) {
         Text("Settings", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(16.dp))
         OutlinedTextField(
@@ -54,7 +57,7 @@ fun SettingsScreen(settings: Settings, onSave: (String, Profile) -> Unit, modifi
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 8.dp),
         )
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(32.dp))
         Button(
             onClick = { onSave(name, profile) },
             modifier = Modifier.fillMaxWidth(0.7f).align(Alignment.CenterHorizontally),

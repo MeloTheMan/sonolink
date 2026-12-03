@@ -13,3 +13,6 @@
 2026-12-03T04:58:54+0100 sonolink-sdk 15/18, check-games 8/11, sonoclip 1/7 | next: C9. Replicated multiplayer game | device feedback open: 0
 2026-12-03T05:10:06+0100 sonolink-sdk 15/18, check-games 9/11, sonoclip 1/7 | next: C10. Multiplayer UI | device feedback open: 0
 2026-12-03T05:39:24+0100 sonolink-sdk 15/18, check-games 10/11, sonoclip 1/7 | next: K2. Clip message codec | device feedback open: 0
+2026-12-03T05:47:17+0100 sonolink-sdk 15/18, check-games 10/11, sonoclip 2/7 | next: K3. Group policy and coordinator | device feedback open: 0
+2026-12-03T05:55:19+0100 sonolink-sdk 15/18, check-games 10/11, sonoclip 3/7 | next: K4. Share and receive pipeline | device feedback open: 0
+2026-12-03T05:59:23+0100 sonolink-sdk 15/18, check-games 10/11, sonoclip 4/7 | next: K5. App UI and Android integration | device feedback open: 0

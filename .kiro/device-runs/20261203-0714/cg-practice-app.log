@@ -1,0 +1,161 @@
+--------- beginning of main
+12-03 08:16:04.306 I/link.checkgame(28764): Using CollectorTypeCC GC.
+12-03 08:16:04.317 E/USNET   (28764): USNET: appName: dev.sonolink.checkgames
+12-03 08:16:04.318 D/ProcessState(28764): Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-03 08:16:04.325 D/ActivityThread(28764): setConscryptValidator
+12-03 08:16:04.325 D/ActivityThread(28764): setConscryptValidator - put
+--------- beginning of system
+12-03 08:16:04.565 D/ActivityThread(28764): handleBindApplication()++ app=dev.sonolink.checkgames
+12-03 08:16:04.567 D/nativeloader(28764): Load libstats_jni.so using APEX ns com_android_os_statsd for caller /apex/com.android.os.statsd/javalib/framework-statsd.jar: ok
+12-03 08:16:04.568 D/CompatibilityChangeReporter(28764): Compat change id reported: 171979766; UID 10374; state: ENABLED
+12-03 08:16:04.593 D/nativeloader(28764): Configuring clns-4 for other apk /data/app/~~szVbIlwmKzogeyRVLpVFlA==/dev.sonolink.checkgames-CHks8M6VIZ7QFaKPW1OqoQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~szVbIlwmKzogeyRVLpVFlA==/dev.sonolink.checkgames-CHks8M6VIZ7QFaKPW1OqoQ==/lib/arm64:/data/app/~~szVbIlwmKzogeyRVLpVFlA==/dev.sonolink.checkgames-CHks8M6VIZ7QFaKPW1OqoQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/dev.sonolink.checkgames
+12-03 08:16:04.604 V/GraphicsEnvironment(28764): ANGLE Developer option for 'dev.sonolink.checkgames' set to: 'default'
+12-03 08:16:04.605 V/GraphicsEnvironment(28764): Neither updatable production driver nor prerelease driver is supported.
+12-03 08:16:04.607 D/LoadedApk(28764): LoadedApk::makeApplication() appContext.mOpPackageName=dev.sonolink.checkgames appContext.mBasePackageName=dev.sonolink.checkgames
+12-03 08:16:04.607 D/NetworkSecurityConfig(28764): No Network Security Config specified, using platform default
+12-03 08:16:04.614 D/NetworkSecurityConfig(28764): No Network Security Config specified, using platform default
+12-03 08:16:04.719 D/ActivityThread(28764): handleBindApplication() --
+12-03 08:16:04.730 D/OpenGLRenderer(28764): RenderThread::requireGlContext()
+12-03 08:16:04.754 D/hw-ProcessState(28764): Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-03 08:16:04.769 D/OpenGLRenderer(28764): RenderThread::setGrContext()
+12-03 08:16:04.826 I/DecorView(28764): [INFO] isPopOver=false, config=true
+12-03 08:16:04.826 I/DecorView(28764): updateCaptionType >> DecorView@da0d0e4[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+12-03 08:16:04.826 D/DecorView(28764): setCaptionType = 0, this = DecorView@da0d0e4[]
+12-03 08:16:04.833 I/DecorView(28764): getCurrentDensityDpi: from real metrics. densityDpi=280 msg=resources_loaded
+12-03 08:16:04.947 I/DecorView(28764): notifyKeepScreenOnChanged: keepScreenOn=false
+12-03 08:16:04.981 I/ViewRootImpl@f5cbc94[MainActivity](28764): setView = com.android.internal.policy.DecorView@da0d0e4 TM=true
+12-03 08:16:05.277 I/ViewRootImpl@f5cbc94[MainActivity](28764): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)0 dur=17 res=0x7 s={true 521341239296} ch=true fn=-1
+12-03 08:16:05.293 D/OpenGLRenderer(28764): eglCreateWindowSurface
+12-03 08:16:05.296 I/ViewRootImpl@f5cbc94[MainActivity](28764): [DP] dp(1) 1 android.view.ViewRootImpl.reportNextDraw:11420 android.view.ViewRootImpl.performTraversals:4193 android.view.ViewRootImpl.doTraversal:2919 
+12-03 08:16:05.297 I/Gralloc4(28764): mapper 4.x is not supported
+12-03 08:16:05.300 W/Gralloc3(28764): mapper 3.x is not supported
+12-03 08:16:05.303 I/gralloc (28764): Arm Module v1.0
+12-03 08:16:05.305 W/Gralloc4(28764): allocator 4.x is not supported
+12-03 08:16:05.305 W/Gralloc3(28764): allocator 3.x is not supported
+12-03 08:16:05.311 D/ViewRootImpl@f5cbc94[MainActivity](28764): Creating frameDrawingCallback nextDrawUseBlastSync=false reportNextDraw=true hasBlurUpdates=false
+12-03 08:16:05.311 D/ViewRootImpl@f5cbc94[MainActivity](28764): Creating frameCompleteCallback
+12-03 08:16:05.331 D/ViewRootImpl@f5cbc94[MainActivity](28764): Received frameDrawingCallback frameNum=1. Creating transactionCompleteCallback=false
+12-03 08:16:05.796 D/ViewRootImpl@f5cbc94[MainActivity](28764): Received frameCompleteCallback  lastAcquiredFrameNum=1 lastAttemptedDrawFrameNum=1
+12-03 08:16:05.800 I/ViewRootImpl@f5cbc94[MainActivity](28764): [DP] pdf(0) 1 android.view.ViewRootImpl.lambda$addFrameCompleteCallbackIfNeeded$3$ViewRootImpl:4995 android.view.ViewRootImpl$$ExternalSyntheticLambda16.run:6 android.os.Handler.handleCallback:938 
+12-03 08:16:05.800 I/ViewRootImpl@f5cbc94[MainActivity](28764): [DP] rdf()
+12-03 08:16:05.800 D/ViewRootImpl@f5cbc94[MainActivity](28764): reportDrawFinished (fn: -1) 
+12-03 08:16:05.806 I/Choreographer(28764): Skipped 44 frames!  The application may be doing too much work on its main thread.
+12-03 08:16:05.809 I/OpenGLRenderer(28764): Davey! duration=759ms; Flags=1, FrameTimelineVsyncId=100491043, IntendedVsync=2943713289603208, Vsync=2943713289603208, InputEventId=0, HandleInputStart=2943713291380169, AnimationStart=2943713291382323, PerformTraversalsStart=2943713291486631, DrawStart=2943713567261823, FrameDeadline=2943712907459438, FrameInterval=2943713291353285, FrameStartTime=16666666, SyncQueued=2943713581850900, SyncStart=2943713582020862, IssueDrawCommandsStart=2943713584450323, SwapBuffers=2943714045867438, FrameCompleted=2943714049211515, DequeueBufferDuration=49231, QueueBufferDuration=2191654, GpuCompleted=2943714047632592, SwapBuffersCompleted=2943714049211515, DisplayPresentTime=0, 
+12-03 08:16:05.812 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:16:05.813 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:16:05.824 I/ViewRootImpl@f5cbc94[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 1 1
+12-03 08:16:05.828 D/InputMethodManager(28764): startInputInner - Id : 0
+12-03 08:16:05.828 I/InputMethodManager(28764): startInputInner - mService.startInputOrWindowGainedFocus
+12-03 08:16:05.887 D/InputMethodManager(28764): startInputInner - Id : 0
+12-03 08:16:10.947 D/ProfileInstaller(28764): Installing profile for dev.sonolink.checkgames
+12-03 08:16:52.607 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:16:52.619 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:17:39.454 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:17:48.889 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:17:56.902 I/ViewRootImpl@f5cbc94[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 0 1
+12-03 08:17:57.767 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:17:57.769 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:17:58.301 I/ViewRootImpl@f5cbc94[MainActivity](28764): handleAppVisibility mAppVisible=true visible=false
+12-03 08:17:58.312 D/OpenGLRenderer(28764): setSurface called with nullptr
+12-03 08:17:58.312 D/OpenGLRenderer(28764): setSurface() destroyed EGLSurface
+12-03 08:17:58.312 D/OpenGLRenderer(28764): destroyEglSurface
+12-03 08:17:58.329 I/ViewRootImpl@f5cbc94[MainActivity](28764): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)8 dur=13 res=0x5 s={false 0} ch=true fn=5
+12-03 08:17:58.802 I/ViewRootImpl@f5cbc94[MainActivity](28764): stopped(true) old=false
+12-03 08:17:59.014 D/InputTransport(28764): Input channel destroyed: 'ClientS', fd=98
+12-03 08:18:04.447 I/ViewRootImpl@f5cbc94[MainActivity](28764): handleAppVisibility mAppVisible=false visible=true
+12-03 08:18:04.457 D/OpenGLRenderer(28764): setSurface called with nullptr
+12-03 08:18:04.522 I/ViewRootImpl@f5cbc94[MainActivity](28764): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)4 dur=62 res=0x1 s={false 0} ch=false fn=-1
+12-03 08:18:04.523 I/ViewRootImpl@f5cbc94[MainActivity](28764): stopped(false) old=true
+12-03 08:18:04.539 I/ViewRootImpl@f5cbc94[MainActivity](28764): stopped(false) old=false
+12-03 08:18:04.550 I/DecorView(28764): notifyKeepScreenOnChanged: keepScreenOn=false
+12-03 08:18:04.565 D/OpenGLRenderer(28764): setSurface called with nullptr
+12-03 08:18:04.602 I/ViewRootImpl@f5cbc94[MainActivity](28764): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)0 dur=32 res=0x7 s={true 521341239296} ch=true fn=-1
+12-03 08:18:04.604 I/ViewRootImpl@f5cbc94[MainActivity](28764): [DP] dp(1) 1 android.view.ViewRootImpl.reportNextDraw:11420 android.view.ViewRootImpl.performTraversals:4193 android.view.ViewRootImpl.doTraversal:2919 
+12-03 08:18:04.605 D/ViewRootImpl@f5cbc94[MainActivity](28764): Creating frameDrawingCallback nextDrawUseBlastSync=false reportNextDraw=true hasBlurUpdates=false
+12-03 08:18:04.605 D/ViewRootImpl@f5cbc94[MainActivity](28764): Creating frameCompleteCallback
+12-03 08:18:04.605 D/OpenGLRenderer(28764): eglCreateWindowSurface
+12-03 08:18:04.642 D/ViewRootImpl@f5cbc94[MainActivity](28764): Received frameDrawingCallback frameNum=1. Creating transactionCompleteCallback=false
+12-03 08:18:04.655 D/ViewRootImpl@f5cbc94[MainActivity](28764): Received frameCompleteCallback  lastAcquiredFrameNum=1 lastAttemptedDrawFrameNum=1
+12-03 08:18:04.656 I/ViewRootImpl@f5cbc94[MainActivity](28764): [DP] pdf(0) 1 android.view.ViewRootImpl.lambda$addFrameCompleteCallbackIfNeeded$3$ViewRootImpl:4995 android.view.ViewRootImpl$$ExternalSyntheticLambda16.run:6 android.os.Handler.handleCallback:938 
+12-03 08:18:04.656 I/ViewRootImpl@f5cbc94[MainActivity](28764): [DP] rdf()
+12-03 08:18:04.656 D/ViewRootImpl@f5cbc94[MainActivity](28764): reportDrawFinished (fn: -1) 
+12-03 08:18:04.657 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:18:04.659 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:18:04.678 I/ViewRootImpl@f5cbc94[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 1 1
+12-03 08:18:04.680 D/InputMethodManager(28764): startInputInner - Id : 0
+12-03 08:18:04.680 I/InputMethodManager(28764): startInputInner - mService.startInputOrWindowGainedFocus
+12-03 08:18:06.359 I/ViewRootImpl@f5cbc94[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 0 1
+12-03 08:18:50.018 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:18:50.020 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:18:50.024 I/ViewRootImpl@f5cbc94[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 1 1
+12-03 08:18:50.025 D/InputMethodManager(28764): startInputInner - Id : 0
+12-03 08:18:50.025 I/InputMethodManager(28764): startInputInner - mService.startInputOrWindowGainedFocus
+12-03 08:18:51.204 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme key 0
+12-03 08:18:51.211 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme key 1
+12-03 08:19:43.973 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:19:43.979 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:19:46.152 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:19:46.157 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:20:38.595 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:20:38.601 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:20:40.767 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:20:40.772 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:22:11.203 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:22:11.210 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:22:12.414 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:22:12.419 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:23:14.407 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:23:14.414 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:23:15.632 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:23:15.637 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:24:12.144 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:24:22.986 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:24:22.991 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:25:32.494 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:25:32.498 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:25:33.717 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:25:33.722 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:26:58.377 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:26:58.383 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:28:29.416 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:28:29.421 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:28:37.752 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:28:37.757 I/ViewRootImpl@f5cbc94[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:28:39.395 I/Dialog  (28764): mIsDeviceDefault = false, mIsSamsungBasicInteraction = false, isMetaDataInActivity = false
+12-03 08:28:39.400 I/DecorView(28764): [INFO] isPopOver=false, config=false
+12-03 08:28:39.401 I/DecorView(28764): updateCaptionType >> DecorView@b786069[], isFloating=true, isApplication=true, hasWindowControllerCallback=false, hasWindowDecorCaption=false
+12-03 08:28:39.401 D/DecorView(28764): setCaptionType = 0, this = DecorView@b786069[]
+12-03 08:28:39.442 I/ViewRootImpl@37b964c[MainActivity](28764): setView = com.android.internal.policy.DecorView@b786069 TM=true
+12-03 08:28:39.443 I/DecorView(28764): notifyKeepScreenOnChanged: keepScreenOn=false
+12-03 08:28:39.445 I/DecorView(28764): notifyKeepScreenOnChanged: keepScreenOn=false
+12-03 08:28:39.502 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:28:39.504 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:28:39.504 I/ViewRootImpl@37b964c[MainActivity](28764): Relayout returned: old=(0,68,720,1574) new=(115,653,605,989) req=(490,336)0 dur=14 res=0x7 s={true 521199058944} ch=true fn=-1
+12-03 08:28:39.506 D/OpenGLRenderer(28764): eglCreateWindowSurface
+12-03 08:28:39.517 I/ViewRootImpl@37b964c[MainActivity](28764): [DP] dp(1) 1 android.view.ViewRootImpl.reportNextDraw:11420 android.view.ViewRootImpl.performTraversals:4193 android.view.ViewRootImpl.doTraversal:2919 
+12-03 08:28:39.517 D/ViewRootImpl@37b964c[MainActivity](28764): Creating frameDrawingCallback nextDrawUseBlastSync=false reportNextDraw=true hasBlurUpdates=false
+12-03 08:28:39.517 D/ViewRootImpl@37b964c[MainActivity](28764): Creating frameCompleteCallback
+12-03 08:28:39.524 D/ViewRootImpl@37b964c[MainActivity](28764): Received frameDrawingCallback frameNum=1. Creating transactionCompleteCallback=false
+12-03 08:28:39.533 D/ViewRootImpl@37b964c[MainActivity](28764): Received frameCompleteCallback  lastAcquiredFrameNum=1 lastAttemptedDrawFrameNum=1
+12-03 08:28:39.536 I/ViewRootImpl@37b964c[MainActivity](28764): [DP] pdf(0) 1 android.view.ViewRootImpl.lambda$addFrameCompleteCallbackIfNeeded$3$ViewRootImpl:4995 android.view.ViewRootImpl$$ExternalSyntheticLambda16.run:6 android.os.Handler.handleCallback:938 
+12-03 08:28:39.536 I/ViewRootImpl@37b964c[MainActivity](28764): [DP] rdf()
+12-03 08:28:39.536 D/ViewRootImpl@37b964c[MainActivity](28764): reportDrawFinished (fn: -1) 
+12-03 08:28:39.540 I/DecorView(28764): notifyKeepScreenOnChanged: keepScreenOn=false
+12-03 08:28:39.540 I/DecorView(28764): notifyKeepScreenOnChanged: keepScreenOn=false
+12-03 08:28:39.563 I/ViewRootImpl@37b964c[MainActivity](28764): Relayout returned: old=(115,653,605,989) new=(115,653,605,989) req=(490,336)0 dur=14 res=0x1 s={true 521199058944} ch=false fn=2
+12-03 08:28:39.577 I/ViewRootImpl@f5cbc94[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 0 1
+12-03 08:28:39.579 I/ViewRootImpl@37b964c[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 1 1
+12-03 08:28:39.579 D/InputMethodManager(28764): startInputInner - Id : 0
+12-03 08:28:39.580 I/InputMethodManager(28764): startInputInner - mService.startInputOrWindowGainedFocus
+12-03 08:30:12.935 I/ViewRootImpl@37b964c[MainActivity](28764): ViewPostIme pointer 0
+12-03 08:30:12.941 I/ViewRootImpl@37b964c[MainActivity](28764): ViewPostIme pointer 1
+12-03 08:30:12.987 D/OpenGLRenderer(28764): setSurface called with nullptr
+12-03 08:30:12.987 D/OpenGLRenderer(28764): setSurface() destroyed EGLSurface
+12-03 08:30:12.987 D/OpenGLRenderer(28764): destroyEglSurface
+12-03 08:30:12.991 I/ViewRootImpl@37b964c[MainActivity](28764): dispatchDetachedFromWindow
+12-03 08:30:13.020 D/InputTransport(28764): Input channel destroyed: 'e87eed1', fd=103
+12-03 08:30:13.053 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:30:13.055 D/InsetsSourceConsumer(28764): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 08:30:13.056 I/ViewRootImpl@f5cbc94[MainActivity](28764): MSG_WINDOW_FOCUS_CHANGED 1 1
+12-03 08:30:13.059 D/InputMethodManager(28764): startInputInner - Id : 0
+12-03 08:30:13.060 I/InputMethodManager(28764): startInputInner - mService.startInputOrWindowGainedFocus

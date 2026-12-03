@@ -1,0 +1,9 @@
+--------- beginning of main
+12-03 08:41:25.942 D/SonoLink(28764): audio started, source=VOICE_RECOGNITION
+12-03 08:41:25.952 D/SonoLink(28764): session 0x97C4 created
+12-03 08:41:26.708 D/SonoLink(28764): beacon for 0x97C4
+12-03 08:41:27.516 D/SonoLink(28764): tx start len=27 airtime=1301ms
+12-03 08:41:28.985 D/SonoLink(28764): rx own frame dropped len=27
+12-03 08:41:35.739 D/SonoLink(28764): beacon for 0x97C4
+12-03 08:41:36.044 D/SonoLink(28764): tx start len=27 airtime=1301ms
+12-03 08:41:37.477 D/SonoLink(28764): rx own frame dropped len=27

@@ -1,0 +1,4 @@
+package: dev.sonolink.sonoclip
+uses-permission: name='android.permission.RECORD_AUDIO'
+permission: dev.sonolink.sonoclip.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='dev.sonolink.sonoclip.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

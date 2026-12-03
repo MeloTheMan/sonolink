@@ -28,7 +28,7 @@ that sharing needs no setup.
    the lowest session id), or create its own group if none is found.
 2. WHILE the phone is alone in its group THE app SHALL re-check the discovered groups every 5 s during the first
    minute and every 20 s after that, and SHALL move to a compatible group that has more members, or as many members
-   and is older.
+   and a lower session id (ages are too coarse to break ties between lone phones, see design §3).
 3. IF joining a group fails THEN THE app SHALL create or keep its own group and try again at the next re-check.
 4. THE app SHALL show the group status: looking for phones, alone, or the names of the other members.
 5. WHEN 3 phones open the app one after another, or at the same instant, in the frame-level simulator THE three SHALL
@@ -44,8 +44,10 @@ text.
 3. IF the phone is alone THEN THE app SHALL show "No other phone in the group" and send nothing.
 4. THE app SHALL refuse texts longer than 10,000 characters or larger than 2,048 bytes once encoded, with a message
    giving the limit.
-5. BEFORE sending THE app SHALL show the estimated duration given by the SDK for the size and number of recipients;
-   IF the estimate exceeds 60 s THEN THE app SHALL ask for confirmation first.
+5. THE app SHALL show the estimated duration given by the SDK for the size and number of recipients: IF the estimate
+   exceeds 60 s THEN THE app SHALL show it and ask for confirmation before sending; otherwise THE app SHALL show it
+   next to the progress bar as the sending starts (a clip is read only on the tap, so a short share needs no extra
+   step).
 6. WHILE sending THE app SHALL show a progress bar and a Cancel button; WHEN the user cancels THE sending SHALL stop.
 7. WHEN the sending ends THE app SHALL report "Sent to all" or the names of the phones that did not receive it.
 8. THE app SHALL compress the text with Deflate when this makes it smaller and mark the message as compressed.

@@ -1,0 +1,46 @@
+--------- beginning of main
+12-03 09:51:27.459 D/SonoLink( 4116): beacon for 0x4770
+12-03 09:51:27.912 D/SonoLink( 4116): tx start len=27 airtime=1301ms
+12-03 09:51:29.320 D/SonoLink( 4116): rx own frame dropped len=27
+12-03 09:51:34.958 D/SonoLink( 4116): left session 0x4770
+12-03 09:51:35.048 D/SonoLink( 4116): audio stopped
+12-03 09:51:35.165 D/SonoLink( 4116): audio started, source=VOICE_RECOGNITION
+12-03 09:51:41.913 D/SonoLink( 4116): session 0x92C6 created
+12-03 09:51:42.943 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:51:42.945 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:51:44.453 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:51:51.215 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:51:51.219 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:51:52.699 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:51:59.739 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:52:00.193 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:52:01.690 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:52:10.523 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:52:10.828 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:52:12.320 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:52:19.047 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:52:19.049 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:52:20.541 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:52:27.318 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:52:27.321 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:52:28.818 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:52:38.848 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:52:39.153 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:52:40.639 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:52:48.127 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:52:48.129 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:52:49.631 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:52:57.651 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:52:57.655 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:52:59.139 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:53:05.927 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:53:06.080 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:53:07.581 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:53:16.204 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:53:16.358 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:53:17.859 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:53:27.484 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:53:27.488 D/SonoLink( 4116): tx start len=29 airtime=1381ms
+12-03 09:53:28.993 D/SonoLink( 4116): rx own frame dropped len=29
+12-03 09:53:36.009 D/SonoLink( 4116): beacon for 0x92C6
+12-03 09:53:36.011 D/SonoLink( 4116): tx start len=29 airtime=1381ms

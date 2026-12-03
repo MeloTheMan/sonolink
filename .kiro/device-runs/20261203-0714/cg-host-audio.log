@@ -1,0 +1,38 @@
+--------- beginning of main
+12-03 08:31:04.014 D/SonoLink(28764): audio started, source=VOICE_RECOGNITION
+12-03 08:31:04.058 D/SonoLink(28764): session 0xCD87 created
+12-03 08:31:05.059 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:31:05.914 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:31:07.526 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:31:14.846 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:31:14.857 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:31:25.890 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:31:26.347 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:31:27.887 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:31:34.672 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:31:34.978 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:31:36.527 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:31:42.291 D/SonoLink(28764): rx sync peak with header CRC failure
+12-03 08:31:43.202 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:31:43.508 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:31:45.077 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:31:54.241 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:31:54.394 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:31:55.942 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:32:03.774 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:32:04.080 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:32:05.622 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:32:15.313 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:32:15.316 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:32:16.869 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:32:25.347 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:32:25.501 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:32:27.040 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:32:34.378 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:32:34.835 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:32:36.379 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:32:44.411 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:32:44.564 D/SonoLink(28764): tx start len=30 airtime=1421ms
+12-03 08:32:46.099 D/SonoLink(28764): rx own frame dropped len=30
+12-03 08:32:54.944 D/SonoLink(28764): beacon for 0xCD87
+12-03 08:32:55.400 D/SonoLink(28764): tx start len=30 airtime=1421ms
