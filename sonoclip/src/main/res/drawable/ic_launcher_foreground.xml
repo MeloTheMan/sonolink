@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A mint clipboard with two sound waves, centred in the 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/mint"
+        android:pathData="M38,34h8v-3h16v3h8a3,3 0,0 1,3 3v36a3,3 0,0 1,-3 3h-32a3,3 0,0 1,-3 -3v-36a3,3 0,0 1,3 -3z" />
+    <path
+        android:fillColor="@color/night"
+        android:pathData="M44,48h20v3h-20zM44,56h20v3h-20zM44,64h12v3h-12z" />
+</vector>

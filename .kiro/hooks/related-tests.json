@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "related-tests",
+      "description": "When a Kotlin source or test file is saved, print the Gradle command that runs its module's tests (or only the matching *Test class). Prints a reminder only and takes about a second, so it never stalls an agent. The builder's Stop gate runs the tests.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.kt$",
+      "action": { "type": "command", "command": "bash .kiro/hooks/scripts/related-tests.sh" },
+      "timeout": 10
+    }
+  ]
+}

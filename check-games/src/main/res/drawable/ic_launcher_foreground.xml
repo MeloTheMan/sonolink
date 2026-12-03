@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A white playing card with a pumpkin-orange spade, centred in the 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40,30h28a4,4 0,0 1,4 4v40a4,4 0,0 1,-4 4h-28a4,4 0,0 1,-4 -4v-40a4,4 0,0 1,4 -4z" />
+    <path
+        android:fillColor="@color/pumpkin"
+        android:pathData="M54,40c-6,8 -13,12 -13,18a6,6 0,0 0,11 3l-2,7h8l-2,-7a6,6 0,0 0,11 -3c0,-6 -7,-10 -13,-18z" />
+</vector>

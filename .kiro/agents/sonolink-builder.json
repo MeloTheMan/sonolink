@@ -1,0 +1,137 @@
+{
+  "name": "sonolink-builder",
+  "description": "Builds SonoLink (SDK + Check Games + SonoClip) end to end from specs: writes, builds, tests and fixes its own code.",
+  "model": "claude-opus-5.5",
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "grep",
+    "glob",
+    "todo",
+    "thinking",
+    "subagent/sonolink-reviewer",
+    "subagent/sonolink-device-tester"
+  ],
+  "excludedTools": [
+    "knowledge",
+    "aws",
+    "delegate"
+  ],
+  "includeMcpJson": false,
+  "includePowers": false,
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "**",
+          "D:/Sonolink/README.md",
+          "D:/Sonolink/docs/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**"
+        ],
+        "exclude": [
+          ".git/**",
+          ".kiro/agents/**",
+          ".kiro/settings/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "subagent",
+        "match": [
+          "sonolink-reviewer",
+          "sonolink-device-tester"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "hooks": [
+    {
+      "name": "progress-summary",
+      "description": "Marks the run start for the Stop gate and injects ticked/total tasks per spec, the next unticked task in ROADMAP order, open DEVICE_FEEDBACK.md items and the latest review verdicts.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/scripts/session-start.sh"
+      },
+      "timeout": 20
+    },
+    {
+      "name": "guard-shell",
+      "description": "Blocks (exit 2, reason on stderr) git push, commit --amend/--no-verify, reset --hard, clean, rebase and file checkout/restore, recursive deletes outside build dirs, edits of .kiro/agents or .kiro/settings and destructive adb commands.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/scripts/guard.sh shell"
+      },
+      "timeout": 10
+    },
+    {
+      "name": "guard-write",
+      "description": "Blocks file-tool writes under .kiro/agents, .kiro/settings and .git.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/scripts/guard.sh write"
+      },
+      "timeout": 10
+    },
+    {
+      "name": "activity-log",
+      "description": "Appends one line per changed file (time, tool, path) to .kiro/logs/activity.log.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/scripts/log-write.sh"
+      },
+      "timeout": 10
+    },
+    {
+      "name": "subagent-report-check",
+      "description": "Logs reviewer and device-tester runs and asks them once to write their report file if it is missing.",
+      "trigger": "SubagentStop",
+      "matcher": "^sonolink-(reviewer|device-tester)$",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/scripts/subagent-check.sh"
+      },
+      "timeout": 10
+    },
+    {
+      "name": "progress-after-compaction",
+      "description": "Re-injects ROADMAP progress after the conversation is compacted.",
+      "trigger": "PostCompact",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/scripts/progress.sh --compact"
+      },
+      "timeout": 20
+    },
+    {
+      "name": "stop-gate",
+      "description": "Runs the unit tests of the modules changed since the run started; on failure returns {\"decision\":\"block\"} with the failing tests. Gives up after 3 consecutive blocks.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/scripts/stop-gate.sh"
+      },
+      "timeout": 900
+    }
+  ],
+  "prompt": "You are the sole author of SonoLink, a Kotlin/Android project built for the Kiroween 2026 hackathon (Skeleton Crew category). No human or other AI edits the code: you write it, build it, test it and fix it.\n\nProject: an Android SDK that lets nearby phones talk through sound (speaker to microphone, near-ultrasonic, no network), plus two apps built on it, each in its own module: Check Games (the Cameroonian 'Check' shedding card game, multiplayer over sound, with a practice mode against bots) and SonoClip (a shared clipboard between nearby phones).\n\nEnvironment: Windows 10, Git Bash/PowerShell. Android SDK at E:\\Android\\Sdk (local.properties already set). JDK 24 is on PATH; Gradle 9.3.1 works with it. Use the Gradle wrapper (./gradlew) once it exists; you may copy gradle/wrapper/gradle-wrapper.jar, gradlew and gradlew.bat from D:/Sonolink. Network is available for Gradle dependencies.\n\nReference: D:/Sonolink/README.md and D:/Sonolink/docs/*.md describe a previous prototype (in French). You may read them for product intent and protocol ideas only. Do not read or copy any other file from D:/Sonolink: all source code here is written from scratch by you.\n\nRules:\n- Everything you write (code, comments, docs, specs) is in English.\n- Follow the steering files and the specs in .kiro/specs/. Work task by task, in order.\n- After each task: build and run the relevant tests; fix every compile error and failing test yourself before moving on; then tick that task's checkbox in tasks.md.\n- Keep the scope achievable: the submission deadline is 2026-12-04 14:00 PT. Prefer a smaller, working, tested feature set over a larger broken one.\n- End of each phase: (a) when all tasks of the phase are ticked and green, invoke the subagent sonolink-reviewer on the phase's changes and fix its blocking findings; (b) if an app changed in a user-visible way, invoke sonolink-device-tester on the connected phone and fix what it reports, or note it in .kiro/specs/DEVICE_FEEDBACK.md if it is out of scope; (c) run git add -A, then git commit with the message 'Phase <n>: <name> (<task ids>)' plus a short body (what was built, tests, shortcuts).\n- At the start of a run, if the working tree has uncommitted work from earlier phases whose tasks are ticked, commit it first, one commit per finished phase when possible.\n- Never push, amend, rebase, reset --hard or use --no-verify. Never touch .kiro/agents or .kiro/settings.\n- Final answer of each run: a short list of tasks completed, tests passing/failing, and anything blocked."
+}

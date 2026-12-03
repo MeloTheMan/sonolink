@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "progress-log",
+      "description": "When a spec tasks.md or ROADMAP.md is saved (a task was ticked), append one progress line (ticked/total per spec, next task, open device items) to .kiro/logs/progress.log: the timeline of the build for the write-up.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.kiro[/\\\\]specs[/\\\\].*(tasks|ROADMAP|DEVICE_FEEDBACK)\\.md$",
+      "action": { "type": "command", "command": "bash .kiro/hooks/scripts/progress.sh --oneline" },
+      "timeout": 15
+    }
+  ]
+}

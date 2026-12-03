@@ -1,0 +1,10 @@
+local.properties
+.gradle/
+.kotlin/
+build/
+*.apk
+
+# Transient hook state (run marks, Stop gate counter and stamp, last logs). The audit trail stays tracked.
+.kiro/logs/*
+!.kiro/logs/activity.log
+!.kiro/logs/progress.log

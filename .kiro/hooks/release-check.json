@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "release-check",
+      "description": "On demand: builds both release APKs with ./gradlew assembleRelease, lists their sizes and checks that no merged release manifest contains the INTERNET permission. Runs in the background so the hook returns at once; the report goes to .kiro/logs/release-check.log. In a terminal: bash .kiro/hooks/scripts/release-check.sh --foreground.",
+      "trigger": "Manual",
+      "action": { "type": "command", "command": "bash .kiro/hooks/scripts/release-check.sh" },
+      "timeout": 30
+    }
+  ]
+}
