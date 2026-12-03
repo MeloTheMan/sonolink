@@ -80,6 +80,12 @@ SonoLinkAndroid.dispose(link)                     // stops audio and releases th
 the app goes to the background and resumes when it comes back. `link.estimateSendMs(bytes, recipients)` gives the
 expected duration of a send, so apps can warn before long transfers.
 
+A session can be protected with a group code: `SessionOptions(name, passphrase = "kitchen")` on the creator and
+`link.joinSession(info, "kitchen")` on the others. Its messages, member lists and joins are then encrypted
+(AES-128-CTR) and authenticated (truncated HMAC-SHA256); `info.protected` and `info.keyTag` tell a joiner whether
+its code matches before it transmits. `SonoLinkAndroid.soundCheck(context)` plays one frame per profile and reports
+which profiles the phone decodes from its own speaker (run it while no link is running).
+
 Tests of code built on the SDK use `SimulatedRoom` (in `dev.sonolink.core.sim`) inside `runTest`:
 
 ```kotlin
@@ -99,16 +105,20 @@ a move reaches the other phones in about 5 s (2 phones) to 7 s (3 phones). How t
 
 **SonoClip.** Open the app on two or more phones; within about a minute they form one group. Copy a text, tap
 "Share clipboard": the text goes to the clipboard of the other phones (or only into their history, if they choose
-so). Long texts show an estimated duration and ask first; texts marked sensitive by Android ask first too. Clipboard
-contents are never written to disk or to the log.
+so). Long texts show an estimated duration and ask first; texts marked sensitive by Android ask first, unless the
+group uses a code. A group code in Settings makes the group private and encrypted: only phones with the same code
+join it. "Share every copy" sends each new text you copy while SonoClip is open (or copied elsewhere, when you come
+back to SonoClip), except sensitive texts and texts that would take a minute or more. Clipboard contents are never
+written to disk or to the log.
 
 ## Limits
 
 - Sound is slow: about 200 bit/s on air, about 15 bytes/s of payload for long texts, about 1 s for a short frame.
 - Range is a table, not a room; phones must hear each other directly (no relaying).
 - The microphone runs only while an app is in the foreground.
-- No encryption in this build: anyone in earshot with a compatible receiver can read the messages. The group-code
-  design (PBKDF2, AES-CTR, HMAC) is in `docs/PROTOCOL.md` §6 but was cut for time.
+- Without a group code, anyone in earshot with a compatible receiver can read the messages (Check Games tables have
+  no code). With a code, headers and beacons stay in clear and weak codes can be guessed offline from the beacon key
+  tag (`docs/PROTOCOL.md` §6).
 - Check Games is not cheat-proof: hands are computed on every phone and only hidden by the UI.
 - Some phones roll off above 19 kHz; switch both phones to the Audible profile (about 5 kHz) in Settings if frames
   do not get through.

@@ -24,6 +24,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.sonolink.sonoclip.domain.GroupStatus
@@ -110,6 +112,12 @@ private fun StatusCard(status: GroupStatus) {
             if (ClipPresenter.searching(status)) {
                 CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.size(12.dp))
+            }
+            if (ClipPresenter.locked(status)) {
+                Text(
+                    "\uD83D\uDD12",
+                    modifier = Modifier.padding(end = 8.dp).semantics { contentDescription = "Group code set" },
+                )
             }
             Text(ClipPresenter.statusText(status), style = MaterialTheme.typography.bodyLarge)
         }

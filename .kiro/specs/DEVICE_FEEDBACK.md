@@ -1,5 +1,48 @@
 # Device feedback
 
+## Run 2026-12-03 12:47 UTC: Galaxy A21s, Android 12, SonoClip release APK (phase 7: group code, "Share every copy")
+Check Games not tested (not changed in a user-visible way). Phone unlocked, installed with `-r -g` from
+`sonoclip/build/outputs/apk/release/sonoclip-release.apk` (1,317,783 bytes, versionName 1.0, copy in the run folder). The file's
+timestamp is 2026-12-03 13:24:31 local, not 12:46 as in the request, and the package's `lastUpdateTime` was already 13:27 before
+my install, so the build on the phone and the APK on disk match the newer file. Cold start 892 ms. Audio source
+`VOICE_RECOGNITION`, profile `ULTRASONIC_ROBUST`. Media volume not touched. Run folder: `.kiro/device-runs/20261203-1247/`.
+
+Setup note: when I first opened Settings, "Share every copy" was already ON (leftover from an earlier session on this phone,
+`sc-02b-settings-before-clear.png`). To test the default I ran `pm clear dev.sonolink.sonoclip` and re-granted the microphone.
+The fresh install shows the switch OFF (`sc-03-settings-fresh.png`). The name was reset to a random one (Phone815) and set back
+to Phone842 at the end.
+
+| Check | Result | Evidence |
+|---|---|---|
+| 1 Settings order: name ("Name of this phone"), "Group code (optional)" (EditText `password=true`, typed characters show as dots), supporting text "Phones with the same code form a private, encrypted group. Leave empty for an open group.", "Replace my clipboard" (on) with "Received texts are ready to paste.", "Share every copy" (off by default) with its description "While SonoClip is open, each new text you copy is sent to the group without asking. Sensitive texts and texts that take a minute or more are not.", "Sound" (Ultrasonic / Audible), explanatory paragraph, Save | PASS | sc-03-settings-fresh.png, sc-02-ui.xml |
+| 1b Keyboard open (`mInputShown=true`): the screen scrolls and Save is on screen above the keyboard at [138,656][583,726] after two swipes; tapping it saves | PASS | sc-04-code-typed-keyboard.png, sc-05-keyboard-scrolled.png, sc-05-ui.xml |
+| 2a Code "kitchen" typed, Save: logcat `left session 0x2F4C`, `audio stopped` (+0.11 s), `audio started` (+0.44 s), then `session 0xF132 created` 8.8 s after the start. After 2 s the status is "Looking for phones nearby…"; after 11 s it reads "No other phone with your group code yet. Open SonoClip with the same code on a phone nearby." with a lock glyph, node content-desc "Group code set" | PASS | sc-save-code.log, sc-06-after-save-2s.png, sc-07-after-save-11s.png, sc-07-ui.xml |
+| 2b Reopen Settings: Group code field shows seven dots (`password=true`, text empty in the dump) | PASS | sc-08-settings-reopen.png, sc-08-ui.xml |
+| 2c "kitchen" does not appear in logcat: 0 hits in the full logcat snapshot taken after Save (11,860 lines), the app-pid log and the SonoLink/Audio log. Limit: my own `logcat -c` before tapping Save removed the lines from the typing phase (13:50 to 13:53), so those were not searched. The Save and session creation lines were | PASS (partial coverage, see left) | sc-logcat-all.log was deleted after the grep (large); sc-app.log, sc-audio.log, sc-save-code.log |
+| 3 Code cleared (field empty), Save: `left session 0xF132`, `audio stopped`, `audio started`, `session 0x4B98 created`; status "No other phone yet. Open SonoClip on a phone nearby." with no lock node and no "Group code set" description | PASS | sc-09-code-cleared.png, sc-10-code-cleared-main.png, sc-10-ui.xml, sc-clear-code.log |
+| 4a "Share every copy" on, Save: no `left session`, no `audio stopped/started`, same session 0x4B98 keeps beaconing (`beacon for 0x4B98`, `tx start`, `rx own frame dropped`); status unchanged | PASS | sc-11-share-every-on.png, sc-12-after-save-share-on.png, sc-share-on.log |
+| 4b Text copied in another app (Settings search field: typed `copytestzzz`, long-press, Copiar), then SonoClip brought to front: no send attempt, no new log line besides beacons, no crash, status unchanged. Tap "Share clipboard": snackbar "No other phone in the group" | PASS (see limit below) | sc-14-selected-copied.png (first try failed, the key combination typed a letter instead of selecting), sc-17-select.png, sc-18-back-after-copy.png, sc-share-on-return2.log, sc-19-share-tap.png, sc-19-ui.xml |
+| 5 Home: `audio stopped` 0.9 s after the key (14:11:52.8), `rec stop ... pack:dev.sonolink.sonoclip` in `dumpsys audio` at 14:11:52.798. Return by launch command: `audio started, source=VOICE_RECOGNITION, profile=ULTRASONIC_ROBUST` 0.15 s later (14:11:57.335), same session 0x4B98 | PASS | sc-bg.log, sc-fg.log, sc-audio-bg.txt, sc-20-home.png |
+| 6 Crash buffer 0 bytes, 0 `FATAL EXCEPTION` / `AndroidRuntime` / `ANR in` lines for the app. `dumpsys package` INTERNET count 0; aapt2: only RECORD_AUDIO plus the AndroidX dynamic-receiver permission | PASS | sc-crash.log, sc-app.log, apk-permissions.txt |
+| Restore: no code, Share every copy off, Replace on, Ultrasonic, name Phone842. Save triggered one more `left session 0x4B98` / new session 0x9D2C (name change) | PASS | sc-24-switch-off.png, sc-25-final-settings.png, sc-restore.log |
+| K9 Two phones, same code form a private group, third phone without code stays apart | NOT RUN (needs two or three phones) | |
+| K10 Share in the coded group; sensitive text sent without confirmation; phone without code receives nothing | NOT RUN (needs two or three phones) | |
+| K11 "Share every copy" on: copy in another app and return, other phone receives it; returning again sends nothing | NOT RUN (needs another phone) | |
+| K12 With "Share every copy" on, tap Copy on a history entry: nothing sent (own write) | NOT RUN (needs another phone and a received history entry) | |
+
+Counts: 11 PASS, 0 FAIL, 4 NOT RUN.
+
+Limits and observations (no item):
+- 4b: I could not confirm that the system clipboard held `copytestzzz` when SonoClip came back. The toolbar showed "Copiar" and I tapped it, but I did not paste the result anywhere. A phone alone sends nothing either way, so this run shows "no crash and no send", not "a new copy was detected and skipped". The real test is K11 on two phones.
+- Beacon size is the same with and without a group code (`tx start len=29` in all three states, name Phone815 or Phone842). The code adds no bytes to the beacon. Fine if beacons are not encrypted by design; I note it because the settings text says the group is "encrypted".
+- `dumpsys audio` right after the return did not list a new `rec start` line (the last entry was the `rec stop` from Home). The log line `audio started` appears 0.15 s after the return, so I take it that the dump was cached. In the earlier test at 14:02 the recorder showed `rec start` at 14:02:32.626 after the same return. No action.
+- Two `rx sync peak with header CRC failure` lines in about 90 s of idle at the end (14:22:25, 14:22:40), the same background noise seen in the 07:14 run. No foreign frame delivered.
+- The "Looking for phones nearby…" state shows for about 8.8 s after every Save that rebuilds the link (matches the "about 8 s" in the request).
+
+### Open items
+No new items. DF-1 below was rechecked for SonoClip in this run.
+
+
 ## Run 2026-12-03 10:01 UTC: Galaxy A21s, Android 12, Check Games release APK (built 11:00 local, installed 11:01 local)
 Phase 6 recheck of Check Games only (SonoClip not touched). Phone unlocked, media volume 15 of 15 (not touched). APK size
 1,350,599 bytes, versionName 1.0, installed with `-r -g`. Cold start (`am start -W`) 1126 ms. Audio source `VOICE_RECOGNITION`.
@@ -79,7 +122,7 @@ Other observations (no item):
 - Compose card nodes expose only the rank in `uiautomator` (suit glyph is not exposed), and the CHECK switch in Check Games has bounds [0,0][0,0] in the dump while it is visible (see DF-2).
 
 ### Open items
-- [x] DF-1 (check-games, minor) FIXED 2026-12-03 (phase 5): both Settings screens now scroll and pad for the keyboard (`imePadding` + `verticalScroll`); Verified on device 2026-12-03 (run 10:01 UTC, see check 7) for Check Games. The SonoClip Settings screen shares the layout code but was not rechecked in this run (SonoClip not in scope). In Settings the soft keyboard covers the Save button and the screen does not scroll or resize, so after editing the name the user must press Back to close the keyboard before Save is reachable. Same layout in SonoClip Settings (DF-1 covers both). Repro: Settings, tap the name field, look for Save. Evidence: cg-18-after-save.png, sc-11-copied.png.
+- [x] DF-1 (check-games, minor) FIXED 2026-12-03 (phase 5): both Settings screens now scroll and pad for the keyboard (`imePadding` + `verticalScroll`); Verified on device 2026-12-03 (run 10:01 UTC, see check 7) for Check Games. The SonoClip Settings screen shares the layout code but was not rechecked in this run (SonoClip not in scope). Verified on device 2026-12-03 for SonoClip (run 12:47 UTC, check 1b): with the keyboard open the screen scrolls and Save stays reachable. In Settings the soft keyboard covers the Save button and the screen does not scroll or resize, so after editing the name the user must press Back to close the keyboard before Save is reachable. Same layout in SonoClip Settings (DF-1 covers both). Repro: Settings, tap the name field, look for Save. Evidence: cg-18-after-save.png, sc-11-copied.png.
 - [x] DF-2 (check-games, minor) FIXED 2026-12-03 (phase 6): cards carry a merged `contentDescription` ("7 of hearts", "…, selected 1") and the CHECK column is one `toggleable` node with role Switch and description "Announce CHECK"; Verified on device 2026-12-03 (run 10:01 UTC, see check 6). Accessibility: card suits and the CHECK switch have no `contentDescription` (TalkBack reads "7" instead of "7 of hearts"; the switch node reports empty bounds). Repro: practice game, run `uiautomator dump`. Evidence: cg-04-ui.xml, cg-06-ui.xml.
 - [x] DF-3 (check-games, minor) FIXED 2026-12-03 (phase 6): `audio started, source=..., profile=ULTRASONIC_ROBUST|AUDIBLE_ROBUST`; Verified on device 2026-12-03 (run 10:01 UTC, see check 5). The `SonoLink` log does not print the active profile (ultrasonic or audible) at `audio started`, so a device log cannot show that the Audible choice reached the radio (only the shorter beacon length proves the name change). Repro: choose Audible, host, read logcat. Evidence: cg-host-audible.log.
 

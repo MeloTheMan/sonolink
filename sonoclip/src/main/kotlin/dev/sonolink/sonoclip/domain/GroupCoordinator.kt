@@ -4,6 +4,7 @@ import dev.sonolink.core.api.JoinResult
 import dev.sonolink.core.api.Session
 import dev.sonolink.core.api.SessionOptions
 import dev.sonolink.core.api.SonoLink
+import dev.sonolink.core.security.PassphraseCipher
 import dev.sonolink.core.util.Clock
 import dev.sonolink.core.util.SessionId
 import kotlinx.coroutines.CancellationException
@@ -26,8 +27,8 @@ sealed interface GroupStatus {
     /** Not in a group yet: listening for phones nearby. */
     data object Looking : GroupStatus
 
-    /** In an own group with nobody else. */
-    data class Alone(val groupName: String) : GroupStatus
+    /** In an own group with nobody else; [protected] when it uses a group code. */
+    data class Alone(val groupName: String, val protected: Boolean = false) : GroupStatus
 
     /** In a group with [otherNames]. */
     data class InGroup(val otherNames: List<String>, val protected: Boolean) : GroupStatus
@@ -38,18 +39,22 @@ sealed interface GroupStatus {
  * alone re-checks for a better group. Runs between [start] (app in the foreground) and [stop] (background);
  * the [link] must be started by the owner.
  *
+ * @param passphrase group code (null or empty: none). With a code, the phone only joins groups whose key tag
+ *   matches and creates protected groups; without one it ignores protected groups (K-R5.1-5.2).
+ * @param policy group decisions, by default for the key tag of [passphrase].
  * @param groupName name of a group this phone creates (the device name).
- * @param passphrase group code of created groups (null: open group).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class GroupCoordinator(
     private val link: SonoLink,
     private val scope: CoroutineScope,
     private val clock: Clock,
-    private val policy: GroupPolicy = GroupPolicy(myKeyTag = null),
+    passphrase: String? = null,
+    private val policy: GroupPolicy = GroupPolicy(keyTagOf(passphrase, link.config.appTag)),
     private val groupName: String = link.config.deviceName,
-    private val passphrase: String? = null,
 ) {
+    private val passphrase: String? = passphrase?.takeIf { it.isNotEmpty() }
+
     private var job: Job? = null
 
     /** Sessions whose join failed, with the age of the beacon they were joined from (skipped until a newer one). */
@@ -63,7 +68,11 @@ class GroupCoordinator(
             } else {
                 combine(s.members, s.info) { members, info ->
                     val others = members.filter { it.address != s.self.address }.map { it.name }
-                    if (others.isEmpty()) GroupStatus.Alone(info.name) else GroupStatus.InGroup(others, info.protected)
+                    if (others.isEmpty()) {
+                        GroupStatus.Alone(info.name, info.protected)
+                    } else {
+                        GroupStatus.InGroup(others, info.protected)
+                    }
                 }
             }
         }
@@ -162,6 +171,10 @@ class GroupCoordinator(
 
     /** Constants of design §4. */
     companion object {
+        /** Key tag of group code [code] in app [appTag], or null without a code. */
+        fun keyTagOf(code: String?, appTag: Int): Int? =
+            code?.takeIf { it.isNotEmpty() }?.let { PassphraseCipher(it, appTag).keyTag }
+
         /** Group capacity. */
         const val CAPACITY: Int = 8
 

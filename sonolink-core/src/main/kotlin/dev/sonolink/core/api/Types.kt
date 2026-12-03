@@ -32,12 +32,17 @@ public data class SonoLinkConfig(
  *
  * @property name session name shown in discovery (at most 16 UTF-8 bytes are sent).
  * @property capacity maximum number of members, creator included (2..8).
- * @property passphrase optional group code; not supported by this build (must be null).
+ * @property passphrase optional group code; when set (not empty) the session is protected: its packets are
+ *   encrypted and authenticated with a key derived from the code, and only devices with the same code can join.
  */
 public data class SessionOptions(val name: String, val capacity: Int = 8, val passphrase: String? = null) {
     init {
         require(capacity in 2..MAX_CAPACITY) { "capacity must be in 2..$MAX_CAPACITY: $capacity" }
     }
+
+    /** Never prints the passphrase. */
+    override fun toString(): String =
+        "SessionOptions(name=$name, capacity=$capacity, protected=${!passphrase.isNullOrEmpty()})"
 
     /** Limits. */
     public companion object {
@@ -109,7 +114,10 @@ public enum class JoinFailure {
     /** The session is closed to new members. */
     CLOSED,
 
-    /** The passphrase does not match the session (or protected sessions are not supported by this build). */
+    /**
+     * The passphrase does not match the beacon key tag, a protected session was joined without one, or an
+     * unprotected session was joined with one. A wrong code whose key tag happens to match ends in [TIMEOUT].
+     */
     WRONG_PASSPHRASE,
 }
 

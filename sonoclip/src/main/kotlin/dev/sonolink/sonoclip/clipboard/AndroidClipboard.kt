@@ -41,6 +41,22 @@ class AndroidClipboard(context: Context) {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false) == true
 
+    private var listener: ClipboardManager.OnPrimaryClipChangedListener? = null
+
+    /** Calls [onChange] on every primary-clip change until [stopListening] (register only while resumed). */
+    fun listen(onChange: () -> Unit) {
+        stopListening()
+        val l = ClipboardManager.OnPrimaryClipChangedListener { onChange() }
+        listener = l
+        manager?.addPrimaryClipChangedListener(l)
+    }
+
+    /** Removes the listener of [listen]. */
+    fun stopListening() {
+        listener?.let { manager?.removePrimaryClipChangedListener(it) }
+        listener = null
+    }
+
     private companion object {
         const val LABEL = "SonoClip"
     }

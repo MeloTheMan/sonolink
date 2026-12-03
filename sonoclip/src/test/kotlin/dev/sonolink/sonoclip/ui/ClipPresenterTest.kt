@@ -1,6 +1,7 @@
 package dev.sonolink.sonoclip.ui
 
 import dev.sonolink.core.phy.Profile
+import dev.sonolink.sonoclip.domain.AutoSkip
 import dev.sonolink.sonoclip.domain.ClipCodec
 import dev.sonolink.sonoclip.domain.ConfirmReason
 import dev.sonolink.sonoclip.domain.GroupStatus
@@ -72,5 +73,37 @@ class ClipPresenterTest {
         assertFalse(s.needsNewLink(s.copy(replaceClipboard = false)))
         assertTrue(s.needsNewLink(s.copy(name = "Bruno")))
         assertTrue(s.needsNewLink(s.copy(profile = Profile.AUDIBLE_ROBUST)))
+        assertTrue(s.needsNewLink(s.copy(groupCode = "kitchen")))
+        assertFalse(s.hasCode)
+        assertTrue(s.copy(groupCode = "kitchen").hasCode)
+        assertFalse("kitchen" in s.copy(groupCode = "kitchen").toString(), "code printed")
+        assertEquals("abc", ClipSettings.cleanCode("  abc "))
+        assertEquals("", ClipSettings.cleanCode("   "))
+        assertEquals(ClipSettings.MAX_CODE_LENGTH, ClipSettings.cleanCode("y".repeat(50)).length)
+    }
+
+    @Test
+    fun protectedGroupTexts() {
+        val alone = GroupStatus.Alone("Ana", protected = true)
+        assertTrue(ClipPresenter.statusText(alone).contains("group code"))
+        assertTrue(ClipPresenter.locked(alone))
+        assertFalse(ClipPresenter.locked(GroupStatus.Alone("Ana")))
+        assertFalse(ClipPresenter.locked(GroupStatus.Looking))
+        val group = GroupStatus.InGroup(listOf("Bruno"), protected = true)
+        assertEquals("In a private group with Bruno", ClipPresenter.statusText(group))
+        assertTrue(ClipPresenter.locked(group))
+    }
+
+    @Test
+    fun autoShareTexts() {
+        assertTrue(ClipPresenter.autoSkipText(AutoSkip.SENSITIVE)!!.contains("Share clipboard"))
+        assertTrue(ClipPresenter.autoSkipText(AutoSkip.TOO_LONG)!!.contains("minute"))
+        for (silent in listOf(AutoSkip.DISABLED, AutoSkip.BASELINE, AutoSkip.EMPTY, AutoSkip.ALREADY_SEEN,
+            AutoSkip.OWN_WRITE, AutoSkip.REFUSED)) {
+            assertNull(ClipPresenter.autoSkipText(silent), "$silent")
+        }
+        val s = ClipSettings("Ana", profile = Profile.ULTRASONIC_ROBUST)
+        assertFalse(s.shareEveryCopy, "off by default")
+        assertFalse(s.needsNewLink(s.copy(shareEveryCopy = true)), "auto-share keeps the group")
     }
 }

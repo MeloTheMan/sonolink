@@ -1,0 +1,113 @@
+--------- beginning of main
+12-03 14:20:55.572 I/ViewRootImpl@2562c83[MainActivity](16095): ViewPostIme pointer 0
+12-03 14:20:55.576 I/ViewRootImpl@2562c83[MainActivity](16095): ViewPostIme pointer 1
+12-03 14:20:55.584 D/SonoLink(16095): left session 0x4B98
+12-03 14:20:55.639 I/IMM_LC  (16095): notifyImeHidden
+12-03 14:20:55.644 D/InsetsSourceConsumer(16095): setRequestedVisible: visible=false, type=19, host=dev.sonolink.sonoclip/dev.sonolink.sonoclip.MainActivity, from=android.view.InsetsSourceConsumer.hide:253 android.view.ImeInsetsSourceConsumer.hide:68 android.view.ImeInsetsSourceConsumer.hide:74 android.view.InsetsController.hideDirectly:1473 android.view.InsetsController.controlAnimationUnchecked:1139 android.view.InsetsController.applyAnimation:1456 android.view.InsetsController.applyAnimation:1437 android.view.InsetsController.hide:1006 android.view.InsetsController.hide:981 a1.B:1 
+12-03 14:20:55.645 D/InputMethodManager(16095): startInputInner - Id : 0
+12-03 14:20:55.645 I/InputMethodManager(16095): startInputInner - mService.startInputOrWindowGainedFocus
+12-03 14:20:55.727 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@4751bd fN = 9731 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.727 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:55.735 D/InsetsSourceConsumer(16095): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.sonoclip/dev.sonolink.sonoclip.MainActivity
+12-03 14:20:55.736 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@be24f03 fN = 9732 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.736 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:55.741 D/SonoLink(16095): audio stopped
+12-03 14:20:55.742 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@2c0be80 fN = 9733 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.742 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:55.906 D/SonoLink(16095): audio started, source=VOICE_RECOGNITION, profile=ULTRASONIC_ROBUST
+12-03 14:20:55.917 W/IInputConnectionWrapper(16095): requestCursorAnchorInfo on inactive InputConnection
+12-03 14:20:55.918 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@9b0d85f fN = 9734 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.918 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:55.934 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@ab342ac fN = 9735 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.935 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:55.955 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@9abfb75 fN = 9736 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.955 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:55.968 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@655e70a fN = 9737 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.968 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:55.983 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@ab49b7b fN = 9738 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:55.984 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:56.002 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@267dd98 fN = 9739 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:56.002 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:20:56.015 I/IMM_LC  (16095): notifyImeHidden
+12-03 14:20:56.021 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: t = android.view.SurfaceControl$Transaction@74dd9f1 fN = 9740 android.view.SyncRtSurfaceTransactionApplier.applyTransaction:94 android.view.SyncRtSurfaceTransactionApplier.lambda$scheduleApply$0$SyncRtSurfaceTransactionApplier:71 android.view.SyncRtSurfaceTransactionApplier$$ExternalSyntheticLambda0.onFrameDraw:4 
+12-03 14:20:56.021 I/ViewRootImpl@2562c83[MainActivity](16095): mWNT: merge t to BBQ
+12-03 14:21:03.181 D/InputTransport(16095): Input channel destroyed: 'ClientS', fd=88
+12-03 14:21:04.800 D/SonoLink(16095): session 0x9D2C created
+12-03 14:21:05.435 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:05.587 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:05.590 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:05.998 I/ViewRootImpl@2562c83[MainActivity](16095): ViewPostIme pointer 0
+12-03 14:21:06.002 I/ViewRootImpl@2562c83[MainActivity](16095): ViewPostIme pointer 1
+12-03 14:21:07.084 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:17.467 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:17.771 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:17.776 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:19.285 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:26.743 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:26.896 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:26.901 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:28.410 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:38.773 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:39.077 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:39.083 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:40.600 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:48.551 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:49.005 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:49.009 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:50.516 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:58.827 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:59.281 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:59.284 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:00.785 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:09.105 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:09.409 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:09.413 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:10.903 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:20.136 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:20.290 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:20.295 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:21.799 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:25.682 D/SonoLink(16095): rx sync peak with header CRC failure
+12-03 14:22:28.909 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:29.364 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:29.369 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:30.865 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:38.435 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:38.437 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:38.443 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:39.959 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:40.696 D/SonoLink(16095): rx sync peak with header CRC failure
+12-03 14:22:50.218 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:50.523 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:50.528 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:52.035 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:59.242 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:59.546 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:59.551 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:01.045 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:07.515 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:07.518 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:07.523 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:09.024 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:16.289 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:16.743 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:16.747 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:18.258 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:26.065 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:26.369 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:26.375 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:27.874 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:35.341 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:35.494 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:35.497 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:36.998 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:47.372 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:47.374 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:47.376 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:48.862 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:56.146 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:56.149 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:56.154 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:57.644 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:59.998 I/ViewRootImpl@2562c83[MainActivity](16095): ViewPostIme key 0
+12-03 14:24:00.008 I/ViewRootImpl@2562c83[MainActivity](16095): ViewPostIme key 1

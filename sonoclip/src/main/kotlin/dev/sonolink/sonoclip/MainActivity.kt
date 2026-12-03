@@ -63,6 +63,17 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         viewModel.onVolumeRatio(SonoLinkAndroid.mediaVolumeRatio(this))
+        viewModel.onResumed()
+    }
+
+    override fun onPause() {
+        viewModel.onPaused()
+        super.onPause()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) viewModel.onFocusGained()
     }
 
     override fun onStop() {

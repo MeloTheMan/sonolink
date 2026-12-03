@@ -1,0 +1,939 @@
+Audio event log: audio services lifecycle
+10-24 03:40:32:677 AudioService()
+
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {e4a5871} @ 2965059568
+    Looper (AudioService, tid 174) {5004656}
+      (Total messages: 0, polling=true, quitting=false)
+
+MediaFocusControl dump time: 2:11:51 p. m.
+
+Audio Focus stack entries (last is top of stack):
+
+MultiFocusStack:
+size:3
+device:2
+------------------------------
+device = 0
+------------------------------
+device = 2
+------------------------------
+device = 80
+------------------------------
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+ In ring or call: false
+
+
+
+Audio event log: focus commands as seen by MediaFocusControl
+12-03 11:37:16:567 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@bb58bff callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 11:37:20:940 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@bb58bff
+12-03 11:40:24:986 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@3170b7b callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 11:40:28:161 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@3170b7b
+12-03 11:40:37:558 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@f4faf callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 11:40:40:720 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@f4faf
+12-03 12:05:53:841 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@682ed3a callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 12:05:57:006 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@682ed3a
+12-03 12:29:59:576 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@13a6be9 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 12:30:03:016 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@13a6be9
+12-03 12:37:56:449 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@ce49a2e callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 12:38:00:180 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@ce49a2e
+12-03 12:44:23:217 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@81cccff callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 12:44:26:191 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@81cccff
+12-03 12:47:56:011 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@a309735 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 12:47:59:132 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@a309735
+12-03 12:49:25:956 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@248dcaa callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 12:49:29:074 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@248dcaa
+12-03 13:04:46:209 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@592a2f4 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:04:49:506 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@592a2f4
+12-03 13:16:38:071 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@aa1864 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:16:41:433 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@aa1864
+12-03 13:21:46:039 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@6a25db3 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:21:49:231 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@6a25db3
+12-03 13:27:39:055 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@a8f716b callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:27:39:814 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@a8f716b
+12-03 13:38:30:533 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@1723f46 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:38:34:798 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@1723f46
+12-03 13:41:56:120 abandonAudioFocus() from uid/pid 10344/23150 clientId=android.media.AudioManager@80788f2X.EYL@687e220
+12-03 13:41:57:193 requestAudioFocus() from uid/pid 1000/16795 AA=USAGE_NOTIFICATION_RINGTONE/CONTENT_TYPE_SONIFICATION clientId=AudioFocus_For_Phone_Ring_And_Calls callingPack=com.android.server.telecom req=2 flags=0x4 sdk=0
+12-03 13:42:24:811 abandonAudioFocus() from uid/pid 1000/16795 clientId=AudioFocus_For_Phone_Ring_And_Calls
+12-03 13:42:24:963 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@74a9024 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:42:28:169 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@74a9024
+12-03 13:43:22:179 abandonAudioFocus() from uid/pid 10344/23150 clientId=android.media.AudioManager@80788f2X.EYL@687e220
+12-03 13:43:22:627 requestAudioFocus() from uid/pid 1000/16795 AA=USAGE_NOTIFICATION_RINGTONE/CONTENT_TYPE_SONIFICATION clientId=AudioFocus_For_Phone_Ring_And_Calls callingPack=com.android.server.telecom req=2 flags=0x4 sdk=0
+12-03 13:43:23:399 abandonAudioFocus() from uid/pid 1000/16795 clientId=AudioFocus_For_Phone_Ring_And_Calls
+12-03 13:43:23:507 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@e9aa24f callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:43:26:693 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@e9aa24f
+12-03 13:43:37:456 requestAudioFocus() from uid/pid 1000/16795 AA=USAGE_NOTIFICATION_RINGTONE/CONTENT_TYPE_SONIFICATION clientId=AudioFocus_For_Phone_Ring_And_Calls callingPack=com.android.server.telecom req=2 flags=0x4 sdk=0
+12-03 13:44:23:367 abandonAudioFocus() from uid/pid 1000/16795 clientId=AudioFocus_For_Phone_Ring_And_Calls
+12-03 13:51:54:262 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@a5f8c9d callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:51:58:110 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@a5f8c9d
+12-03 13:54:03:756 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@b536358 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:54:06:884 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@b536358
+12-03 13:59:51:189 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@1d5f587 callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 13:59:54:364 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@1d5f587
+12-03 14:03:07:722 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@72124ab callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 14:03:11:209 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@72124ab
+12-03 14:07:30:513 requestAudioFocus() from uid/pid 10042/17113 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@a93ceda callingPack=com.android.systemui req=3 flags=0x0 sdk=31
+12-03 14:07:33:697 abandonAudioFocus() from uid/pid 10042/17113 clientId=android.media.AudioManager@a93ceda
+Multi Audio Focus enabled :false
+mIgnoredAudioFocusUid:-1
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 8
+   streamVolume:5
+   Current: 1 (earpiece): 5, 2 (speaker): 5, 4 (headset): 5, 8 (headphone): 5, 10 (bt_sco): 5, 20 (bt_sco_hs): 5, 80 (bt_a2dp): 5, 40000000 (default): 5
+   Devices: earpiece
+- STREAM_SYSTEM:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:6
+   Current: 1 (earpiece): 6, 2 (speaker): 6, 80 (bt_a2dp): 6, 40000000 (default): 6
+   Devices: speaker
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:1
+   Current: 1 (earpiece): 1, 2 (speaker): 1, 8 (headphone): 11, 10 (bt_sco): 1, 20 (bt_sco_hs): 11, 80 (bt_a2dp): 11, 40000000 (default): 11
+   Devices: speaker
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15\150, 2 (speaker): 15\150, 4 (headset): 10\100, 8 (headphone): 15\150, 20 (bt_sco_hs): 1\10, 80 (bt_a2dp): 15\150, 8000 (remote_submix): 15\150, 4000000 (usb_headset): 8\80, 40000000 (default): 7\70
+   Devices: speaker
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 20 (bt_sco_hs): 15, 40000000 (default): 11
+   Devices: speaker
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:11
+   Current: 1 (earpiece): 11, 2 (speaker): 11, 40000000 (default): 11
+   Devices: speaker
+- STREAM_BLUETOOTH_SCO:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 10 (bt_sco): 7, 20 (bt_sco_hs): 15, 40000000 (default): 7
+   Devices: earpiece
+- STREAM_SYSTEM_ENFORCED:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:14
+   Current: 40000000 (default): 14
+   Devices: speaker
+- STREAM_DTMF:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:1
+   Current: 1 (earpiece): 1, 2 (speaker): 1, 4 (headset): 11, 8 (headphone): 11, 10 (bt_sco): 1, 20 (bt_sco_hs): 11, 80 (bt_a2dp): 11, 40000000 (default): 11
+   Devices: speaker
+- STREAM_TTS:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 15, 20 (bt_sco_hs): 1, 80 (bt_a2dp): 15, 8000 (remote_submix): 15, 4000000 (usb_headset): 8, 40000000 (default): 7
+   Devices: speaker
+- STREAM_ACCESSIBILITY:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 15, 20 (bt_sco_hs): 2, 80 (bt_a2dp): 15, 8000 (remote_submix): 15, 4000000 (usb_headset): 9, 40000000 (default): 8
+   Devices: speaker
+- STREAM_ASSISTANT:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:7
+   Current: 80 (bt_a2dp): 7, 40000000 (default): 7
+   Devices: speaker
+
+- mute affected streams = 0x6f
+
+Volume Groups (device: index)
+- VOLUME GROUP AUDIO_STREAM_ACCESSIBILITY:
+   Min: 1
+   Max: 15
+   Current: 40000000 (default): 8
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_ALARM:
+   Min: 1
+   Max: 15
+   Current: 40000000 (default): 11
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_DTMF:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 11
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_ENFORCED_AUDIBLE:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 14
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_MUSIC:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 7
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_NOTIFICATION:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 11
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_REROUTING:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 7
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_RING:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 11
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_SYSTEM:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 6
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_VOICE_CALL:
+   Min: 1
+   Max: 8
+   Current: 40000000 (default): 5
+   Devices: earpiece
+- VOLUME GROUP AUDIO_STREAM_ASSISTANT:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 7
+   Devices: speaker
+- VOLUME GROUP AUDIO_STREAM_CALL_ASSISTANT:
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 7
+   Devices: speaker
+
+Ringer mode: 
+- mode (internal) = NORMAL
+- mode (external) = NORMAL
+- zen mode:ZEN_MODE_OFF
+- ringer mode affected streams = 0x126 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_DTMF)
+- ringer mode muted streams = 0x0
+- delegate = SamsungRingerModeDelegate
+
+Audio mode: 
+- Requested mode = MODE_NORMAL
+- Actual mode = MODE_NORMAL
+- Mode owner: 
+   None
+- Mode owner stack: 
+   Empty
+
+Audio routes:
+  mMainType=0x0
+  mBluetoothName=null
+
+Other state:
+  mVolumeController=VolumeController(android.os.BinderProxy@b5495f5,mVisible=false)
+  mSafeMediaVolumeState=SAFE_MEDIA_VOLUME_DISABLED
+  mSafeMediaVolumeIndex=90
+  mSafeUsbMediaVolumeIndex=0
+  mSafeUsbMediaVolumeDbfs=-37.0
+  sIndependentA11yVolume=false
+  mPendingVolumeCommand=null
+  mMusicActiveMs=0
+  mMcc=624
+  mCameraSoundForced=false
+  mHasVibrator=true
+  mVolumePolicy=VolumePolicy[volumeDownToEnterSilent=false,volumeUpToExitSilent=true,doNotDisturbWhenSilent=true,vibrateToSilentDebounce=400]
+  mAvrcpAbsVolSupported=false
+  mBtScoOnByApp=true
+  mIsSingleVolume=false
+  mUseFixedVolume=false
+  mFixedVolumeDevices=
+  mFullVolumeDevices=
+  mExtVolumeController=null
+  mHdmiAudioSystemClient=null
+  mHdmiPlaybackClient=null
+  mHdmiTvClient=null
+  mHdmiSystemAudioSupported=false
+  mHdmiCecVolumeControlEnabled=false
+  mIsCallScreeningModeSupported=false
+  mic mute FromSwitch=false FromRestrictions=false FromApi=false from system=false
+  mAssistantUid=10182
+  mCurrentImeUid=0
+  No accessibility service Uids.
+
+Audio policies:
+Audio event log: dynamic policy events (logged when command received by AudioService)
+
+PlaybackActivityMonitor dump time: 2:11:51 p. m.
+
+  playback listeners:
+ (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@31056d7,  (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@9b4abc4, android (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@bdb0aad, com.sec.android.sdhms (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@7b9d41b, com.android.bluetooth (S)com.android.server.audio.PlaybackActivityMonitor$PlayMonitorClient@a1b9b8, com.android.bluetooth
+
+
+  players:
+  AudioPlaybackConfiguration piid:5341431 deviceId:0 type:android.media.SoundPool u/pid:10042/17113 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5341439 deviceId:0 type:android.media.SoundPool u/pid:1000/16795 state:idle attr:AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_SPEECH flags=0x800 tags=stv_call_connection bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5341447 deviceId:0 type:android.media.SoundPool u/pid:10042/17113 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5341455 deviceId:0 type:android.media.SoundPool u/pid:1000/16795 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5462423 deviceId:16490 type:android.media.MediaPlayer u/pid:10042/17113 state:stopped attr:AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5477967 deviceId:0 type:android.media.SoundPool u/pid:1002/5468 state:idle attr:AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SPEECH flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5480559 deviceId:0 type:android.media.SoundPool u/pid:10146/9487 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags=stv_keyboard bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5480839 deviceId:0 type:android.media.SoundPool u/pid:10101/22999 state:idle attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:5480863 deviceId:3 type:android.media.AudioTrack u/pid:10376/16095 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:5516097
+
+  ducked players piids:
+
+  faded out players piids:
+
+  muted player piids:
+
+  banned uids:
+
+Audio event log: playback activity as reported through PlayerBase
+12-03 13:54:46:130 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:54:55:109 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:55:03:983 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:55:15:914 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:55:27:690 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:55:39:476 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:55:48:151 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:55:58:128 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:56:06:852 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:56:17:425 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:56:26:951 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:56:35:727 player piid:5480767 state:device DeviceId:3 uid:10376
+12-03 13:56:44:987 player piid:5480767 state:paused DeviceId:0 uid:10376
+12-03 13:56:44:988 player piid:5480767 state:stopped DeviceId:0 uid:10376
+12-03 13:56:44:991 releasing player piid:5480767
+12-03 13:56:45:087 new player piid:5480791 uid/pid:10376/16095 type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null session:5515969
+12-03 13:56:45:088 player piid:5480791 state:started DeviceId:0 uid:10376
+12-03 13:56:45:150 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:56:52:692 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:57:00:958 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:57:11:146 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:57:20:508 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:57:31:039 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:57:40:716 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:57:51:041 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:58:01:512 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:58:13:188 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:58:21:163 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:58:31:188 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:58:40:616 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:58:52:549 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:59:02:020 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:59:12:601 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:59:24:771 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:59:33:240 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:59:45:572 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 13:59:51:184 new player piid:5480799 uid/pid:10042/17113 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-03 13:59:51:184 player piid:5480799 new AudioAttributes:AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-03 13:59:51:748 player piid:5480799 state:started DeviceId:0 uid:10042
+12-03 13:59:51:896 player piid:5480799 state:device DeviceId:3 uid:10042
+12-03 13:59:54:363 player piid:5480799 state:stopped DeviceId:0 uid:10042
+12-03 13:59:54:377 releasing player piid:5480799
+12-03 13:59:55:346 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 14:00:03:622 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 14:00:14:953 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 14:00:24:386 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 14:00:32:654 player piid:5480791 state:device DeviceId:3 uid:10376
+12-03 14:00:35:065 player piid:5480791 state:paused DeviceId:0 uid:10376
+12-03 14:00:35:079 player piid:5480791 state:stopped DeviceId:0 uid:10376
+12-03 14:00:35:096 releasing player piid:5480791
+12-03 14:00:43:658 new player piid:5480807 uid/pid:10101/21915 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-03 14:02:32:582 new player piid:5480823 uid/pid:10376/16095 type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null session:5516041
+12-03 14:02:32:586 player piid:5480823 state:started DeviceId:0 uid:10376
+12-03 14:02:32:625 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:02:44:184 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:02:53:252 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:03:03:234 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:03:07:689 new player piid:5480831 uid/pid:10042/17113 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-03 14:03:07:691 player piid:5480831 new AudioAttributes:AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-03 14:03:08:432 player piid:5480831 state:started DeviceId:0 uid:10042
+12-03 14:03:08:734 player piid:5480831 state:device DeviceId:3 uid:10042
+12-03 14:03:11:204 player piid:5480831 state:stopped DeviceId:0 uid:10042
+12-03 14:03:11:218 releasing player piid:5480831
+12-03 14:03:14:305 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:03:24:981 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:03:34:850 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:03:44:122 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:03:55:856 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:04:04:781 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:04:15:151 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:04:25:244 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:04:36:155 player piid:5480823 state:device DeviceId:3 uid:10376
+12-03 14:04:38:791 player piid:5480823 state:paused DeviceId:0 uid:10376
+12-03 14:04:38:793 player piid:5480823 state:stopped DeviceId:0 uid:10376
+12-03 14:04:38:796 releasing player piid:5480823
+12-03 14:04:39:040 releasing player piid:5480807
+12-03 14:04:40:843 new player piid:5480839 uid/pid:10101/22999 type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-03 14:07:30:502 new player piid:5480847 uid/pid:10042/17113 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-03 14:07:30:503 player piid:5480847 new AudioAttributes:AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+12-03 14:07:31:120 player piid:5480847 state:started DeviceId:0 uid:10042
+12-03 14:07:31:233 player piid:5480847 state:device DeviceId:3 uid:10042
+12-03 14:07:33:696 player piid:5480847 state:stopped DeviceId:0 uid:10042
+12-03 14:07:33:708 releasing player piid:5480847
+12-03 14:09:21:673 new player piid:5480863 uid/pid:10376/16095 type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null session:5516097
+12-03 14:09:21:680 player piid:5480863 state:started DeviceId:0 uid:10376
+12-03 14:09:21:734 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:09:32:416 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:09:41:841 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:09:51:869 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:10:02:641 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:10:11:319 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:10:20:442 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:10:31:470 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:10:41:293 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:10:53:068 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:11:00:891 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:11:12:414 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:11:23:901 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:11:35:273 player piid:5480863 state:device DeviceId:3 uid:10376
+12-03 14:11:45:948 player piid:5480863 state:device DeviceId:3 uid:10376
+
+  allowed capture policies:
+  uid: 10112 policy: 3
+  uid: 10211 policy: 2
+
+RecordActivityMonitor dump time: 2:11:51 p. m.
+riid 5480855; active? true
+  session:5516089 -- source client=VOICE_RECOGNITION, dev=1ch 48000Hz ENCODING_PCM_16BIT -- uid:10376 -- patch:19354 -- pack:dev.sonolink.sonoclip -- format client=1ch 48000Hz ENCODING_PCM_16BIT, dev=1ch 48000Hz ENCODING_PCM_16BIT -- silenced:false -- effects client=, dev=
+
+
+Audio event log: recording activity received by AudioService
+12-03 08:33:56:223 rec start riid:5479855 uid:10374 session:5514553 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:34:50:303 rec stop riid:5479855 uid:10374 session:5514553 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:35:39:687 rec update riid:5479871 uid:10374 session:5514569 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:36:45:504 rec stop riid:5479871 uid:10374 session:5514569 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:41:25:956 rec update riid:5479887 uid:10374 session:5514585 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:41:38:394 rec stop riid:5479887 uid:10374 session:5514585 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:46:09:063 rec update riid:5479903 uid:10374 session:5514601 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:46:45:968 rec stop riid:5479903 uid:10374 session:5514601 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 08:59:50:941 rec update riid:5479935 uid:10376 session:5514641 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:05:11:591 rec update riid:5479935 uid:10376 session:5514641 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 09:05:11:638 rec release riid:5479935 uid:10376 session:5514641 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 09:05:14:882 rec start riid:5479951 uid:10376 session:5514705 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:07:52:940 rec update riid:5479951 uid:10376 session:5514705 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 09:07:52:980 rec release riid:5479951 uid:10376 session:5514705 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 09:08:20:648 rec start riid:5479967 uid:10376 session:5514745 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:10:33:722 rec update riid:5479967 uid:10376 session:5514745 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 09:10:33:763 rec release riid:5479967 uid:10376 session:5514745 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 09:20:11:625 rec start riid:5479999 uid:10376 session:5514801 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:45:46:571 rec stop riid:5479999 uid:10376 session:5514801 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:45:50:309 rec start riid:5480031 uid:10376 session:5514873 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:47:49:208 rec stop riid:5480031 uid:10376 session:5514873 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:47:49:352 rec update riid:5480047 uid:10376 session:5514889 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:51:35:031 rec stop riid:5480047 uid:10376 session:5514889 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 09:51:35:178 rec update riid:5480071 uid:10376 session:5514913 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 10:58:26:126 rec stop riid:5480071 uid:10376 session:5514913 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 11:20:37:856 rec update riid:5480199 uid:10374 session:5515129 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 11:21:49:509 rec stop riid:5480199 uid:10374 session:5515129 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 11:22:13:215 rec update riid:5480215 uid:10374 session:5515169 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 11:23:27:416 rec stop riid:5480215 uid:10374 session:5515169 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 11:23:30:204 rec start riid:5480231 uid:10374 session:5515185 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 11:24:33:787 rec stop riid:5480231 uid:10374 session:5515185 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.checkgames
+12-03 13:27:33:829 rec start riid:5480495 uid:10376 session:5515441 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:32:15:114 rec stop riid:5480495 uid:10376 session:5515441 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:32:15:534 rec update riid:5480519 uid:10376 session:5515585 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:36:12:035 rec stop riid:5480519 uid:10376 session:5515585 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:36:12:232 rec update riid:5480535 uid:10376 session:5515625 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:39:57:152 rec stop riid:5480535 uid:10376 session:5515625 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:48:05:336 rec update riid:5480719 uid:10376 session:5515801 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:49:42:357 rec update riid:5480719 uid:10376 session:5515801 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 13:49:42:399 rec release riid:5480719 uid:10376 session:5515801 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 13:49:44:250 rec update riid:5480735 uid:10376 session:5515841 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:53:23:571 rec stop riid:5480735 uid:10376 session:5515841 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:53:23:949 rec update riid:5480759 uid:10376 session:5515937 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:56:44:964 rec stop riid:5480759 uid:10376 session:5515937 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 13:56:45:138 rec start riid:5480783 uid:10376 session:5515961 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 14:00:35:027 rec stop riid:5480783 uid:10376 session:5515961 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 14:02:32:626 rec start riid:5480815 uid:10376 session:5516033 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 14:04:38:765 rec stop riid:5480815 uid:10376 session:5516033 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+12-03 14:09:21:720 rec update riid:5480855 uid:10376 session:5516089 src:VOICE_RECOGNITION silenced pack:dev.sonolink.sonoclip
+12-03 14:09:21:739 rec update riid:5480855 uid:10376 session:5516089 src:VOICE_RECOGNITION not silenced pack:dev.sonolink.sonoclip
+
+AudioDeviceBroker:
+  Message handler (watch for unhandled messages):
+    Handler (com.android.server.audio.AudioDeviceBroker$BrokerHandler) {998973} @ 2965059600
+      Looper (AudioDeviceBroker, tid 175) {b32c030}
+        (Total messages: 0, polling=true, quitting=false)
+
+  Preferred devices for strategy:
+
+  Connected devices:
+    [DeviceInfo: type:0x2 (speaker) name:speaker addr: codec: 0]
+
+  APM Connected device (A2DP sink only):
+
+  Communication route clients:
+
+  Computed Preferred communication device: null
+
+  Applied Preferred communication device: null
+  Active communication device: AudioDeviceAttributes: role:output type:earpiece addr:
+  mCommunicationStrategyId: 14
+
+  mModeOwnerPid: 0
+
+  mBluetoothHeadset: android.bluetooth.BluetoothHeadset@4aa4a9
+  mBluetoothHeadsetDevice: null
+  mScoAudioState: SCO_STATE_INACTIVE
+  mScoAudioMode: SCO_MODE_VIRTUAL_CALL
+
+  mHearingAid: android.bluetooth.BluetoothHearingAid@1a9ca2e
+  mA2dp: android.bluetooth.BluetoothA2dp@e7949cf
+  mAvrcpAbsVolSupported: false
+
+SoundEffects:
+  Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.SoundEffectsHelper$SfxHandler) {33baf5c} @ 2965059605
+    Looper (AS.SfxWorker, tid 173) {cffe265}
+      (Total messages: 0, polling=true, quitting=false)
+  Default attenuation (dB): -6
+Audio event log: Sound Effects Loading
+10-24 03:40:39:575 effects loading started
+10-24 03:40:39:881 effect Effect_Tick.ogg loaded
+10-24 03:40:39:882 effect TW_Touch.ogg loaded
+10-24 03:40:39:903 effect TW_SIP.ogg loaded
+10-24 03:40:39:913 effect KeypressInvalid_1.ogg loaded
+10-24 03:40:39:926 effect TW_Silent_mode_off.ogg loaded
+10-24 03:40:39:935 effect S_HW_Touch.ogg loaded
+10-24 03:40:39:943 effect Timepicker_scroll.ogg loaded
+10-24 03:40:39:969 effect picker_fast.ogg loaded
+10-24 03:40:39:973 effect picker_slow.ogg loaded
+10-24 03:40:40:000 effect Detach.ogg loaded
+10-24 03:40:40:000 effects loading completed
+10-24 03:40:46:369 effects unloading started
+10-24 03:40:46:376 effects unloading completed
+10-24 03:40:46:376 effects loading started
+10-24 03:40:46:404 effect Effect_Tick.ogg loaded
+10-24 03:40:46:417 effect TW_Touch.ogg loaded
+10-24 03:40:46:420 effect TW_SIP.ogg loaded
+10-24 03:40:46:438 effect KeypressInvalid_1.ogg loaded
+10-24 03:40:46:455 effect TW_Silent_mode_off.ogg loaded
+10-24 03:40:46:461 effect S_HW_Touch.ogg loaded
+10-24 03:40:46:475 effect Timepicker_scroll.ogg loaded
+10-24 03:40:46:486 effect picker_fast.ogg loaded
+10-24 03:40:46:495 effect picker_slow.ogg loaded
+10-24 03:40:46:504 effect Detach.ogg loaded
+10-24 03:40:46:504 effects loading completed
+
+
+
+Event logs:
+Audio event log: phone state (logged after successful call to AudioSystem.setPhoneState(int, int))
+12-02 09:20:20:782 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-02 09:26:45:966 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-02 09:27:30:831 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-02 11:59:30:384 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-02 11:59:59:350 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-02 12:00:16:753 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-02 12:00:45:061 setMode(MODE_IN_CALL) from package=com.android.server.telecom pid=16795 selected mode=MODE_IN_CALL by pid=16795
+12-02 12:01:50:711 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-02 16:36:24:679 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-02 16:36:30:853 setMode(MODE_IN_COMMUNICATION) from package=com.android.server.telecom pid=16795 selected mode=MODE_IN_COMMUNICATION by pid=16795
+12-02 16:37:01:330 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-02 18:28:11:800 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-02 18:28:15:737 setMode(MODE_IN_CALL) from package=com.android.server.telecom pid=16795 selected mode=MODE_IN_CALL by pid=16795
+12-02 18:28:49:207 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-03 13:41:57:364 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-03 13:42:24:721 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-03 13:43:22:801 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-03 13:43:23:356 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+12-03 13:43:37:494 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=16795 selected mode=MODE_RINGTONE by pid=16795
+12-03 13:44:23:307 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=16795 selected mode=MODE_NORMAL by pid=0
+
+
+Audio event log: wired/A2DP/hearing aid device connection
+12-02 18:28:15:781 setPreferredDevicesForStrategySync, strategy: 14 devices: [AudioDeviceAttributes: role:output type:bt_sco_hs addr:48:17:97:B8:22:D0]
+12-02 18:28:49:226 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+12-02 18:28:49:228 removePreferredDevicesForStrategySync, strategy: 14
+12-02 18:28:49:261 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: BtHelper.receiveBtEvent
+12-02 18:28:49:264 removePreferredDevicesForStrategySync, strategy: 14
+12-02 18:34:39:554 dropping ACTION_AUDIO_BECOMING_NOISY
+12-02 18:34:40:004 A2DP device addr=48:17:97:B8:22:D0 made unavailable
+12-02 18:34:40:044 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSco
+12-02 18:34:40:051 msg: setBluetoothA2dpDeviceConnectionStateSuppressNoisyIntent  state=0 addr=48:17:97:B8:22:D0 prof=2 supprNoisy=false vol=-1
+12-02 18:34:40:083 removePreferredDevicesForStrategySync, strategy: 14
+12-02 18:34:40:112 A2DP sink connected: device addr=48:17:97:B8:22:D0 state=0 codec=AUDIO_FORMAT_DEFAULT vol=-1
+12-02 18:36:08:903 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: setBluetoothScoOn(false) from u/pid:1002/5468
+12-02 18:36:08:908 removePreferredDevicesForStrategySync, strategy: 14
+12-02 18:36:09:650 BT profile service: connecting A2DP profile
+12-02 18:36:09:722 BT profile service: connecting HEARING_AID profile
+12-02 18:36:09:802 BT profile service: connecting HEADSET profile
+12-02 18:36:17:070 msg: setBluetoothA2dpDeviceConnectionStateSuppressNoisyIntent  state=2 addr=48:17:97:B8:22:D0 prof=2 supprNoisy=true vol=-1
+12-02 18:36:17:111 A2DP sink connected: device addr=48:17:97:B8:22:D0 state=2 codec=AUDIO_FORMAT_AAC vol=-1
+12-02 18:36:17:485 A2DP device addr=48:17:97:B8:22:D0 now available
+12-02 19:15:55:272 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSco
+12-02 19:15:55:277 msg: setBluetoothA2dpDeviceConnectionStateSuppressNoisyIntent  state=0 addr=48:17:97:B8:22:D0 prof=2 supprNoisy=false vol=-1
+12-02 19:15:55:284 dropping ACTION_AUDIO_BECOMING_NOISY
+12-02 19:15:55:292 removePreferredDevicesForStrategySync, strategy: 14
+12-02 19:15:55:300 A2DP sink connected: device addr=48:17:97:B8:22:D0 state=0 codec=AUDIO_FORMAT_AAC vol=-1
+12-02 19:15:55:414 A2DP device addr=48:17:97:B8:22:D0 made unavailable
+12-02 23:00:56:352 msg: setBluetoothA2dpDeviceConnectionStateSuppressNoisyIntent  state=2 addr=48:17:97:B8:22:D0 prof=2 supprNoisy=true vol=-1
+12-02 23:00:56:443 A2DP sink connected: device addr=48:17:97:B8:22:D0 state=2 codec=AUDIO_FORMAT_AAC vol=-1
+12-02 23:00:57:446 A2DP device addr=48:17:97:B8:22:D0 now available
+12-03 07:36:19:029 msg: setBluetoothA2dpDeviceConnectionStateSuppressNoisyIntent  state=0 addr=48:17:97:B8:22:D0 prof=2 supprNoisy=false vol=-1
+12-03 07:36:19:108 broadcast ACTION_AUDIO_BECOMING_NOISY
+12-03 07:36:19:315 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSco
+12-03 07:36:19:318 removePreferredDevicesForStrategySync, strategy: 14
+12-03 07:36:19:605 A2DP sink connected: device addr=48:17:97:B8:22:D0 state=0 codec=AUDIO_FORMAT_AAC vol=-1
+12-03 07:36:19:812 A2DP device addr=48:17:97:B8:22:D0 made unavailable
+12-03 13:42:24:782 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+12-03 13:42:24:786 removePreferredDevicesForStrategySync, strategy: 14
+12-03 13:43:23:395 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+12-03 13:43:23:397 removePreferredDevicesForStrategySync, strategy: 14
+12-03 13:44:23:366 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+12-03 13:44:23:369 removePreferredDevicesForStrategySync, strategy: 14
+
+
+Audio event log: force use (logged before setForceUse() is executed)
+12-03 06:16:04:671 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 06:16:04:717 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 06:16:04:777 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 07:01:00:609 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 07:01:00:650 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 07:01:00:729 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 07:28:09:275 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 07:28:09:312 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 07:28:09:388 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 07:36:19:331 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 08:59:38:428 setForceUse(FOR_DOCK, FORCE_ANALOG_DOCK) due to readDockAudioSettings
+12-03 13:41:57:421 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:42:24:795 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:42:24:933 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:43:22:826 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:43:23:408 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:43:23:498 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:43:37:650 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:44:23:385 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+12-03 13:44:23:436 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/16795
+
+
+Audio event log: volume changes (logged when command received by AudioService)
+12-03 07:34:31:964 com.android.server.media disable safe index  volIdx:150
+12-03 07:34:31:969 setAvrcpVolume: index:150
+12-03 07:34:45:225 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.android.server.media
+12-03 07:34:45:260 com.android.server.media disable safe index  volIdx:160
+12-03 07:34:45:266 setAvrcpVolume: index:150
+12-03 07:34:45:414 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.android.server.media
+12-03 07:34:45:415 com.android.server.media disable safe index  volIdx:160
+12-03 07:34:45:417 setAvrcpVolume: index:150
+12-03 07:34:45:569 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.android.server.media
+12-03 07:34:45:570 com.android.server.media disable safe index  volIdx:160
+12-03 07:34:45:571 setAvrcpVolume: index:150
+12-03 07:34:45:720 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.android.server.media
+12-03 07:34:45:721 com.android.server.media disable safe index  volIdx:160
+12-03 07:34:45:724 setAvrcpVolume: index:150
+12-03 07:34:45:889 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.android.server.media
+12-03 07:34:45:891 com.android.server.media disable safe index  volIdx:160
+12-03 07:34:45:895 setAvrcpVolume: index:150
+12-03 07:34:46:102 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.android.server.media
+12-03 07:34:46:102 com.android.server.media disable safe index  volIdx:160
+12-03 07:34:46:104 setAvrcpVolume: index:150
+12-03 07:34:57:614 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+12-03 07:34:57:625 android disable safe index  volIdx:160
+12-03 07:34:57:632 setAvrcpVolume: index:150
+12-03 07:34:57:986 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+12-03 07:34:57:991 android disable safe index  volIdx:160
+12-03 07:34:57:994 setAvrcpVolume: index:150
+12-03 07:34:58:408 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+12-03 07:34:58:415 android disable safe index  volIdx:160
+12-03 07:34:58:416 setAvrcpVolume: index:150
+12-03 07:34:58:794 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+12-03 07:34:58:801 android disable safe index  volIdx:160
+12-03 07:34:58:803 setAvrcpVolume: index:150
+12-03 07:34:59:148 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+12-03 07:34:59:154 android disable safe index  volIdx:160
+12-03 07:34:59:156 setAvrcpVolume: index:150
+12-03 07:34:59:531 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+12-03 07:34:59:537 android disable safe index  volIdx:160
+12-03 07:34:59:540 setAvrcpVolume: index:150
+12-03 07:36:19:023 avrcpSupportsAbsoluteVolume addr=null support=false
+12-03 07:36:30:720 setStreamVolume(stream:STREAM_MUSIC index:15 flags:0x1) from com.android.server.media
+
+
+Supported System Usages:
+	USAGE_CALL_ASSISTANT
+
+
+Audio event log: Ringer mode change history
+11-22 19:54:58:662 setRingerMode(mode:1 external:false) from com.android.systemui
+11-22 19:55:01:728 setRingerMode(mode:0 external:false) from com.android.systemui
+11-22 19:55:02:053 setRingerMode(mode:2 external:false) from com.android.systemui
+11-24 10:15:01:063 setRingerMode(mode:1 external:false) from com.android.systemui
+11-24 16:18:10:137 setRingerMode(mode:0 external:false) from com.android.systemui
+11-24 16:18:10:678 setRingerMode(mode:2 external:false) from com.android.systemui
+11-25 10:15:59:366 setRingerMode(mode:1 external:false) from com.android.systemui
+11-26 02:04:40:442 setRingerMode(mode:0 external:false) from com.android.systemui
+11-26 02:04:41:906 setRingerMode(mode:2 external:false) from com.android.systemui
+11-26 07:24:31:125 setRingerMode(mode:1 external:false) from com.android.systemui
+11-26 21:43:48:579 setRingerMode(mode:0 external:false) from com.android.systemui
+11-26 21:43:48:964 setRingerMode(mode:2 external:false) from com.android.systemui
+11-26 21:51:39:541 setRingerMode(mode:1 external:false) from com.android.systemui
+11-27 09:06:31:465 setRingerMode(mode:0 external:false) from com.android.systemui
+11-27 09:06:31:833 setRingerMode(mode:2 external:false) from com.android.systemui
+11-29 19:03:49:985 setRingerMode(mode:1 external:false) from com.android.systemui
+11-29 19:09:25:587 setRingerMode(mode:0 external:false) from com.android.systemui
+11-29 19:09:25:886 setRingerMode(mode:2 external:false) from com.android.systemui
+11-30 07:32:13:414 setRingerMode(mode:1 external:false) from com.android.systemui
+12-01 09:43:58:294 setRingerMode(mode:0 external:false) from com.android.systemui
+12-01 09:43:58:636 setRingerMode(mode:2 external:false) from com.android.systemui
+12-01 11:59:22:049 setRingerMode(mode:1 external:false) from com.android.systemui
+12-01 12:53:14:105 setRingerMode(mode:0 external:false) from com.android.systemui
+12-01 12:53:14:480 setRingerMode(mode:2 external:false) from com.android.systemui
+12-01 13:17:41:885 setRingerMode(mode:1 external:false) from com.android.systemui
+12-01 20:52:13:308 setRingerMode(mode:0 external:false) from com.android.systemui
+12-01 20:52:13:663 setRingerMode(mode:2 external:false) from com.android.systemui
+12-02 13:56:22:773 setRingerMode(mode:1 external:false) from com.android.systemui
+12-02 23:54:11:531 setRingerMode(mode:0 external:false) from com.android.systemui
+12-02 23:54:11:943 setRingerMode(mode:2 external:false) from com.android.systemui
+Audio event log: setMicrophoneMute use (logged after setMicrophoneMute() is executed)
+11-30 23:03:09:329 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+11-30 23:03:23:056 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+11-30 23:17:27:356 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+11-30 23:17:27:435 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+11-30 23:17:35:007 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+11-30 23:17:35:022 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:22:01:766 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:22:13:467 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:23:13:475 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+12-01 12:23:13:487 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+12-01 12:23:17:725 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:23:17:748 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:24:06:629 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+12-01 12:24:06:644 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+12-01 12:24:08:264 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:24:08:281 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:24:59:404 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+12-01 12:24:59:424 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=true
+12-01 12:25:04:544 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 12:25:04:559 setMicrophoneMute() from package=com.whatsapp pid=19927 isisEnableMute=false
+12-01 19:20:58:910 setMicrophoneMute() from package=com.whatsapp pid=26533 isisEnableMute=false
+12-01 21:24:26:903 setMicrophoneMute() from package=com.whatsapp pid=26533 isisEnableMute=false
+12-01 22:55:20:193 setMicrophoneMute() from package=com.whatsapp pid=32221 isisEnableMute=false
+12-01 23:05:34:844 setMicrophoneMute() from package=com.whatsapp pid=32221 isisEnableMute=false
+12-01 23:23:05:271 setMicrophoneMute() from package=com.whatsapp pid=32221 isisEnableMute=false
+12-02 11:59:29:772 setMicrophoneMute() from package=com.whatsapp pid=2078 isisEnableMute=false
+12-02 16:36:23:813 setMicrophoneMute() from package=com.whatsapp pid=2078 isisEnableMute=false
+12-02 16:36:30:063 setMicrophoneMute() from package=com.whatsapp pid=2078 isisEnableMute=false
+12-03 13:41:56:503 setMicrophoneMute() from package=com.whatsapp pid=23150 isisEnableMute=false
+12-03 13:43:22:486 setMicrophoneMute() from package=com.whatsapp pid=23150 isisEnableMute=false
+Audio event log: setMasterMute (logged when command received by AudioService)
+Audio event log: Using Audio
+12-01 12:21:48:607 uid:10330is using audio
+12-01 12:21:48:609 uid:10344is using audio
+12-01 12:22:03:647 uid:10344is using audio
+12-01 15:37:38:977 uid:10254is using audio
+12-01 15:40:34:198 uid:10254is using audio
+12-01 16:34:22:180 uid:10254is using audio
+12-01 16:34:27:688 uid:10254is using audio
+12-01 21:27:14:106 uid:10042is using audio
+12-01 23:49:08:974 register : android.media.IPlaybackConfigDispatcher$Stub$Proxy@e4baeca, com.instagram.android
+12-01 23:59:25:372 unregister : android.media.IPlaybackConfigDispatcher$Stub$Proxy@678fe39
+12-01 23:59:27:286 register : android.media.IPlaybackConfigDispatcher$Stub$Proxy@c92eeab, com.instagram.android
+12-02 00:05:16:215 unregister : android.media.IPlaybackConfigDispatcher$Stub$Proxy@e51c242
+12-02 04:23:23:064 uid:10042is using audio
+12-02 08:26:17:393 unregister : android.media.IPlaybackConfigDispatcher$Stub$Proxy@37666f3
+12-02 08:26:26:058 register : android.media.IPlaybackConfigDispatcher$Stub$Proxy@42039b8, com.android.bluetooth
+12-02 08:26:38:050 unregister : android.media.IPlaybackConfigDispatcher$Stub$Proxy@d933fef
+12-02 08:26:46:295 register : android.media.IPlaybackConfigDispatcher$Stub$Proxy@ffb1477, com.android.bluetooth
+12-02 09:02:19:490 uid:10042is using audio
+12-02 09:08:47:171 uid:10042is using audio
+12-02 12:42:26:073 unregister : android.media.IPlaybackConfigDispatcher$Stub$Proxy@46cfd8b
+12-02 12:42:32:359 register : android.media.IPlaybackConfigDispatcher$Stub$Proxy@46d2f1b, com.android.bluetooth
+12-02 12:44:19:631 unregister : android.media.IPlaybackConfigDispatcher$Stub$Proxy@51477cb
+12-02 12:44:25:349 register : android.media.IPlaybackConfigDispatcher$Stub$Proxy@c7c58d3, com.android.bluetooth
+12-02 18:34:41:446 unregister : android.media.IPlaybackConfigDispatcher$Stub$Proxy@9942c31
+12-02 18:36:09:137 register : android.media.IPlaybackConfigDispatcher$Stub$Proxy@18e334, com.android.bluetooth
+12-02 19:04:08:182 uid:10254is using audio
+12-02 19:05:12:248 uid:10254is using audio
+12-02 19:06:38:966 uid:10254is using audio
+12-02 19:15:22:750 uid:10254is using audio
+12-03 04:31:06:454 uid:10042is using audio
+Audio event log: App Volume
+Audio event log: Ringtone change history
+
+Audio Setting:
+  mNbQualityMode=0
+  mAllSoundMute=0
+  mMasterMono=0
+  mMasterBalance=0.0
+  mIsSupportDisplayVolumeControl=false
+  mIsDLNAEnabled=false
+  isTalkBackEnabled=false
+  isFactoryMode=false
+  mAdaptSoundEnabled=0
+  mUpscalerEnabled=0
+  mKaraokeListenbackEnabled=0
+  mAdjustMediaVolumeOnly=true
+  mMediaVolumeStepIndex=10
+  mMediaVolumeSteps=null
+  mHeadsetOnlyStream=32
+  mLRSwitching=0
+  CPUBoostValueForVoIP=0
+  SEC_AUDIO_SAFE_MEDIA_VOLUME=false
+  SEC_AUDIO_SAFE_VOLUME_COUNTRY=false
+  mSafeMediaVolumeStateForBlueTooth=1
+  SEC_AUDIO_SUPPORT_DUAL_SPEAKER=false
+  mVolumeLimitOn=false
+  mVolumeLimitValue=9
+  mIsPttCallVolumeEnabled=false
+  OneUIVersion=core4.1
+  SEC_AUDIO_SUPPORT_ACH_RINGTONE=false
+
+MultiSound, size:0, isEnabled:false
+  Current Default Device: 0x2
+  Pin Device: 0x0
+  Pin App: 
+  SEC_AUDIO_MULTI_SOUND=true
+  SEC_AUDIO_SUPPORT_D2D=true
+  mPreventOverheatState=mUid:-1, state:false, volume : 1.0, mCureDevice : 0
+  Dual App : 
+
+SEC_AUDIO_DUAL_A2DP_VOLUME=true
+  A2dp Devices: 
+  AvrcpAbsoluteVolumeSupported
+main fine volume : -1
+  Active device: null
+  Dual Sound: false
+Audio event log: Dual A2dp Event history
+12-02 08:52:01:145 AVC:null,support:false
+12-02 08:52:01:307 setActive:null,prev:48:17:97:B8:22:D0
+12-02 08:52:01:336 connect :48:17:97:B8:22:D0,active:null,state:0
+12-02 13:52:01:812 AVC:BE:42:D1:AF:DE:7E,support:true
+12-02 13:52:01:854 setActive:BE:42:D1:AF:DE:7E,prev:null
+12-02 13:52:01:945 connect :BE:42:D1:AF:DE:7E,active:BE:42:D1:AF:DE:7E,state:2
+12-02 13:52:01:947 Restore vol:100,default:100
+12-02 13:52:01:947 setActive:BE:42:D1:AF:DE:7E,prev:BE:42:D1:AF:DE:7E
+12-02 16:44:16:807 AVC:null,support:false
+12-02 16:44:16:992 setActive:null,prev:BE:42:D1:AF:DE:7E
+12-02 16:44:17:013 connect :BE:42:D1:AF:DE:7E,active:null,state:0
+12-02 16:45:16:777 AVC:BE:42:D1:AF:DE:7E,support:true
+12-02 16:45:16:808 setActive:BE:42:D1:AF:DE:7E,prev:null
+12-02 16:45:16:840 connect :BE:42:D1:AF:DE:7E,active:BE:42:D1:AF:DE:7E,state:2
+12-02 16:45:16:841 Restore vol:100,default:100
+12-02 16:45:16:841 setActive:BE:42:D1:AF:DE:7E,prev:BE:42:D1:AF:DE:7E
+12-02 16:46:39:441 AVC:null,support:false
+12-02 16:46:39:570 setActive:null,prev:BE:42:D1:AF:DE:7E
+12-02 16:46:39:577 connect :BE:42:D1:AF:DE:7E,active:null,state:0
+12-02 16:47:03:922 AVC:BE:42:D1:AF:DE:7E,support:true
+12-02 16:47:03:939 setActive:BE:42:D1:AF:DE:7E,prev:null
+12-02 16:47:03:962 connect :BE:42:D1:AF:DE:7E,active:BE:42:D1:AF:DE:7E,state:2
+12-02 16:47:03:963 Restore vol:100,default:100
+12-02 16:47:03:963 setActive:BE:42:D1:AF:DE:7E,prev:BE:42:D1:AF:DE:7E
+12-02 16:47:26:189 AVC:null,support:false
+12-02 16:47:26:311 setActive:null,prev:BE:42:D1:AF:DE:7E
+12-02 16:47:26:327 connect :BE:42:D1:AF:DE:7E,active:null,state:0
+12-02 16:48:26:981 setActive:BE:42:D1:AF:DE:7E,prev:null
+12-02 16:48:26:985 AVC:BE:42:D1:AF:DE:7E,support:true
+12-02 16:48:27:018 connect :BE:42:D1:AF:DE:7E,active:BE:42:D1:AF:DE:7E,state:2
+12-02 16:48:27:019 Restore vol:100,default:100
+12-02 16:48:27:019 setActive:BE:42:D1:AF:DE:7E,prev:BE:42:D1:AF:DE:7E
+12-02 16:50:37:302 AVC:null,support:false
+12-02 16:50:37:400 setActive:null,prev:BE:42:D1:AF:DE:7E
+12-02 16:50:37:420 connect :BE:42:D1:AF:DE:7E,active:null,state:0
+12-02 17:35:43:536 setActive:48:17:97:B8:22:D0,prev:null
+12-02 17:35:43:547 connect :48:17:97:B8:22:D0,active:48:17:97:B8:22:D0,state:2
+12-02 17:35:43:548 Restore vol:100,default:100
+12-02 17:35:43:548 setActive:48:17:97:B8:22:D0,prev:48:17:97:B8:22:D0
+12-02 17:35:43:774 AVC:48:17:97:B8:22:D0,support:true
+12-02 18:34:40:040 AVC:null,support:false
+12-02 18:34:40:048 setActive:null,prev:48:17:97:B8:22:D0
+12-02 18:34:40:076 connect :48:17:97:B8:22:D0,active:null,state:0
+12-02 18:36:17:009 AVC:48:17:97:B8:22:D0,support:true
+12-02 18:36:17:045 setActive:48:17:97:B8:22:D0,prev:null
+12-02 18:36:17:079 connect :48:17:97:B8:22:D0,active:48:17:97:B8:22:D0,state:2
+12-02 18:36:17:104 Restore vol:100,default:100
+12-02 18:36:17:104 setActive:48:17:97:B8:22:D0,prev:48:17:97:B8:22:D0
+12-02 18:36:18:191 AVC:48:17:97:B8:22:D0,support:true
+12-02 19:15:55:082 AVC:null,support:false
+12-02 19:15:55:269 setActive:null,prev:48:17:97:B8:22:D0
+12-02 19:15:55:290 connect :48:17:97:B8:22:D0,active:null,state:0
+12-02 23:00:56:301 AVC:48:17:97:B8:22:D0,support:true
+12-02 23:00:56:369 connect :48:17:97:B8:22:D0,active:48:17:97:B8:22:D0,state:2
+12-02 23:00:56:377 Restore vol:120,default:120
+12-02 23:00:56:377 setActive:48:17:97:B8:22:D0,prev:null
+12-02 23:00:56:416 setActive:48:17:97:B8:22:D0,prev:48:17:97:B8:22:D0
+12-03 07:36:19:023 AVC:null,support:false
+12-03 07:36:19:099 connect :48:17:97:B8:22:D0,active:null,state:0
+12-03 07:36:19:102 setActive:null,prev:48:17:97:B8:22:D0
+
+Audio event log: Dual A2dp Volume history
+12-02 19:10:45:976 updateVolume:120,main:120
+12-02 19:10:45:976 updateVolume:120,main:120
+12-02 19:10:46:010 updateVolume:120,main:120
+12-02 19:10:46:010 updateVolume:120,main:120
+12-02 19:10:46:041 updateVolume:120,main:120
+12-02 19:10:46:041 updateVolume:120,main:120
+12-02 19:10:46:092 updateVolume:120,main:120
+12-02 19:10:46:092 updateVolume:120,main:120
+12-02 19:10:46:124 updateVolume:120,main:120
+12-02 19:10:46:124 updateVolume:120,main:120
+12-02 23:00:54:495 setVolume:48:17:97:B8:22:D0,idx:120
+12-02 23:00:56:462 updateVolume:120,main:120
+12-02 23:00:57:520 setVolume:48:17:97:B8:22:D0,idx:120
+12-03 07:34:18:572 updateVolume:150,main:120
+12-03 07:34:18:573 updateVolume:150,main:150
+12-03 07:34:19:049 setVolume:48:17:97:B8:22:D0,idx:120
+12-03 07:34:31:964 updateVolume:150,main:120
+12-03 07:34:31:964 updateVolume:150,main:150
+12-03 07:34:45:260 updateVolume:160,main:150
+12-03 07:34:45:415 updateVolume:160,main:150
+12-03 07:34:45:570 updateVolume:160,main:150
+12-03 07:34:45:721 updateVolume:160,main:150
+12-03 07:34:45:891 updateVolume:160,main:150
+12-03 07:34:46:102 updateVolume:160,main:150
+12-03 07:34:57:625 updateVolume:160,main:150
+12-03 07:34:57:991 updateVolume:160,main:150
+12-03 07:34:58:415 updateVolume:160,main:150
+12-03 07:34:58:801 updateVolume:160,main:150
+12-03 07:34:59:154 updateVolume:160,main:150
+12-03 07:34:59:537 updateVolume:160,main:150
+
+Device Aliases:
+- earpiece:
+  Alias: speaker 
+  Exclude Streams: 0 8 
+- speaker:
+  Alias: earpiece 
+  Exclude Streams: 0 8 
+

@@ -135,18 +135,28 @@ is re-acknowledged but not delivered again) and drop incomplete messages after 6
 
 ## 6. Security
 
-Designed but **not included in this build** (task S15 was cut, see `ROADMAP.md`): `SessionOptions.passphrase` must
-be null and joining a protected session returns `WRONG_PASSPHRASE` without transmitting. The planned scheme:
+Optional, per session: `SessionOptions(passphrase = "...")` creates a protected session, and
+`joinSession(info, passphrase)` joins one (package `dev.sonolink.core.security`).
 
 - PBKDF2-HMAC-SHA256, 10,000 iterations, salt `"SonoLink/v1/" + appTag`, giving a 16-byte AES key and a 16-byte MAC
-  key.
+  key (`PassphraseCipher`, derived once per session).
+- Sealed types: `JOIN_REQUEST`, `MEMBERS`, `HEARTBEAT`, `LEAVE`, `DATA`. `BEACON`, `JOIN_REJECT` and `ACK` stay in
+  clear. A sealed packet has the `SEALED` flag set.
 - Sealed payload = `nonce(4) ‖ AES-128-CTR(payload) ‖ HMAC-SHA256(header ‖ nonce ‖ ciphertext)[0..6)`, IV =
-  `nonce ‖ source ‖ 0…0`.
-- Beacons of protected sessions carry a 2-byte key tag so phones skip sessions with another code.
-- Known limits: one shared key per session, headers and beacons in clear, and the key tag allows offline guessing of
-  weak codes.
+  `nonce ‖ source ‖ 0…0`; the header is taken with `SEALED` already set, so flags, addresses and sequence are
+  authenticated. 10 bytes of overhead per packet (the send estimate counts them).
+- A sealed packet that does not authenticate, or a clear packet of a sealed type in a protected session, is dropped
+  silently (its ACK slots are still reserved).
+- Beacons of protected sessions carry a 2-byte key tag (`HMAC-SHA256(macKey, "key-tag")[0..2)`). A joiner whose key
+  tag differs gets `WRONG_PASSPHRASE` without transmitting; a wrong code with a colliding tag ends in `TIMEOUT`.
+- Known limits: one shared key per session; headers and beacons in clear (session name, member count, addresses);
+  no replay window (a recorded frame replayed later is deduplicated only while its key is in the 256-entry LRU);
+  nonces are random 32-bit values, so after tens of thousands of packets from one sender a repeated nonce reuses
+  an AES-CTR keystream (far beyond a card game or a few clips, but not suited to long-lived sessions); and the key
+  tag allows offline guessing of weak codes.
 
-Without security, anyone in earshot with a compatible receiver can read every message. Do not send secrets.
+Without a passphrase, anyone in earshot with a compatible receiver can read every message. Do not send secrets in
+unprotected sessions.
 
 ## 7. Limits
 

@@ -1,5 +1,6 @@
 package dev.sonolink.sonoclip.ui
 
+import dev.sonolink.sonoclip.domain.AutoSkip
 import dev.sonolink.sonoclip.domain.ClipCodec
 import dev.sonolink.sonoclip.domain.ConfirmReason
 import dev.sonolink.sonoclip.domain.GroupStatus
@@ -16,12 +17,35 @@ object ClipPresenter {
     /** One line about the group. */
     fun statusText(status: GroupStatus): String = when (status) {
         GroupStatus.Looking -> "Looking for phones nearby\u2026"
-        is GroupStatus.Alone -> "No other phone yet. Open SonoClip on a phone nearby."
-        is GroupStatus.InGroup -> "In a group with " + status.otherNames.joinToString(", ")
+        is GroupStatus.Alone -> if (status.protected) {
+            "No other phone with your group code yet. Open SonoClip with the same code on a phone nearby."
+        } else {
+            "No other phone yet. Open SonoClip on a phone nearby."
+        }
+        is GroupStatus.InGroup ->
+            (if (status.protected) "In a private group with " else "In a group with ") +
+                status.otherNames.joinToString(", ")
+    }
+
+    /** True when the status card shows the lock (the group uses a code). */
+    fun locked(status: GroupStatus): Boolean = when (status) {
+        GroupStatus.Looking -> false
+        is GroupStatus.Alone -> status.protected
+        is GroupStatus.InGroup -> status.protected
     }
 
     /** True when the status should show a searching animation. */
     fun searching(status: GroupStatus): Boolean = status !is GroupStatus.InGroup
+
+    /** Snackbar when a new copy is shared on its own. */
+    const val AUTO_SHARE_TEXT: String = "Sharing your new copy"
+
+    /** Snackbar for an automatic share that did not happen, or null when it needs no explanation. */
+    fun autoSkipText(reason: AutoSkip): String? = when (reason) {
+        AutoSkip.SENSITIVE -> "Sensitive copy not shared automatically. Use Share clipboard to send it."
+        AutoSkip.TOO_LONG -> "This copy takes a minute or more to send. Use Share clipboard to send it."
+        else -> null
+    }
 
     /** Message for a refused share. */
     fun refuseText(reason: RefuseReason): String = when (reason) {
@@ -48,7 +72,7 @@ object ClipPresenter {
             ConfirmReason.LONG_TRANSFER -> "$duration Keep the phones close together until it ends."
             ConfirmReason.SENSITIVE_WITHOUT_CODE ->
                 "Your clipboard is marked as sensitive, maybe a password. Every phone of the group will receive " +
-                    "it, and the sound is not encrypted. $duration"
+                    "it, and the sound is not encrypted (set a group code in Settings to encrypt it). $duration"
         }
     }
 

@@ -10,17 +10,25 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import dev.sonolink.android.audio.AndroidAudioIo
+import dev.sonolink.core.api.LinkState
 import dev.sonolink.core.api.SonoLink
 import dev.sonolink.core.api.SonoLinkConfig
+import dev.sonolink.core.phy.FrameModulator
+import dev.sonolink.core.phy.Profile
 import dev.sonolink.core.radio.ModemRadio
 import dev.sonolink.core.util.Clock
 import dev.sonolink.core.util.SonoLogger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.security.SecureRandom
+import java.util.Locale
 import kotlin.random.Random
 
 /**
@@ -82,6 +90,46 @@ object SonoLinkAndroid {
         val entry = synchronized(created) { created.remove(link) } ?: return
         onMain { ProcessLifecycleOwner.get().lifecycle.removeObserver(entry.observer) }
         entry.scopes.forEach { it.cancel() }
+    }
+
+    /**
+     * Sound check (S-R13.6): for each of [profiles], plays one known frame on the speaker and tries to decode it
+     * from the device's own microphone, which shows whether this phone can send and hear that profile at the
+     * current media volume. Takes about 2 s per profile and opens the microphone itself, so it throws
+     * [IllegalStateException] while a link built by [create] is running. [outputLevel] is the modem peak level, as
+     * in [SonoLinkConfig]. Throws [SecurityException] without `RECORD_AUDIO`.
+     */
+    suspend fun soundCheck(
+        context: Context,
+        profiles: List<Profile> = SoundCheck.PREFERENCE,
+        outputLevel: Float = 0.5f,
+    ): SoundCheckReport = coroutineScope {
+        check(synchronized(created) { created.keys.none { it.state.value == LinkState.RUNNING } }) {
+            "Stop the running SonoLink link before the sound check"
+        }
+        val results = LinkedHashMap<Profile, ProfileCheck>()
+        for (profile in profiles) {
+            val audio = AndroidAudioIo(context.applicationContext, profileLabel = "sound check ${profile.name}")
+            val chunks = mutableListOf<FloatArray>()
+            audio.start()
+            try {
+                val collector = launch(Dispatchers.Default) {
+                    audio.input.collect { synchronized(chunks) { chunks += it } }
+                }
+                delay(SoundCheck.LEAD_MS)
+                audio.play(FrameModulator(profile, outputLevel).modulate(SoundCheck.probe(profile)))
+                delay(SoundCheck.TAIL_MS)
+                collector.cancel()
+            } finally {
+                withContext(NonCancellable) { audio.stop() }
+            }
+            val captured = SoundCheck.concat(synchronized(chunks) { chunks.toList() })
+            val check = withContext(Dispatchers.Default) { SoundCheck.evaluate(profile, captured) }
+            val peak = String.format(Locale.ROOT, "%.2f", check.peakCorrelation)
+            Log.d(TAG, "sound check ${profile.name}: ok=${check.ok}, peak=$peak")
+            results[profile] = check
+        }
+        SoundCheckReport(results)
     }
 
     /** Current media volume as a fraction of its maximum, in [0, 1], for "turn the volume up" hints. */

@@ -161,7 +161,12 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-android:testDebugUnitTest :sonolink-android:assembleRelease` passes.
   - _Requirements: S-R13.1–13.5_
 
-- [ ] S15. Security (optional, 0.6 h, cut group 1 with K6)
+- [x] S15. Security (optional, 0.6 h, cut group 1 with K6)
+  - Note: sealing sits in `Transport` (outbound, through a `cipherFor(sessionId)` lookup) and in
+    `SessionManager.onFrame` (inbound, before liveness and dispatch); packets that fail to open still reserve their
+    ACK slots. An empty passphrase counts as none; joining an unprotected session with a code gives
+    `WRONG_PASSPHRASE`. `estimateSendMs` adds the 10 sealing bytes per frame in a protected session.
+    `SessionOptions.toString()` hides the passphrase. `docs/PROTOCOL.md` §6 updated (S18 note is superseded).
   - `security`: `SessionCipher` interface, `PassphraseCipher` (PBKDF2, AES-CTR, truncated HMAC, key tag); sealing
     in the packet path for the types of design §5; beacon key tag; `WRONG_PASSPHRASE` from key-tag mismatch.
   - Tests `PassphraseCipherTest` (round trip, tampered header/nonce/ciphertext/tag rejected, different passphrase
@@ -179,7 +184,11 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R14.1_
 
-- [ ] S17. Sound check (optional, 0.4 h, cut first)
+- [x] S17. Sound check (optional, 0.4 h, cut first)
+  - Note: the check opens its own `AndroidAudioIo` per profile (300 ms lead, 16-byte probe, 500 ms tail) and decodes
+    the capture with `FrameDemodulator`; it must run while no link is running. Pure part `SoundCheck` (probe,
+    `evaluate`, `SoundCheckReport.recommended`) covered by `SoundCheckTest`. Neither app calls it yet (the apps keep
+    the plain profile choice, as in the cut list); not run on the phone.
   - `SonoLinkAndroid.soundCheck(context)`: per profile, play a known frame and decode it from the own microphone;
     `SoundCheckReport(profile → ok, peak correlation)`. Pure decision logic unit-tested.
   - Done when: `:sonolink-android:testDebugUnitTest :sonolink-android:assembleRelease` passes.

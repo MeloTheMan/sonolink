@@ -26,6 +26,9 @@ import dev.sonolink.core.packet.RejectReason
 import dev.sonolink.core.packet.WireName
 import dev.sonolink.core.radio.Radio
 import dev.sonolink.core.radio.RxFrame
+import dev.sonolink.core.security.PassphraseCipher
+import dev.sonolink.core.security.Sealing
+import dev.sonolink.core.security.SessionCipher
 import dev.sonolink.core.transport.InboundMessage
 import dev.sonolink.core.transport.Transport
 import dev.sonolink.core.util.Address
@@ -77,11 +80,12 @@ internal class SessionManager(
     val mac = ChannelAccess(radio, clock, Random(random.nextLong()), timing, scope, logger)
     val transport = Transport(
         radio, mac, clock, Random(random.nextLong()), timing, scope, logger, { address }, ::accepts, ::onMessage,
+        ::cipherFor,
     )
 
     private class Discovered(val info: SessionInfo, val lastHeardMs: Long)
 
-    private class PendingJoin(val info: SessionInfo) {
+    private class PendingJoin(val info: SessionInfo, val cipher: SessionCipher?) {
         val result = CompletableDeferred<JoinResult>()
         var lastActivityMs = Long.MIN_VALUE / 2
     }
@@ -96,6 +100,9 @@ internal class SessionManager(
     private var linkScope: CoroutineScope = scope
 
     @Volatile private var paused = false
+
+    /** Last derived key, so that repeated joins and creations with one code derive it once. Never logged. */
+    private var cachedCipher: Pair<String, PassphraseCipher>? = null
 
     val discovered: StateFlow<List<SessionInfo>> = discoveredFlow.asStateFlow()
     val current: StateFlow<Session?> = currentFlow.asStateFlow()
@@ -145,7 +152,7 @@ internal class SessionManager(
     }
 
     fun createSession(options: SessionOptions): Session {
-        require(options.passphrase == null) { "Passphrase-protected sessions are not supported by this build" }
+        val cipher = options.passphrase?.takeIf { it.isNotEmpty() }?.let { cipherOf(it) }
         val s = synchronized(lock) {
             check(active == null && pending == null) { "Already in a session or joining one" }
             var id: SessionId
@@ -154,7 +161,7 @@ internal class SessionManager(
             } while (discoveredMap.containsKey(id))
             val now = clock.nowMs()
             val name = WireName.encode(options.name).decodeToString()
-            ActiveSession(id, name, options.capacity, now, listOf(Member(address, selfName)), version = 0).also {
+            ActiveSession(id, name, options.capacity, now, listOf(Member(address, selfName)), 0, cipher).also {
                 it.nextBeaconAtMs = now + firstBeaconDelay()
                 it.wasAdvertiser = true
                 active = it
@@ -169,10 +176,17 @@ internal class SessionManager(
     }
 
     suspend fun joinSession(info: SessionInfo, passphrase: String?): JoinResult {
-        if (info.protected || passphrase != null) return JoinResult.Failed(JoinFailure.WRONG_PASSPHRASE)
+        val code = passphrase?.takeIf { it.isNotEmpty() }
+        // A key-tag mismatch is detected without any transmission; an unprotected session never takes a code.
+        val cipher = when {
+            info.protected && code != null -> cipherOf(code).takeIf { it.keyTag == info.keyTag }
+                ?: return JoinResult.Failed(JoinFailure.WRONG_PASSPHRASE)
+            info.protected || code != null -> return JoinResult.Failed(JoinFailure.WRONG_PASSPHRASE)
+            else -> null
+        }
         val pj = synchronized(lock) {
             check(active == null && pending == null) { "Already in a session or joining one" }
-            PendingJoin(info).also { pending = it }
+            PendingJoin(info, cipher).also { pending = it }
         }
         try {
             val request = JoinRequestPayload(selfName).encode()
@@ -198,13 +212,41 @@ internal class SessionManager(
 
     private fun accepts(id: SessionId): Boolean = synchronized(lock) { active?.id == id || pending?.info?.id == id }
 
+    /** Key of session [id] when this device is in it or joining it and it is protected. */
+    private fun cipherFor(id: SessionId): SessionCipher? = synchronized(lock) {
+        active?.takeIf { it.id == id }?.cipher ?: pending?.takeIf { it.info.id == id }?.cipher
+    }
+
+    private fun cipherOf(passphrase: String): PassphraseCipher = synchronized(lock) {
+        cachedCipher?.takeIf { it.first == passphrase }?.second
+            ?: PassphraseCipher(passphrase, config.appTag).also { cachedCipher = passphrase to it }
+    }
+
+    /**
+     * [raw] ready for processing: opened when sealed with the key of its session, as-is when it travels in clear.
+     * Null (dropped silently) when it cannot be opened, or when a protected session receives a clear packet of a
+     * type that must be sealed.
+     */
+    private fun unseal(raw: Packet): Packet? {
+        val cipher = cipherFor(raw.sessionId)
+        return when {
+            raw.flags.sealed -> cipher?.let { Sealing.open(raw, it) }
+            cipher != null && raw.type in Sealing.SEALED_TYPES -> null
+            else -> raw
+        }
+    }
+
     private fun onFrame(frame: RxFrame) {
-        val packet = PacketCodec.decode(frame.bytes) ?: return
-        if (packet.source == address) {
+        val raw = PacketCodec.decode(frame.bytes) ?: return
+        if (raw.source == address) {
             onOwnAddressHeard()
             return
         }
-        if (!packet.source.isUnicast) return
+        if (!raw.source.isUnicast) return
+        val packet = unseal(raw) ?: run {
+            transport.reserveSlots(raw, frame) // ACKs of a session this device cannot read still need the channel
+            return
+        }
         val now = clock.nowMs()
         synchronized(lock) {
             pending?.let { pj ->
@@ -342,7 +384,7 @@ internal class SessionManager(
                 val now = clock.nowMs()
                 val s = ActiveSession(
                     pj.info.id, pj.info.name, p.capacity, now - pj.info.ageSec * 1000L,
-                    p.members.map { toMember(it) }, p.version,
+                    p.members.map { toMember(it) }, p.version, pj.cipher,
                 )
                 s.open = p.open
                 s.list.forEach { s.lastHeard[it.address] = now }
@@ -460,6 +502,7 @@ internal class SessionManager(
         var createdAtMs: Long,
         members: List<Member>,
         var version: Int,
+        val cipher: SessionCipher?,
     ) : Session {
         override val self: Member = Member(address, selfName)
         private val membersFlow = MutableStateFlow(members)
@@ -517,7 +560,7 @@ internal class SessionManager(
         private fun makeInfo(): SessionInfo = SessionInfo(
             id = id, name = name, appTag = config.appTag, members = list.size, capacity = capacity,
             ageSec = ((clock.nowMs() - createdAtMs) / 1000).toInt().coerceIn(0, 0xFFFF), open = open,
-            protected = false, keyTag = null, advertiser = advertiser(),
+            protected = cipher != null, keyTag = cipher?.keyTag, advertiser = advertiser(),
         )
 
         fun updateInfo() {
@@ -549,8 +592,9 @@ internal class SessionManager(
                 val payload = synchronized(lock) {
                     if (ended || !open) return
                     BeaconPayload(
-                        appTag = config.appTag, open = open, protected = false, members = list.size,
-                        capacity = capacity, ageSec = ((clock.nowMs() - createdAtMs) / 1000).toInt(), keyTag = 0,
+                        appTag = config.appTag, open = open, protected = cipher != null, members = list.size,
+                        capacity = capacity, ageSec = ((clock.nowMs() - createdAtMs) / 1000).toInt(),
+                        keyTag = cipher?.keyTag ?: 0,
                         name = name,
                     ).encode()
                 }

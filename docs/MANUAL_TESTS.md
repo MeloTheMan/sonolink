@@ -55,3 +55,7 @@ Results of the runs on the test phone (Samsung Galaxy A21s, Android 12) are in `
 | K6 | Share with an empty clipboard, or alone | "Nothing to share" or "No other phone in the group" |
 | K7 | Move B out of earshot (another room) and share from A | A reports that B did not receive the text; C still receives it |
 | K8 | Copy a password from a password manager (sensitive flag) and share | A confirmation dialog warns that the text is sensitive; the history masks it |
+| K9 | Settings: group code "kitchen" on A and B, none on C, Save | A and B form a group with the 🔒 and "In a private group with ..."; C stays in its own group |
+| K10 | Share from A in the coded group, then a sensitive text | B receives both; no confirmation for the sensitive text; C receives nothing |
+| K11 | Settings on A: "Share every copy" on. Copy a text in another app, return to SonoClip | "Sharing your new copy", B receives it; returning again without a new copy sends nothing |
+| K12 | With "Share every copy" on, tap Copy on a history entry | Nothing is sent (own write) |

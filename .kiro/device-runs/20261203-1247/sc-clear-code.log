@@ -1,0 +1,8 @@
+--------- beginning of main
+12-03 13:56:44.896 D/SonoLink(16095): left session 0xF132
+12-03 13:56:45.003 D/SonoLink(16095): audio stopped
+12-03 13:56:45.139 D/SonoLink(16095): audio started, source=VOICE_RECOGNITION, profile=ULTRASONIC_ROBUST
+12-03 13:56:51.863 D/SonoLink(16095): session 0x4B98 created
+12-03 13:56:52.665 D/SonoLink(16095): beacon for 0x4B98
+12-03 13:56:52.669 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 13:56:54.149 D/SonoLink(16095): rx own frame dropped len=29

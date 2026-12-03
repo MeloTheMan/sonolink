@@ -7,8 +7,9 @@ import dev.sonolink.android.SonoLinkAndroid
 import dev.sonolink.core.api.SonoEvent
 import dev.sonolink.core.api.SonoLink
 import dev.sonolink.core.api.SonoLinkConfig
-import dev.sonolink.core.phy.Profile
 import dev.sonolink.sonoclip.clipboard.AndroidClipboard
+import dev.sonolink.sonoclip.domain.AutoShareDecision
+import dev.sonolink.sonoclip.domain.AutoSharePolicy
 import dev.sonolink.sonoclip.domain.ClipReceiver
 import dev.sonolink.sonoclip.domain.GroupCoordinator
 import dev.sonolink.sonoclip.domain.GroupStatus
@@ -62,7 +63,8 @@ data class SendingView(val fraction: Float, val text: String)
 
 /**
  * App state holder: owns the SonoLink link and, on top of it, the group coordinator, the clip receiver and the
- * share controller. The whole stack is rebuilt when the name or the sound profile changes; the history survives.
+ * share controller. The whole stack is rebuilt when the name, the group code or the sound profile changes; the
+ * history survives.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ClipViewModel(application: Application) : AndroidViewModel(application) {
@@ -77,6 +79,7 @@ class ClipViewModel(application: Application) : AndroidViewModel(application) {
     private val store = ClipSettingsStore(application)
     private val clipboard = AndroidClipboard(application)
     private val history = History()
+    private val autoShare = AutoSharePolicy()
     private val stackLock = Mutex()
     private val stack = MutableStateFlow<Stack?>(null)
     private var foreground = false
@@ -163,6 +166,39 @@ class ClipViewModel(application: Application) : AndroidViewModel(application) {
         if (granted && !was && foreground) onForeground()
     }
 
+    /** The activity is resumed: listen to clipboard changes for "Share every copy" (K-R6.1). */
+    fun onResumed() {
+        clipboard.listen { checkAutoShare() }
+    }
+
+    /** The activity is paused: stop listening to the clipboard. */
+    fun onPaused() {
+        clipboard.stopListening()
+    }
+
+    /** The window got the focus: Android 10+ lets the app read the clipboard now, so look for a new copy. */
+    fun onFocusGained() {
+        checkAutoShare()
+    }
+
+    /** Shares a new clipboard text on its own when "Share every copy" is on and the rules allow it. */
+    private fun checkAutoShare() {
+        val s = _settings.value
+        if (!s.shareEveryCopy) return
+        val share = stack.value?.share
+        val read = clipboard.readText()
+        val decision = autoShare.decide(true, read.text, read.sensitive) {
+            share?.plan(read.text, read.sensitive, s.hasCode) ?: SharePlan.Refused(RefuseReason.Alone)
+        }
+        when (decision) {
+            is AutoShareDecision.Share -> {
+                start(decision.plan)
+                _message.value = ClipPresenter.AUTO_SHARE_TEXT
+            }
+            is AutoShareDecision.Skip -> ClipPresenter.autoSkipText(decision.reason)?.let { _message.value = it }
+        }
+    }
+
     /** Updates the volume hint from the media volume ratio. */
     fun onVolumeRatio(ratio: Float) {
         _volumeHint.value = ClipPresenter.volumeHint(ratio)
@@ -176,7 +212,7 @@ class ClipViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         val read = clipboard.readText()
-        when (val plan = share.plan(read.text, read.sensitive, hasCode = false)) {
+        when (val plan = share.plan(read.text, read.sensitive, hasCode = _settings.value.hasCode)) {
             is SharePlan.Refused -> _message.value = ClipPresenter.refuseText(plan.reason)
             is SharePlan.Ready -> if (plan.confirm != null) _confirm.value = PendingConfirm(plan) else start(plan)
         }
@@ -201,6 +237,7 @@ class ClipViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Copies a history entry back into the clipboard. */
     fun copy(entry: HistoryEntry) {
+        autoShare.onOwnWrite(entry.text)
         clipboard.write(entry.text, entry.sensitive)
         _message.value = "Copied"
     }
@@ -215,14 +252,21 @@ class ClipViewModel(application: Application) : AndroidViewModel(application) {
         _screen.value = Screen.Main
     }
 
-    /** Saves settings; a new name or profile rebuilds the link and forms a group again (K-R5.3). */
-    fun updateSettings(name: String, replaceClipboard: Boolean, profile: Profile) {
+    /** Saves settings; a new name, code or profile rebuilds the link and forms a group again (K-R5.3). */
+    fun updateSettings(draft: ClipSettings) {
         val old = _settings.value
-        val next = ClipSettings(ClipSettings.cleanName(name) ?: old.name, replaceClipboard, profile)
+        val next = draft.copy(
+            name = ClipSettings.cleanName(draft.name) ?: old.name,
+            groupCode = ClipSettings.cleanCode(draft.groupCode),
+        )
         _screen.value = Screen.Main
         if (next == old) return
         _settings.value = next
         store.save(next)
+        if (next.shareEveryCopy != old.shareEveryCopy) {
+            autoShare.reset()
+            checkAutoShare() // turned on: the clip already there is the baseline, not shared
+        }
         if (!old.needsNewLink(next)) return
         viewModelScope.launch {
             stackLock.withLock {
@@ -266,7 +310,10 @@ class ClipViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun onReceived(clip: ReceivedClip) {
         val copy = _settings.value.replaceClipboard
-        if (copy) clipboard.write(clip.text, clip.sensitive)
+        if (copy) {
+            autoShare.onOwnWrite(clip.text)
+            clipboard.write(clip.text, clip.sensitive)
+        }
         _message.value = ClipPresenter.receivedText(clip.from, copy)
     }
 
@@ -276,7 +323,7 @@ class ClipViewModel(application: Application) : AndroidViewModel(application) {
         val link = SonoLinkAndroid.create(getApplication(), config)
         val parent = viewModelScope.coroutineContext
         val scope = CoroutineScope(parent + SupervisorJob(parent[Job]))
-        val coordinator = GroupCoordinator(link, scope, SonoLinkAndroid.clock)
+        val coordinator = GroupCoordinator(link, scope, SonoLinkAndroid.clock, passphrase = s.groupCode)
         val receiver = ClipReceiver(link, scope, history)
         receiver.start()
         scope.launch { receiver.received.collect { onReceived(it) } }

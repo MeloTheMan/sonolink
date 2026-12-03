@@ -12,6 +12,8 @@ import dev.sonolink.core.packet.PacketFlags
 import dev.sonolink.core.packet.PacketType
 import dev.sonolink.core.radio.Radio
 import dev.sonolink.core.radio.RxFrame
+import dev.sonolink.core.security.Sealing
+import dev.sonolink.core.security.SessionCipher
 import dev.sonolink.core.util.Address
 import dev.sonolink.core.util.Clock
 import dev.sonolink.core.util.SessionId
@@ -68,6 +70,7 @@ internal class Transport(
     private val localAddress: () -> Address,
     private val accepts: (SessionId) -> Boolean,
     private val onMessage: (InboundMessage) -> Unit,
+    private val cipherFor: (SessionId) -> SessionCipher? = { null },
 ) {
     private data class Key(val type: PacketType, val session: SessionId, val source: Address, val sequence: Int)
 
@@ -81,6 +84,7 @@ internal class Transport(
     private class SendState(val sequence: Int, val inbox: Channel<Ack>)
 
     private val sequence = AtomicInteger(random.nextInt(0x10000))
+    private val nonces = Random(random.nextLong())
     private val sendMutex = Mutex()
 
     @Volatile private var current: SendState? = null
@@ -189,7 +193,7 @@ internal class Transport(
                     PacketFlags.of(more = true)
                 }
                 val payload = FragmentPayload(i, count, if (last) needy else null, chunks[i]).encode()
-                val bytes = PacketCodec.encode(Packet(type, flags, sessionId, me, dest, seq, payload))
+                val bytes = encode(Packet(type, flags, sessionId, me, dest, seq, payload))
                 mac.send(bytes, if (k == 0) Priority.NORMAL else Priority.BURST)
             }
             val waitUntil = clock.nowMs() + timing.latencyMarginMs + needy.size * ackSlotMs
@@ -236,7 +240,19 @@ internal class Transport(
     /** Sends one packet of [type] with NORMAL priority, no ACK. */
     suspend fun sendPacket(type: PacketType, sessionId: SessionId, dest: Address, payload: ByteArray) {
         val packet = Packet(type, PacketFlags.NONE, sessionId, localAddress(), dest, nextSequence(), payload)
-        mac.send(PacketCodec.encode(packet), Priority.NORMAL)
+        mac.send(encode(packet), Priority.NORMAL)
+    }
+
+    /** Encodes [packet], sealed first when its session is protected and its type is one that is sealed. */
+    private fun encode(packet: Packet): ByteArray {
+        val cipher = cipherFor(packet.sessionId) ?: return PacketCodec.encode(packet)
+        return PacketCodec.encode(Sealing.seal(packet, cipher, nonces.nextInt()))
+    }
+
+    /** Reserves the channel for the ACK slots announced by [packet] (also for packets this device cannot read). */
+    fun reserveSlots(packet: Packet, frame: RxFrame) {
+        val slots = packet.flags.ackSlots
+        if (slots > 0) mac.reserve(frame.endMs + timing.sifsMs + slots * ackSlotMs)
     }
 
     /**
@@ -244,8 +260,7 @@ internal class Transport(
      * it is a `DATA`, `MEMBERS` or `ACK` packet. Must be called from a single coroutine.
      */
     fun onPacket(packet: Packet, frame: RxFrame) {
-        val slots = packet.flags.ackSlots
-        if (slots > 0) mac.reserve(frame.endMs + timing.sifsMs + slots * ackSlotMs)
+        reserveSlots(packet, frame)
         when (packet.type) {
             PacketType.DATA, PacketType.MEMBERS -> onFragment(packet, frame)
             PacketType.ACK -> onAck(packet)
@@ -320,7 +335,8 @@ internal class Transport(
      * Estimated duration in milliseconds of a reliable send of [bytes] to [recipients] at no loss, plus 15 % for
      * expected repairs (design §7.2).
      */
-    fun estimateMs(bytes: Int, recipients: Int): Long = estimateMs(bytes, recipients, timing) { radio.airtimeMs(it) }
+    fun estimateMs(bytes: Int, recipients: Int, sealed: Boolean = false): Long =
+        estimateMs(bytes, recipients, timing, sealed) { radio.airtimeMs(it) }
 
     private fun split(data: ByteArray): List<ByteArray> {
         if (data.isEmpty()) return listOf(ByteArray(0))
@@ -341,8 +357,15 @@ internal class Transport(
 
         private const val COMPLETED_CAPACITY = 256
 
-        /** [Transport.estimateMs] as a pure function of the timing and the airtime formula. */
-        fun estimateMs(bytes: Int, recipients: Int, timing: Timing, airtimeMs: (Int) -> Long): Long {
+        /** [Transport.estimateMs] as a pure function of the timing and the airtime formula ([sealed]: protected). */
+        fun estimateMs(
+            bytes: Int,
+            recipients: Int,
+            timing: Timing,
+            sealed: Boolean = false,
+            airtimeMs: (Int) -> Long,
+        ): Long {
+            val extra = if (sealed) SessionCipher.OVERHEAD else 0
             if (recipients <= 0) return 0
             val count = maxOf(1, (bytes + FragmentPayload.MAX_CHUNK - 1) / FragmentPayload.MAX_CHUNK)
             val ackSlot = airtimeMs(ACK_PACKET_SIZE) + timing.ackGuardMs
@@ -355,7 +378,7 @@ internal class Transport(
                     val i = ws + k
                     val chunk = (bytes - i * FragmentPayload.MAX_CHUNK).coerceIn(0, FragmentPayload.MAX_CHUNK)
                     val list = if (k == frames - 1) 1 + 2 * recipients else 0
-                    total += airtimeMs(PacketCodec.OVERHEAD + 2 + list + chunk) + FRAME_LATENCY_MS
+                    total += airtimeMs(PacketCodec.OVERHEAD + 2 + list + chunk + extra) + FRAME_LATENCY_MS
                 }
                 // The sender stops waiting once the last ACK has arrived.
                 total += timing.sifsMs + recipients * ackSlot - timing.ackGuardMs + FRAME_LATENCY_MS

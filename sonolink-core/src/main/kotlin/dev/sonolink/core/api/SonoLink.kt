@@ -115,15 +115,23 @@ public class SonoLink(
         return manager.createSession(options)
     }
 
-    /** Joins the discovered session [info]. Throws if already in or joining a session. */
+    /**
+     * Joins the discovered session [info], with its [passphrase] when it is protected (an empty passphrase counts
+     * as none). Throws if already in or joining a session.
+     */
     public suspend fun joinSession(info: SessionInfo, passphrase: String? = null): JoinResult {
         check(state.value != LinkState.STOPPED) { "start() the link first" }
         return manager.joinSession(info, passphrase)
     }
 
-    /** Estimated duration in milliseconds of a reliable send of [bytes] to [recipients] members. */
-    public fun estimateSendMs(bytes: Int, recipients: Int): Long =
-        Transport.estimateMs(bytes, recipients, config.timing) { radio.airtimeMs(it) }
+    /**
+     * Estimated duration in milliseconds of a reliable send of [bytes] to [recipients] members, in the current
+     * session (sealed frames are 10 bytes longer in a protected one).
+     */
+    public fun estimateSendMs(bytes: Int, recipients: Int): Long {
+        val sealed = currentSession.value?.info?.value?.protected == true
+        return Transport.estimateMs(bytes, recipients, config.timing, sealed) { radio.airtimeMs(it) }
+    }
 
     private suspend fun startRadio(): Boolean = try {
         radio.start()

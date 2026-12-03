@@ -127,6 +127,44 @@ class GroupCoordinatorTest {
         assertTrue(oneGroup(listOf(ana, bruno)))
     }
 
+    @Test
+    fun groupCodesKeepGroupsApart() {
+        for (seed in listOf(1L, 2L, 3L)) runTest {
+            val room = SimulatedRoom(backgroundScope, clock(), seed = seed)
+            val codes = listOf("a", "a", "b")
+            val phones = NAMES.zip(codes).map { (name, code) ->
+                val link = room.device(name, appTag = APP_TAG)
+                Phone(link, GroupCoordinator(link, backgroundScope, clock(), passphrase = code))
+            }
+            phones.forEach { it.open() }
+            val ms = awaitOneGroup(phones.take(2), 90_000, "seed $seed codes a, a")
+            delay(30_000)
+            assertTrue(oneGroup(phones.take(2)), "seed $seed: the two phones with code a split")
+            val chloe = phones[2].link.currentSession.value ?: fail("seed $seed: Chloe has no group")
+            assertEquals(1, chloe.members.value.size, "seed $seed: Chloe (code b) is not alone")
+            assertTrue(chloe.info.value.protected, "seed $seed")
+            assertEquals(GroupStatus.Alone("Chloe", protected = true), phones[2].coordinator.status.value)
+            val ana = phones[0].coordinator.status.value
+            assertEquals(GroupStatus.InGroup(listOf("Bruno"), protected = true), ana, "seed $seed")
+            println("GroupCoordinatorTest: seed $seed codes a, a, b: group of 2 after $ms ms, b alone")
+        }
+    }
+
+    @Test
+    fun aPhoneWithoutCodeIgnoresProtectedGroups() = runTest {
+        val room = SimulatedRoom(backgroundScope, clock(), seed = 41)
+        val ana = room.device("Ana", APP_TAG).let { Phone(it, GroupCoordinator(it, backgroundScope, clock(), "a")) }
+        val bruno = phones(room, listOf("Bruno")).single()
+        ana.open()
+        delay(10_000)
+        bruno.open()
+        delay(60_000)
+        val sa = ana.link.currentSession.value ?: fail("Ana has no group")
+        val sb = bruno.link.currentSession.value ?: fail("Bruno has no group")
+        assertTrue(sa.id != sb.id, "an open phone joined a protected group")
+        assertTrue(!sb.info.value.protected)
+    }
+
     private companion object {
         const val APP_TAG = 0x10
         val NAMES = listOf("Ana", "Bruno", "Chloe")

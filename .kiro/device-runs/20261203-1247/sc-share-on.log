@@ -1,0 +1,4 @@
+--------- beginning of main
+12-03 13:58:40.447 D/SonoLink(16095): beacon for 0x4B98
+12-03 13:58:40.600 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 13:58:42.094 D/SonoLink(16095): rx own frame dropped len=29

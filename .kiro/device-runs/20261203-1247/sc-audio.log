@@ -1,0 +1,194 @@
+--------- beginning of main
+12-03 14:20:55.584 D/SonoLink(16095): left session 0x4B98
+12-03 14:20:55.741 D/SonoLink(16095): audio stopped
+12-03 14:20:55.801 I/AudioFlinger(16590): AudioFlinger's thread 0x7acdf99880 tid=26565 ready to run
+12-03 14:20:55.828 I/AudioFlinger(16590): nonSecFlag 0, secFlag 0, outputFlags 8
+12-03 14:20:55.828 D/AudioFlinger(16590): Client defaulted notificationFrames to 3200 for frameCount 9600
+12-03 14:20:55.849 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:20:55.851 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:20:55.906 D/SonoLink(16095): audio started, source=VOICE_RECOGNITION, profile=ULTRASONIC_ROBUST
+12-03 14:20:56.315 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:20:56.319 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:21:04.800 D/SonoLink(16095): session 0x9D2C created
+12-03 14:21:05.435 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:05.587 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:05.590 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:05.592 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:21:05.595 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:21:05.633 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 35(effect 0, stage 3)
+12-03 14:21:05.700 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(33)
+12-03 14:21:07.084 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:07.446 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:21:07.449 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:21:17.467 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:17.771 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:17.776 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:17.778 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:21:17.780 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:21:17.823 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 39(effect 0, stage 2)
+12-03 14:21:17.891 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(27)
+12-03 14:21:19.285 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:19.636 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:21:19.640 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:21:26.743 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:26.896 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:26.901 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:26.903 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:21:26.905 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:21:26.946 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 37(effect 0, stage 3)
+12-03 14:21:27.014 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(22)
+12-03 14:21:28.410 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:28.761 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:21:28.768 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:21:38.773 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:39.077 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:39.083 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:39.084 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:21:39.087 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:21:39.125 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 35(effect 0, stage 3)
+12-03 14:21:39.191 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(22)
+12-03 14:21:40.600 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:40.937 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:21:40.943 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:21:48.551 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:49.005 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:49.009 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:49.011 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:21:49.013 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:21:49.052 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 35(effect 0, stage 4)
+12-03 14:21:49.120 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(23)
+12-03 14:21:50.516 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:21:50.866 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:21:50.875 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:21:58.827 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:21:59.281 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:21:59.284 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:21:59.285 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:21:59.287 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:21:59.327 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 37(effect 0, stage 2)
+12-03 14:21:59.396 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(27)
+12-03 14:22:00.785 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:01.142 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:22:01.149 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:22:09.105 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:09.409 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:09.413 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:09.414 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:22:09.416 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:22:09.455 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 36(effect 0, stage 3)
+12-03 14:22:09.521 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(31)
+12-03 14:22:10.903 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:11.267 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:22:11.274 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:22:20.136 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:20.290 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:20.295 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:20.297 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:22:20.300 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:22:20.336 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 33(effect 0, stage 2)
+12-03 14:22:20.403 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(26)
+12-03 14:22:21.799 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:22.149 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:22:22.155 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:22:25.682 D/SonoLink(16095): rx sync peak with header CRC failure
+12-03 14:22:28.909 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:29.364 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:29.369 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:29.371 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:22:29.373 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:22:29.415 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 38(effect 0, stage 4)
+12-03 14:22:29.480 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(28)
+12-03 14:22:30.865 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:31.226 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:22:31.233 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:22:38.435 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:38.437 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:38.443 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:38.444 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:22:38.447 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:22:38.486 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 35(effect 0, stage 2)
+12-03 14:22:38.551 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(28)
+12-03 14:22:39.959 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:40.297 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:22:40.304 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:22:40.696 D/SonoLink(16095): rx sync peak with header CRC failure
+12-03 14:22:50.218 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:50.523 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:50.528 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:50.530 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:22:50.531 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:22:50.569 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 33(effect 0, stage 4)
+12-03 14:22:50.636 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(32)
+12-03 14:22:52.035 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:22:52.382 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:22:52.389 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:22:59.242 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:22:59.546 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:22:59.551 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:22:59.553 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:22:59.555 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:22:59.596 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 38(effect 0, stage 3)
+12-03 14:22:59.664 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(21)
+12-03 14:23:01.045 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:01.410 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:23:01.418 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:23:07.515 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:07.518 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:07.523 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:07.525 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:23:07.527 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:23:07.568 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 38(effect 0, stage 3)
+12-03 14:23:07.632 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(23)
+12-03 14:23:09.024 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:09.378 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:23:09.386 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:23:16.289 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:16.743 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:16.747 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:16.748 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:23:16.750 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:23:16.793 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 37(effect 0, stage 4)
+12-03 14:23:16.859 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(32)
+12-03 14:23:18.258 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:18.605 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:23:18.612 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:23:26.065 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:26.369 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:26.375 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:26.376 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:23:26.379 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:23:26.420 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 38(effect 0, stage 3)
+12-03 14:23:26.488 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(21)
+12-03 14:23:27.874 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:28.235 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:23:28.241 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:23:35.341 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:35.494 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:35.497 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:35.498 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:23:35.499 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:23:35.538 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 36(effect 0, stage 3)
+12-03 14:23:35.604 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(30)
+12-03 14:23:36.998 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:37.349 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:23:37.353 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:23:47.372 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:47.374 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:47.376 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:47.377 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:23:47.379 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:23:47.416 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 34(effect 0, stage 3)
+12-03 14:23:47.484 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(28)
+12-03 14:23:48.862 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:49.231 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:23:49.236 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0
+12-03 14:23:56.146 D/SonoLink(16095): beacon for 0x9D2C
+12-03 14:23:56.149 D/SonoLink(16095): tx start len=29 airtime=1381ms
+12-03 14:23:56.154 W/AudioTrack(16095): restartIfDisabled(19361): releaseBuffer() track 0x78e2c8da00 disabled due to previous underrun, restarting
+12-03 14:23:56.156 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ae7113040
+12-03 14:23:56.158 I/AudioFlinger(16590): updateStageIndex new -2108
+12-03 14:23:56.199 D/AudioFlinger(16590): mixer(0x7ada598fc0) Spend too much time to write: delta 39(effect 0, stage 2)
+12-03 14:23:56.265 D/AudioFlinger(16590): mixer(0x7ada598fc0) throttle end: throttle time(23)
+12-03 14:23:57.644 D/SonoLink(16095): rx own frame dropped len=29
+12-03 14:23:58.011 I/AudioFlinger(16590): BUFFER TIMEOUT: remove(17223) from active list on thread 0x7ada598fc0
+12-03 14:23:58.017 W/AudioFlinger(16590): moveEffectChain_l() effect chain for session 0 not on source thread 0x7ada598fc0

@@ -1,0 +1,4 @@
+--------- beginning of main
+12-03 14:09:21.719 D/SonoLink(16095): audio started, source=VOICE_RECOGNITION, profile=ULTRASONIC_ROBUST
+12-03 14:09:21.875 D/SonoLink(16095): beacon for 0x4B98
+12-03 14:09:21.876 D/SonoLink(16095): tx start len=29 airtime=1381ms

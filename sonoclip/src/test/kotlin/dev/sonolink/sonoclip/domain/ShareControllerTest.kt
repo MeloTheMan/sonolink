@@ -37,22 +37,27 @@ class ShareControllerTest {
         return Phone(link, ShareController({ link.currentSession.value }, link, backgroundScope), history)
     }
 
-    private suspend fun join(link: SonoLink, what: String): Session {
+    private suspend fun join(link: SonoLink, what: String, code: String? = null): Session {
         repeat(4) {
             val info = withTimeout(60_000) { link.discoveredSessions.first { it.isNotEmpty() }.first() }
-            val result = link.joinSession(info)
+            val result = link.joinSession(info, code)
             if (result is JoinResult.Joined) return result.session
         }
         fail("$what: ${link.config.deviceName} could not join")
     }
 
     /** Ana creates a group, the others join it. */
-    private suspend fun TestScope.group(seed: Long, loss: Double, names: List<String> = NAMES): List<Phone> {
+    private suspend fun TestScope.group(
+        seed: Long,
+        loss: Double,
+        names: List<String> = NAMES,
+        code: String? = null,
+    ): List<Phone> {
         val room = SimulatedRoom(backgroundScope, clock(), seed = seed, loss = loss)
         val phones = names.map { phone(room, it) }
         phones.forEach { it.link.start() }
-        phones[0].link.createSession(SessionOptions(names[0]))
-        phones.drop(1).forEach { join(it.link, "seed $seed") }
+        phones[0].link.createSession(SessionOptions(names[0], passphrase = code))
+        phones.drop(1).forEach { join(it.link, "seed $seed", code) }
         withTimeout(120_000) {
             phones.forEach { p -> p.link.currentSession.value?.members?.first { it.size == phones.size } }
         }
@@ -166,6 +171,22 @@ class ShareControllerTest {
         assertTrue(phones[0].share.start(next))
         assertEquals(ShareProgress.Done(emptyList()), awaitEnd(phones[0]))
         phones.drop(1).forEach { assertEquals("after cancel", it.history.entries.value.single().text) }
+    }
+
+    @Test
+    fun sensitiveTextInAGroupWithCodeNeedsNoConfirmationAndArrives() = runTest(timeout = TEST_TIMEOUT) {
+        val phones = group(seed = 23, loss = 0.05, code = "kitchen")
+        assertTrue(phones.all { it.link.currentSession.value?.info?.value?.protected == true })
+        val plan = assertIs<SharePlan.Ready>(phones[0].share.plan("hunter2", sensitive = true, hasCode = true))
+        assertNull(plan.confirm)
+        assertEquals(phones[0].link.estimateSendMs(plan.bytes.size, 2), plan.estimateMs)
+        assertTrue(phones[0].share.start(plan))
+        assertEquals(ShareProgress.Done(emptyList()), awaitEnd(phones[0]))
+        phones.drop(1).forEach { p ->
+            val entry = p.history.entries.value.single()
+            assertEquals("hunter2", entry.text)
+            assertTrue(entry.sensitive)
+        }
     }
 
     @Test

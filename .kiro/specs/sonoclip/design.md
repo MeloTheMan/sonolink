@@ -96,8 +96,10 @@ and a snackbar. The collector is restarted when the group (session) changes.
 - Lifecycle: the SDK pauses itself on background; the ViewModel restarts the coordinator check on `ON_START`.
 - Permission: `RECORD_AUDIO` requested at first launch; denied → explanation card with "Allow microphone".
 - Theme: Material 3, dark, a ghostly mint accent for Kiroween.
-- Auto-share (optional): `ClipboardManager.OnPrimaryClipChangedListener` registered while resumed; ignores clips
-  written by SonoClip itself (compares with the last received text) and sensitive clips.
+- Auto-share (optional): `ClipboardManager.OnPrimaryClipChangedListener` registered while resumed, plus a check
+  when the window regains the focus (Android 10+ only lets the focused app read the clipboard); `AutoSharePolicy`
+  ignores the first look (baseline), clips written by SonoClip itself (received texts, history copies), repeated
+  events for the same clip, sensitive clips, and clips whose estimate is 60 s or more.
 
 ## 7. Testing strategy
 
