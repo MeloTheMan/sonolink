@@ -50,7 +50,7 @@ session at a time (enough for both apps, and much simpler).
 | Tones | 32 consecutive bins: group A = bins b0..b0+15, group B = b0+16..b0+31; one tone per group per symbol |
 | Bits per symbol | 8 coded bits (4 per group, Gray-coded tone index); 400 coded bit/s, 200 bit/s after rate 1/2 |
 | Sync | linear chirp over the 32-tone band, 2,048 samples, 10 % raised-cosine taper, then 384 silent samples |
-| Header | `[length][CRC-8(length)]` → convolutional code → 44 bits, padded to 48 → 6 symbols |
+| Header | `[length][CRC-8(length)]` → convolutional code → 44 bits, padded to 48 → interleaver (6 symbols) → 6 symbols |
 | Body | `length` bytes (1..160) → scrambler → convolutional code with tail → `16·length + 12` bits, padded to a multiple of 8 → interleaver → symbols |
 | Tail | 480 silent samples after the last symbol |
 | Output level | default 0.5 of full scale; chirp at full level, each tone at level / 2 |
@@ -59,6 +59,10 @@ session at a time (enough for both apps, and much simpler).
 |---|---|---|
 | `ULTRASONIC_ROBUST` (default) | 284 | 17,750 – 19,687.5 Hz |
 | `AUDIBLE_ROBUST` | 64 | 4,000 – 5,937.5 Hz |
+
+In-band, for energy and SNR measurements (modulator test, band-pass of the sync normalization, energy detector):
+first tone − 125 Hz to last tone + 125 Hz (two bins of margin, so edge tones keep their main lobe).
+Padding bits (header 44 → 48, body to a multiple of 8) are zeros; the receiver ignores them.
 
 Airtime in samples: `2048 + 384 + 6·960 + ceil((16·L + 12) / 8)·960 + 480`.
 Examples: 16-byte ACK packet 0.86 s, 32-byte game move 1.50 s, 87-byte full fragment 3.7 s.
@@ -78,6 +82,9 @@ Examples: 16-byte ACK packet 0.86 s, 32-byte game move 1.50 s, 87-byte full frag
    hop 1,024). Normalization by template energy × in-band energy of the segment (band-pass in the FFT domain), so
    out-of-band noise (speech, music) cannot create peaks. Threshold 0.40 (configurable). The peak is the maximum
    over the following 2,048 samples; frame start = peak position.
+   Implementation: a 513-tap Blackman-windowed band-pass FIR over the in-band region (overlap-save, block 4,096),
+   then the correlation envelope against the analytic chirp (overlap-save, block 4,096, hop 2,048), so the
+   result is insensitive to the phase and polarity of the acoustic path.
 2. **Tone energies**: Goertzel at the 32 bins on each 768-sample window.
 3. **Noise estimate**: median of all non-maximum bin energies over the symbols decoded so far.
 4. **Soft bits**: for each bit of a group, `(max E over tones with bit = 1 − max E over tones with bit = 0) / noise`,
@@ -118,7 +125,7 @@ public interface Radio {
 - `ModemRadio(audioIo, profile, outputLevel, env)`: modulates and plays; feeds the input stream into a
   `StreamingReceiver`. While transmitting (plus 150 ms) it suppresses the channel-busy signal caused by its own
   sound and drops frames whose start falls inside its own transmission.
-- `SimulatedAudioMedium(sampleRate, noiseRms, seed)`: `node(name)` returns a `SimulatedAudioIo`. `link(a, b, gain,
+- `SimulatedAudioMedium(clock, noiseRms, seed, outputLatencyMs = 40)` (48 kHz): `node(name)` returns a `SimulatedAudioIo`. `link(a, b, gain,
   delayMs)` sets the path (default gain 0.3, delay 2 ms, self-path gain 1.0). Output samples are scheduled at
   `now + outputLatencyMs`; every node's input loop emits 960-sample chunks every 20 ms of virtual time containing
   the sum of all scheduled samples times link gains plus Gaussian noise.

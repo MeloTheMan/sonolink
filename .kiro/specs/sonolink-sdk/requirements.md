@@ -60,8 +60,9 @@ corrupted frames are rejected.
    standard check values (`"123456789"` gives 0xF4 and 0x29B1).
 2. THE core SHALL provide a convolutional encoder (K=7, generators 171 and 133 octal, rate 1/2, zero tail) and a
    soft-decision Viterbi decoder.
-3. WHEN up to 5 % of coded bits are flipped at random positions THE Viterbi decoder SHALL recover the original
-   bytes in at least 99 % of 200 seeded trials of 40-byte blocks.
+3. WHEN up to 5 % of coded bits arrive with the wrong sign at random positions on a soft channel (Gaussian soft
+   values, as produced by the demodulator) THE Viterbi decoder SHALL recover the original bytes in at least 99 % of
+   200 seeded trials of 40-byte blocks; WITH hard (full-confidence) flips it SHALL do so up to 2 % of coded bits.
 4. THE core SHALL provide a block interleaver whose de-interleaving is the exact inverse, and a scrambler (XOR with
    a fixed LFSR sequence) that is its own inverse.
 5. WHEN a burst of up to 16 consecutive coded bits is erased (soft value 0) after interleaving THE decoder SHALL

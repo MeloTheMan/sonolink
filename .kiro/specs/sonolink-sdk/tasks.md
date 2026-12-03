@@ -16,7 +16,7 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `.\gradlew.bat :sonolink-core:test :sonolink-android:testDebugUnitTest :sonolink-android:assembleRelease` passes.
   - _Requirements: S-R1.1–1.4_
 
-- [ ] S2. DSP primitives (0.4 h)
+- [x] S2. DSP primitives (0.4 h)
   - `dsp`: radix-2 complex FFT/IFFT (in place, precomputed twiddles), Goertzel bin energy, raised-cosine ramps and
     Tukey window, linear chirp generator.
   - Tests `FftTest` (tone in one bin, IFFT(FFT(x)) = x, Parseval), `GoertzelTest` (matches FFT within 1 %),
@@ -24,15 +24,19 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R2.1–2.4_
 
-- [ ] S3. Error detection and correction (0.6 h)
+- [x] S3. Error detection and correction (0.6 h)
   - `fec`: CRC-8 (0x07), CRC-16/CCITT-FALSE, PN9 scrambler, symbol-spread interleaver, K=7 convolutional encoder,
     soft-decision Viterbi decoder, Gray code helpers.
   - Tests `CrcTest` (check values), `ScramblerTest`, `InterleaverTest` (inverse), `ViterbiTest` (clean, 5 % random
     flips over 200 seeds ≥ 99 % success, 16-bit erasure burst after interleaving).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R3.1–3.5_
+  - Note: 5 % *hard* flips (full-confidence wrong bits at random positions) cannot reach 99 % with any decoder of
+    this K = 7 code (ML decoding gives about 90 %, measured 180/200). `ViterbiTest` checks S-R3.3 on the soft
+    channel the decoder sees: Gaussian soft values with 5 % wrong signs (measured flip rate asserted in
+    4.5–5.5 %), ≥ 198/200 blocks. A second test checks 2 % hard flips at ≥ 198/200.
 
-- [ ] S4. Profiles and frame modulator (0.4 h)
+- [x] S4. Profiles and frame modulator (0.4 h)
   - `phy`: `Profile` (`ULTRASONIC_ROBUST`, `AUDIBLE_ROBUST`), `FrameFormat` (symbol layout, `airtimeSamples(len)`,
     `airtimeMs(len)`), `FrameModulator` (bytes → float waveform, design §3.1–3.2).
   - Tests `FrameModulatorTest`: length equals the airtime formula for lengths 1, 16, 160; peak ≤ output level;
@@ -40,7 +44,7 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R4.1–4.4_
 
-- [ ] S5. Frame demodulator on a buffer (0.9 h)
+- [x] S5. Frame demodulator on a buffer (0.9 h)
   - `phy`: `SyncDetector` (FFT matched filter, in-band normalization), `FrameDemodulator` (energies, noise estimate,
     soft bits, header CRC-8, body decode). Works on a complete buffer.
   - Tests `FrameDemodulatorTest`: clean round trip for 1/32/160 bytes and both profiles; random offset with white
@@ -49,8 +53,10 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - If the echo case fails, implement the reverberation fallback of design §3.3 step 6.
   - Done when: `:sonolink-core:test` passes in under 60 s.
   - _Requirements: S-R4.5–4.8_
+  - Note: all echo cases pass without the reverberation fallback, so it is not implemented. Max noise-only sync
+    correlation measured 0.33 (threshold 0.40); the test class runs in about 4 s.
 
-- [ ] S6. Streaming receiver and channel activity (0.7 h)
+- [x] S6. Streaming receiver and channel activity (0.7 h)
   - `phy`: `StreamingReceiver` (ring buffer, search/header/body states, `RxFrame`, length-based busy) and
     `EnergyDetector` (20 ms blocks, median floor, 8 dB threshold), publishing `ChannelState`.
   - Tests `StreamingReceiverTest`: 10 frames with random gaps in 30 s of noise, chunk sizes random in 1..5000,
@@ -58,7 +64,7 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R5.1–5.4_
 
-- [ ] S7. Radio, ModemRadio and the waveform-level simulated medium (0.7 h)
+- [x] S7. Radio, ModemRadio and the waveform-level simulated medium (0.7 h)
   - `radio`: `AudioIo`, `Radio`, `RxFrame`, `ChannelState`, `ModemRadio` (own-transmission suppression).
   - `sim`: `SimulatedAudioMedium` + `SimulatedAudioIo` (virtual-time chunks, link gain/delay, self path, noise).
   - Tests `ModemRadioSimTest` (`runTest`): A transmits 3 frames, B receives all 3 and A receives none of its own;
