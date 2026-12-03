@@ -185,7 +185,10 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-android:testDebugUnitTest :sonolink-android:assembleRelease` passes.
   - _Requirements: S-R13.6_
 
-- [ ] S18. SDK documentation and final checks (0.4 h)
+- [x] S18. SDK documentation and final checks (0.4 h)
+  - Note: `docs/PROTOCOL.md` documents security as designed but not built (S15 cut). Merged release manifests of
+    both apps list `RECORD_AUDIO` only (plus the AndroidX dynamic-receiver signature permission), no `INTERNET`.
+    `check assembleRelease` green: 292 unit tests, both release APKs built.
   - `docs/PROTOCOL.md` (frame, packet, MAC, transport, sessions, security, limits), `docs/MANUAL_TESTS.md`
     (on-device checklist for both apps), `README.md` (what, modules, build, SDK usage snippet, apps, limits).
   - Verify merged manifests of both apps contain no `INTERNET` permission.

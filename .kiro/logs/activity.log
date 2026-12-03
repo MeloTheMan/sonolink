@@ -200,3 +200,15 @@
 2026-12-03T08:07:30+0100 str_replace sonoclip/src/test/kotlin/dev/sonolink/sonoclip/domain/ShareControllerTest.kt
 2026-12-03T08:07:34+0100 str_replace sonoclip/src/main/kotlin/dev/sonolink/sonoclip/MainActivity.kt
 2026-12-03T10:05:04+0100 SubagentStop sonolink-device-tester
+2026-12-03T10:11:41+0100 StopGate pass :check-games:testDebugUnitTest :sonoclip:testDebugUnitTest
+2026-12-03T10:11:53+0100 SessionStart session=sess_c84e2bd0-4a02-425b-80c5-d7fec3a68cf4
+2026-12-03T10:16:21+0100 fs_write check-games/src/main/kotlin/dev/sonolink/checkgames/ui/RulesText.kt
+2026-12-03T10:16:58+0100 fs_write check-games/src/main/kotlin/dev/sonolink/checkgames/ui/RulesScreen.kt
+2026-12-03T10:21:42+0100 fs_write check-games/src/test/kotlin/dev/sonolink/checkgames/ui/RulesTextTest.kt
+2026-12-03T10:35:26+0100 fs_write docs/PROTOCOL.md
+2026-12-03T10:36:52+0100 fs_write docs/MANUAL_TESTS.md
+2026-12-03T10:37:37+0100 fs_write README.md
+2026-12-03T10:53:33+0100 fs_write .kiro/reviews/phase-6.md
+2026-12-03T10:53:58+0100 SubagentStop sonolink-reviewer
+2026-12-03T11:31:48+0100 fs_write .kiro/device-runs/20261203-1001/new-section.md
+2026-12-03T11:34:37+0100 SubagentStop sonolink-device-tester

@@ -29,6 +29,7 @@ data class HomeActions(
     val onPractice: () -> Unit,
     val onHost: () -> Unit,
     val onJoin: () -> Unit,
+    val onRules: () -> Unit,
     val onSettings: () -> Unit,
     val onRetryPermission: () -> Unit,
 )
@@ -67,6 +68,12 @@ fun HomeScreen(actions: HomeActions, playerName: String, permissionText: String?
         }
         Button(onClick = actions.onJoin, modifier = Modifier.widthIn(min = 240.dp).padding(top = 8.dp)) {
             Text("Join a game")
+        }
+        FilledTonalButton(
+            onClick = actions.onRules,
+            modifier = Modifier.widthIn(min = 240.dp).padding(top = 8.dp),
+        ) {
+            Text("How to play")
         }
         FilledTonalButton(
             onClick = actions.onSettings,

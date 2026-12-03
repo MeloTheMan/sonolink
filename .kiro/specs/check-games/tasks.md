@@ -100,7 +100,13 @@ ticked. Estimates are agent hours.
   - Done when: `:check-games:testDebugUnitTest :check-games:assembleRelease` passes.
   - _Requirements: C-R7.1–7.2, 8.1, 8.5, 8.7_
 
-- [ ] C11. How to play and variants (0.4 h; variant switches are cut group 3)
+- [x] C11. How to play and variants (0.4 h; variant switches are cut group 3)
+  - Note: variant switches were kept (not cut). Settings holds the house rules (5 switches, hand size 3-7); they
+    apply to practice and to `START` when hosting. Shortcut: guests cannot see the host's rules before the deal,
+    because nothing carries them before `START` (adding them to the beacon would change the session protocol), so
+    the guest lobby says "House rules are set by the host and arrive with the deal"; the host lobby shows them.
+    Tests `RulesTextTest` (rules text, switches, summary, lobby line, practice deal with variants, card names).
+    Also fixed DF-2 (card `contentDescription`, CHECK toggle semantics) and DF-3 (profile in `audio started`).
   - Rules screen (short illustrated text of design §3.3 defaults, fairness note of §7.3).
   - Settings: variant switches and hand size used when hosting; shown read-only in the lobby for joiners.
   - Done when: `:check-games:testDebugUnitTest :check-games:assembleRelease` passes.

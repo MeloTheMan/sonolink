@@ -1,5 +1,34 @@
 # Device feedback
 
+## Run 2026-12-03 10:01 UTC: Galaxy A21s, Android 12, Check Games release APK (built 11:00 local, installed 11:01 local)
+Phase 6 recheck of Check Games only (SonoClip not touched). Phone unlocked, media volume 15 of 15 (not touched). APK size
+1,350,599 bytes, versionName 1.0, installed with `-r -g`. Cold start (`am start -W`) 1126 ms. Audio source `VOICE_RECOGNITION`.
+No `INTERNET` in the installed package (count 0). Crash buffer empty, 0 `FATAL`/`AndroidRuntime`/`ANR` lines in the app and
+audio logs. Settings were changed during the run and restored at the end (5 cards, all defaults, Ultrasonic, name Player574).
+Run folder: `.kiro/device-runs/20261203-1001/`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| 1 Home shows "How to play" (between Join and Settings). It opens a scrolling screen with Goal, Your turn, Doubling, 7: draw 2, Joker: draw 4, Ace: skip, Jack: command, CHECK!, Playing by sound, Fair play. Small card pictures sit next to Your turn (9 of hearts, 9 of clubs), 7, Joker, Ace and Jack. The Back button returns Home | PASS | cg-01-home.png, cg-02-rules-1b.png, cg-03-rules-2.png, cg-04-ui.xml |
+| 2 Settings has "House rules" with "Cards dealt" - / + and five switches (Doubling, Stacking, 2 blocks, Jack blocks, Jack on anything; defaults on, on, on, on, off). Set 3 cards (the - button greys out at 3) and Doubling off, Save, reopen Settings: 3 and Doubling off kept, the other switches unchanged | PASS | cg-05-settings-1.png, cg-07-settings-bottom.png, cg-11-ui.xml |
+| 3 Practice with 3 cards and no Doubling: Pumpkin 3 cards, Ghost 3 cards, my hand 3, draw pile 44 (54 - 9 - 1). After restoring defaults: Pumpkin 5, Ghost 5, my hand 5, draw pile 38 (54 - 15 - 1) | PASS | cg-13-table3.png, cg-13-ui.xml, cg-23-table5.png, cg-23-ui.xml |
+| 4 Host lobby line with defaults: "House rules: 5 cards each. Doubling, Stacking, 2 blocks, Jack blocks." With the custom rules it reads "House rules: 3 cards each. Stacking, 2 blocks, Jack blocks." (Doubling left out because it is off) | PASS | cg-20-ui.xml, cg-18-ui.xml |
+| 5 DF-3: logcat `audio started, source=VOICE_RECOGNITION, profile=ULTRASONIC_ROBUST` when hosting with Ultrasonic, `profile=AUDIBLE_ROBUST` after switching to Audible and hosting. Ultrasonic restored afterwards. After Home: `audio stopped` within 4 s of the key press (11:23:27, `rec stop` in `dumpsys audio`); on return `audio started ... profile=AUDIBLE_ROBUST` | PASS | audio.log, cg-18-ui.xml |
+| 6 DF-2: practice table dump shows cards as "4 of diamonds", "Jack of spades", "Joker", "10 of clubs" (top card) and "10 of diamonds, selected 1". With one of two cards selected, the CHECK toggle node is `checkable=true clickable=true bounds=[608,1466][699,1506]` and its child has content-desc "Announce CHECK" (screenshot shows the switch with the label CHECK). The inner "CHECK" text child still reports bounds [0,0][0,0]; harmless because the parent node carries the bounds | PASS | cg-13-ui.xml, cg-14-ui.xml, cg-16-ui.xml, cg-16-check-toggle.png |
+| 7 DF-1: tap the name field (keyboard opens, `mInputShown=true`), scroll the settings list inside the visible area: "Save" is on screen at [331,818][391,858] above the keyboard. Save works (back on Home, values kept) | PASS | cg-08-keyboard.png, cg-09-keyboard-scrolled.png, cg-10-after-save.png |
+| Crash buffer clean, no INTERNET | PASS | crash.log (empty), checkgames-app.log |
+| D8 Two-phone multiplayer | NOT RUN (needs two phones) | |
+
+Counts: 9 PASS, 0 FAIL, 1 NOT RUN.
+
+Other observations (no item):
+- The rules screen "Goal" text says "Each player gets 5 cards" as text. I only opened it with the default 5 cards, so I did not check whether it follows the "Cards dealt" setting. If it is fixed text, it will be wrong when the host picks another hand size.
+- The first screenshot taken right after tapping "How to play" still showed Home (transition); a retake showed the rules screen. Not a defect.
+- The SonoLink log in the lobby is clean in this run (no `header CRC failure` lines while hosting alone for about 1 minute).
+
+### Open items
+No new items. DF-1, DF-2 and DF-3 below were rechecked and verified in this run.
+
 ## Run 2026-12-03 07:14 UTC: Galaxy A21s, Android 12, release APKs (Check Games built 07:53 local, SonoClip built 08:13 local)
 Rerun of the aborted 04:39 run (Part A, Check Games checks 1-8) plus the first SonoClip run (Part B). Phone unlocked,
 media volume 15 of 15 (not touched). Audio source chosen by both apps: `VOICE_RECOGNITION`. No `INTERNET` in either
@@ -50,9 +79,9 @@ Other observations (no item):
 - Compose card nodes expose only the rank in `uiautomator` (suit glyph is not exposed), and the CHECK switch in Check Games has bounds [0,0][0,0] in the dump while it is visible (see DF-2).
 
 ### Open items
-- [x] DF-1 (check-games, minor) FIXED 2026-12-03 (phase 5): both Settings screens now scroll and pad for the keyboard (`imePadding` + `verticalScroll`); to recheck on the next device run. In Settings the soft keyboard covers the Save button and the screen does not scroll or resize, so after editing the name the user must press Back to close the keyboard before Save is reachable. Same layout in SonoClip Settings (DF-1 covers both). Repro: Settings, tap the name field, look for Save. Evidence: cg-18-after-save.png, sc-11-copied.png.
-- [ ] DF-2 (check-games, minor) Accessibility: card suits and the CHECK switch have no `contentDescription` (TalkBack reads "7" instead of "7 of hearts"; the switch node reports empty bounds). Repro: practice game, run `uiautomator dump`. Evidence: cg-04-ui.xml, cg-06-ui.xml.
-- [ ] DF-3 (check-games, minor) The `SonoLink` log does not print the active profile (ultrasonic or audible) at `audio started`, so a device log cannot show that the Audible choice reached the radio (only the shorter beacon length proves the name change). Repro: choose Audible, host, read logcat. Evidence: cg-host-audible.log.
+- [x] DF-1 (check-games, minor) FIXED 2026-12-03 (phase 5): both Settings screens now scroll and pad for the keyboard (`imePadding` + `verticalScroll`); Verified on device 2026-12-03 (run 10:01 UTC, see check 7) for Check Games. The SonoClip Settings screen shares the layout code but was not rechecked in this run (SonoClip not in scope). In Settings the soft keyboard covers the Save button and the screen does not scroll or resize, so after editing the name the user must press Back to close the keyboard before Save is reachable. Same layout in SonoClip Settings (DF-1 covers both). Repro: Settings, tap the name field, look for Save. Evidence: cg-18-after-save.png, sc-11-copied.png.
+- [x] DF-2 (check-games, minor) FIXED 2026-12-03 (phase 6): cards carry a merged `contentDescription` ("7 of hearts", "…, selected 1") and the CHECK column is one `toggleable` node with role Switch and description "Announce CHECK"; Verified on device 2026-12-03 (run 10:01 UTC, see check 6). Accessibility: card suits and the CHECK switch have no `contentDescription` (TalkBack reads "7" instead of "7 of hearts"; the switch node reports empty bounds). Repro: practice game, run `uiautomator dump`. Evidence: cg-04-ui.xml, cg-06-ui.xml.
+- [x] DF-3 (check-games, minor) FIXED 2026-12-03 (phase 6): `audio started, source=..., profile=ULTRASONIC_ROBUST|AUDIBLE_ROBUST`; Verified on device 2026-12-03 (run 10:01 UTC, see check 5). The `SonoLink` log does not print the active profile (ultrasonic or audible) at `audio started`, so a device log cannot show that the Audible choice reached the radio (only the shorter beacon length proves the name change). Repro: choose Audible, host, read logcat. Evidence: cg-host-audible.log.
 
 Verification of items from the earlier run: it had none open. Its aborted-run section is kept below unchanged; all its NOT RUN checks (1-8) are now covered by Part A above.
 ## Run 2026-12-03 04:39 UTC: Galaxy A21s, Android 12, Check Games release APK (built 2026-12-03 05:38 local): ABORTED, phone locked

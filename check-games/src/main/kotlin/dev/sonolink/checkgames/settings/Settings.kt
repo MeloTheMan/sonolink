@@ -1,11 +1,12 @@
 package dev.sonolink.checkgames.settings
 
 import android.content.Context
+import dev.sonolink.check.rules.Variants
 import dev.sonolink.core.phy.Profile
 import kotlin.random.Random
 
-/** User settings of Check Games. */
-data class Settings(val name: String, val profile: Profile) {
+/** User settings of Check Games; [variants] are the house rules used for practice and when hosting. */
+data class Settings(val name: String, val profile: Profile, val variants: Variants = Variants()) {
     /** Limits and defaults. */
     companion object {
         /** Longest name; the SDK sends at most 16 UTF-8 bytes. */
@@ -29,16 +30,41 @@ class SettingsStore(context: Context) {
             ?: Settings.defaultName(Random.Default).also { prefs.edit().putString(KEY_NAME, it).apply() }
         val profile = Profile.entries.firstOrNull { it.name == prefs.getString(KEY_PROFILE, null) }
             ?: Profile.ULTRASONIC_ROBUST
-        return Settings(name, profile)
+        val d = Variants()
+        val variants = Variants(
+            doubling = prefs.getBoolean(KEY_DOUBLING, d.doubling),
+            stacking = prefs.getBoolean(KEY_STACKING, d.stacking),
+            twoBlocks = prefs.getBoolean(KEY_TWO_BLOCKS, d.twoBlocks),
+            jackBlocks = prefs.getBoolean(KEY_JACK_BLOCKS, d.jackBlocks),
+            jackOnAnything = prefs.getBoolean(KEY_JACK_ANY, d.jackOnAnything),
+            handSize = prefs.getInt(KEY_HAND, d.handSize).coerceIn(Variants.MIN_HAND, Variants.MAX_HAND),
+        )
+        return Settings(name, profile, variants)
     }
 
     /** Saves [settings]. */
     fun save(settings: Settings) {
-        prefs.edit().putString(KEY_NAME, settings.name).putString(KEY_PROFILE, settings.profile.name).apply()
+        val v = settings.variants
+        prefs.edit()
+            .putString(KEY_NAME, settings.name)
+            .putString(KEY_PROFILE, settings.profile.name)
+            .putBoolean(KEY_DOUBLING, v.doubling)
+            .putBoolean(KEY_STACKING, v.stacking)
+            .putBoolean(KEY_TWO_BLOCKS, v.twoBlocks)
+            .putBoolean(KEY_JACK_BLOCKS, v.jackBlocks)
+            .putBoolean(KEY_JACK_ANY, v.jackOnAnything)
+            .putInt(KEY_HAND, v.handSize)
+            .apply()
     }
 
     private companion object {
         const val KEY_NAME = "name"
         const val KEY_PROFILE = "profile"
+        const val KEY_DOUBLING = "v_doubling"
+        const val KEY_STACKING = "v_stacking"
+        const val KEY_TWO_BLOCKS = "v_two_blocks"
+        const val KEY_JACK_BLOCKS = "v_jack_blocks"
+        const val KEY_JACK_ANY = "v_jack_on_anything"
+        const val KEY_HAND = "v_hand_size"
     }
 }

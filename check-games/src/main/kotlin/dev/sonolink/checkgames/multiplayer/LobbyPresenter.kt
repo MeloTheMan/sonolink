@@ -1,6 +1,8 @@
 package dev.sonolink.checkgames.multiplayer
 
 import dev.sonolink.check.rules.CheckRules
+import dev.sonolink.check.rules.Variants
+import dev.sonolink.checkgames.settings.RulesText
 import dev.sonolink.core.api.JoinFailure
 import dev.sonolink.core.api.Member
 import dev.sonolink.core.api.SessionInfo
@@ -15,6 +17,7 @@ data class LobbyView(
     val countText: String,
     val startEnabled: Boolean,
     val status: String,
+    val rulesText: String,
 )
 
 /** One nearby game in the join list. */
@@ -43,8 +46,17 @@ object LobbyPresenter {
     fun startEnabled(playerCount: Int, starting: Boolean): Boolean =
         !starting && playerCount in MIN_TABLE_PLAYERS..MAX_TABLE_PLAYERS
 
-    /** The lobby for [members] (join order, the host first), seen by [self]. */
-    fun lobby(isHost: Boolean, members: List<Member>, self: Address, starting: Boolean): LobbyView {
+    /**
+     * The lobby for [members] (join order, the host first), seen by [self]. [hostVariants] are the house rules
+     * the host will deal with; guests pass null, since the rules only reach them with `START`.
+     */
+    fun lobby(
+        isHost: Boolean,
+        members: List<Member>,
+        self: Address,
+        starting: Boolean,
+        hostVariants: Variants? = null,
+    ): LobbyView {
         val names = members.mapIndexed { i, m ->
             val tags = listOfNotNull("you".takeIf { m.address == self }, "host".takeIf { i == 0 })
             if (tags.isEmpty()) m.name else "${m.name} (${tags.joinToString(", ")})"
@@ -66,6 +78,7 @@ object LobbyPresenter {
             countText = "$count / $MAX_TABLE_PLAYERS players",
             startEnabled = isHost && canStart,
             status = status,
+            rulesText = RulesText.lobbyLine(hostVariants),
         )
     }
 

@@ -194,8 +194,9 @@ each), so the cost grows with every extra phone.
   legality uses `CheckRules.validate`. Unit-tested.
 - **Theme**: Material 3 dark, green felt background; a small pumpkin-orange accent for Kiroween.
 - **Permission**: `RECORD_AUDIO` requested when entering Host or Join; denial shows an explanation card on Home.
-- **Settings**: name (default "Player" + 3 digits), sound profile (Ultrasonic / Audible), variants (used when
-  hosting), stored in `SharedPreferences`.
+- **Settings**: name (default "Player" + 3 digits), sound profile (Ultrasonic / Audible), variants (used in
+  practice and when hosting), stored in `SharedPreferences`. The host lobby shows the house rules; guests learn
+  them from `START` (nothing carries them earlier).
 
 ## 9. Testing strategy
 

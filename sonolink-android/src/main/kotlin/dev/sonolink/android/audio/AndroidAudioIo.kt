@@ -27,8 +27,9 @@ import kotlinx.coroutines.withContext
  * Capture runs on a dedicated thread that reads [AudioBuffers.READ_SAMPLES] samples at a time and emits them as
  * float chunks on [input]. Playback uses a streaming `AudioTrack` kept open while started; [play] returns once the
  * playback head has passed the last written sample. [stop] releases both, so the microphone indicator goes off.
+ * [profileLabel] (the modem profile name) is only used in the `audio started` log line.
  */
-class AndroidAudioIo(context: Context) : AudioIo {
+class AndroidAudioIo(context: Context, private val profileLabel: String? = null) : AudioIo {
     private val appContext = context.applicationContext
     private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val lifecycle = Mutex()
@@ -80,7 +81,7 @@ class AndroidAudioIo(context: Context) : AudioIo {
                 priority = Thread.MAX_PRIORITY
                 start()
             }
-            Log.d(TAG, "audio started, source=$source")
+            Log.d(TAG, "audio started, source=$source" + (profileLabel?.let { ", profile=$it" } ?: ""))
         }
     }
 

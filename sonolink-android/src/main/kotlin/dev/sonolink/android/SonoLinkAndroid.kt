@@ -60,7 +60,7 @@ object SonoLinkAndroid {
         val protocolScope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
         val modemScope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
         val radio = ModemRadio(
-            audio = AndroidAudioIo(appContext),
+            audio = AndroidAudioIo(appContext, profileLabel = config.profile.name),
             profile = config.profile,
             outputLevel = config.outputLevel,
             scope = modemScope,

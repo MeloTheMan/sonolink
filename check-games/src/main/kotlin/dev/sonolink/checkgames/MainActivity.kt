@@ -34,6 +34,7 @@ import dev.sonolink.checkgames.ui.JoinListScreen
 import dev.sonolink.checkgames.ui.LeaveDialog
 import dev.sonolink.checkgames.ui.LobbyScreen
 import dev.sonolink.checkgames.ui.PracticeSetupScreen
+import dev.sonolink.checkgames.ui.RulesScreen
 import dev.sonolink.checkgames.ui.Screen
 import dev.sonolink.checkgames.ui.SettingsScreen
 import dev.sonolink.checkgames.ui.TableActions
@@ -135,6 +136,7 @@ private fun CheckGamesApp(vm: AppViewModel) {
                     onPractice = vm::openPracticeSetup,
                     onHost = { withMic(PendingMic.HOST) },
                     onJoin = { withMic(PendingMic.JOIN) },
+                    onRules = vm::openRules,
                     onSettings = vm::openSettings,
                     onRetryPermission = { withMic(PendingMic.NONE) },
                 ),
@@ -165,12 +167,13 @@ private fun CheckGamesApp(vm: AppViewModel) {
             )
             Screen.Settings -> SettingsScreen(
                 settings = settings,
-                onSave = { name, profile ->
-                    vm.updateSettings(name, profile)
+                onSave = { edited ->
+                    vm.updateSettings(edited)
                     vm.goHome()
                 },
                 modifier = modifier,
             )
+            Screen.Rules -> RulesScreen(onBack = vm::goHome, modifier = modifier)
             Screen.Table -> table?.let { view ->
                 TableScreen(
                     view = view,

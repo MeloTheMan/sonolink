@@ -1,0 +1,116 @@
+--------- beginning of main
+12-03 11:22:13.073 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:22:13.077 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:22:13.201 D/SonoLink(13870): audio started, source=VOICE_RECOGNITION, profile=AUDIBLE_ROBUST
+12-03 11:22:13.214 D/SonoLink(13870): session 0x6422 created
+12-03 11:22:13.966 D/SonoLink(13870): beacon for 0x6422
+12-03 11:22:15.212 D/InsetsSourceConsumer(13870): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 11:22:15.576 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:22:15.580 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:22:17.146 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:22:23.500 D/SonoLink(13870): beacon for 0x6422
+12-03 11:22:23.957 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:22:23.961 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:22:25.503 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:22:32.534 D/SonoLink(13870): beacon for 0x6422
+12-03 11:22:32.538 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:22:32.541 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:22:34.074 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:22:42.320 D/SonoLink(13870): beacon for 0x6422
+12-03 11:22:43.805 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:22:43.809 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:22:45.333 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:22:52.605 D/SonoLink(13870): beacon for 0x6422
+12-03 11:22:53.062 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:22:53.065 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:22:54.595 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:23:03.891 D/SonoLink(13870): beacon for 0x6422
+12-03 11:23:04.197 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:23:04.203 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:23:05.734 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:23:12.169 D/SonoLink(13870): beacon for 0x6422
+12-03 11:23:12.626 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:23:12.630 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:23:14.155 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:23:21.449 D/SonoLink(13870): beacon for 0x6422
+12-03 11:23:21.603 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:23:21.609 W/AudioTrack(13870): restartIfDisabled(19262): releaseBuffer() track 0x7962667500 disabled due to previous underrun, restarting
+12-03 11:23:23.135 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:23:26.667 I/ViewRootImpl@a69933d[MainActivity](13870): MSG_WINDOW_FOCUS_CHANGED 0 1
+12-03 11:23:26.682 W/Choreographer(13870): Frame time is 0.076097 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-03 11:23:27.040 I/ViewRootImpl@a69933d[MainActivity](13870): handleAppVisibility mAppVisible=true visible=false
+12-03 11:23:27.051 D/OpenGLRenderer(13870): setSurface called with nullptr
+12-03 11:23:27.051 D/OpenGLRenderer(13870): setSurface() destroyed EGLSurface
+12-03 11:23:27.051 D/OpenGLRenderer(13870): destroyEglSurface
+12-03 11:23:27.059 I/ViewRootImpl@a69933d[MainActivity](13870): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)8 dur=5 res=0x5 s={false 0} ch=true fn=1066
+12-03 11:23:27.062 I/ViewRootImpl@a69933d[MainActivity](13870): stopped(true) old=false
+12-03 11:23:27.429 D/SonoLink(13870): audio stopped
+12-03 11:23:27.555 D/InputTransport(13870): Input channel destroyed: 'ClientS', fd=94
+12-03 11:23:30.093 I/ViewRootImpl@a69933d[MainActivity](13870): handleAppVisibility mAppVisible=false visible=true
+12-03 11:23:30.103 D/OpenGLRenderer(13870): setSurface called with nullptr
+12-03 11:23:30.115 I/ViewRootImpl@a69933d[MainActivity](13870): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)4 dur=12 res=0x1 s={false 0} ch=false fn=-1
+12-03 11:23:30.115 I/ViewRootImpl@a69933d[MainActivity](13870): stopped(false) old=true
+12-03 11:23:30.117 I/ViewRootImpl@a69933d[MainActivity](13870): stopped(false) old=false
+12-03 11:23:30.118 I/DecorView(13870): notifyKeepScreenOnChanged: keepScreenOn=false
+12-03 11:23:30.120 D/OpenGLRenderer(13870): setSurface called with nullptr
+12-03 11:23:30.168 I/ViewRootImpl@a69933d[MainActivity](13870): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)0 dur=45 res=0x7 s={true 521341251584} ch=true fn=-1
+12-03 11:23:30.169 I/ViewRootImpl@a69933d[MainActivity](13870): [DP] dp(1) 1 android.view.ViewRootImpl.reportNextDraw:11420 android.view.ViewRootImpl.performTraversals:4193 android.view.ViewRootImpl.doTraversal:2919 
+12-03 11:23:30.169 D/ViewRootImpl@a69933d[MainActivity](13870): Creating frameDrawingCallback nextDrawUseBlastSync=false reportNextDraw=true hasBlurUpdates=false
+12-03 11:23:30.169 D/ViewRootImpl@a69933d[MainActivity](13870): Creating frameCompleteCallback
+12-03 11:23:30.170 D/OpenGLRenderer(13870): eglCreateWindowSurface
+12-03 11:23:30.176 D/ViewRootImpl@a69933d[MainActivity](13870): Received frameDrawingCallback frameNum=1. Creating transactionCompleteCallback=false
+12-03 11:23:30.190 D/ViewRootImpl@a69933d[MainActivity](13870): Received frameCompleteCallback  lastAcquiredFrameNum=1 lastAttemptedDrawFrameNum=1
+12-03 11:23:30.191 I/ViewRootImpl@a69933d[MainActivity](13870): [DP] pdf(0) 1 android.view.ViewRootImpl.lambda$addFrameCompleteCallbackIfNeeded$3$ViewRootImpl:4995 android.view.ViewRootImpl$$ExternalSyntheticLambda16.run:6 android.os.Handler.handleCallback:938 
+12-03 11:23:30.191 I/ViewRootImpl@a69933d[MainActivity](13870): [DP] rdf()
+12-03 11:23:30.191 D/ViewRootImpl@a69933d[MainActivity](13870): reportDrawFinished (fn: -1) 
+12-03 11:23:30.192 D/InsetsSourceConsumer(13870): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 11:23:30.193 D/InsetsSourceConsumer(13870): ensureControlAlpha: for ITYPE_STATUS_BAR on dev.sonolink.checkgames/dev.sonolink.checkgames.MainActivity
+12-03 11:23:30.205 D/SonoLink(13870): audio started, source=VOICE_RECOGNITION, profile=AUDIBLE_ROBUST
+12-03 11:23:30.209 I/ViewRootImpl@a69933d[MainActivity](13870): MSG_WINDOW_FOCUS_CHANGED 1 1
+12-03 11:23:30.211 D/InputMethodManager(13870): startInputInner - Id : 0
+12-03 11:23:30.211 I/InputMethodManager(13870): startInputInner - mService.startInputOrWindowGainedFocus
+12-03 11:23:33.236 D/SonoLink(13870): beacon for 0x6422
+12-03 11:23:34.003 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:23:34.005 W/AudioTrack(13870): restartIfDisabled(19266): releaseBuffer() track 0x7962667000 disabled due to previous underrun, restarting
+12-03 11:23:35.538 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:23:45.023 D/SonoLink(13870): beacon for 0x6422
+12-03 11:23:45.329 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:23:45.334 W/AudioTrack(13870): restartIfDisabled(19266): releaseBuffer() track 0x7962667000 disabled due to previous underrun, restarting
+12-03 11:23:46.890 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:23:55.057 D/SonoLink(13870): beacon for 0x6422
+12-03 11:23:55.212 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:23:55.217 W/AudioTrack(13870): restartIfDisabled(19266): releaseBuffer() track 0x7962667000 disabled due to previous underrun, restarting
+12-03 11:23:56.759 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:24:05.092 D/SonoLink(13870): beacon for 0x6422
+12-03 11:24:05.245 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:24:05.247 W/AudioTrack(13870): restartIfDisabled(19266): releaseBuffer() track 0x7962667000 disabled due to previous underrun, restarting
+12-03 11:24:06.779 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:24:14.877 D/SonoLink(13870): beacon for 0x6422
+12-03 11:24:15.182 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:24:15.187 W/AudioTrack(13870): restartIfDisabled(19266): releaseBuffer() track 0x7962667000 disabled due to previous underrun, restarting
+12-03 11:24:16.717 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:24:23.657 D/SonoLink(13870): beacon for 0x6422
+12-03 11:24:24.113 D/SonoLink(13870): tx start len=30 airtime=1421ms
+12-03 11:24:24.119 W/AudioTrack(13870): restartIfDisabled(19266): releaseBuffer() track 0x7962667000 disabled due to previous underrun, restarting
+12-03 11:24:25.659 D/SonoLink(13870): rx own frame dropped len=30
+12-03 11:24:33.705 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:24:33.710 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:24:33.713 D/SonoLink(13870): left session 0x6422
+12-03 11:24:33.807 D/SonoLink(13870): audio stopped
+12-03 11:24:38.857 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:24:38.862 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:24:40.520 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:24:40.526 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:24:41.670 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:24:42.071 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:24:46.321 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:24:46.326 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:24:51.417 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:24:51.423 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:25:51.472 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme key 0
+12-03 11:25:51.475 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme key 1
+12-03 11:25:56.340 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:25:56.345 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:26:01.483 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 0
+12-03 11:26:01.487 I/ViewRootImpl@a69933d[MainActivity](13870): ViewPostIme pointer 1
+12-03 11:26:20.412 I/ViewRootImpl@a69933d[MainActivity](13870): MSG_WINDOW_FOCUS_CHANGED 0 1

@@ -17,12 +17,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.sonolink.check.cards.Card
 import dev.sonolink.check.cards.Suit
+import dev.sonolink.checkgames.ui.TablePresenter
 import dev.sonolink.checkgames.ui.theme.Pumpkin
 
 private val CardRed = Color(0xFFC62828)
@@ -49,6 +54,7 @@ fun PlayingCard(
     onClick: (() -> Unit)? = null,
 ) {
     val color = suitColor(card.suit)
+    val spoken = TablePresenter.spokenName(card)
     Box(modifier) {
         Surface(
             shape = RoundedCornerShape(8.dp),
@@ -58,12 +64,16 @@ fun PlayingCard(
             modifier = Modifier
                 .size(width, width * 1.45f)
                 .offset(y = if (badge != null) (-8).dp else 0.dp)
-                .let { if (onClick != null) it.clickable(onClick = onClick) else it },
+                .let { if (onClick != null) it.clickable(onClick = onClick) else it }
+                .semantics(mergeDescendants = true) {
+                    contentDescription = if (badge != null) "$spoken, selected $badge" else spoken
+                    if (onClick != null) selected = badge != null
+                },
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
-                modifier = Modifier.padding(4.dp),
+                modifier = Modifier.padding(4.dp).clearAndSetSemantics {},
             ) {
                 if (card.isJoker) {
                     Text("\u2605", color = color, fontSize = (width.value * 0.45f).sp)
@@ -83,7 +93,11 @@ fun PlayingCard(
             Surface(
                 shape = CircleShape,
                 color = Pumpkin,
-                modifier = Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-14).dp).size(22.dp),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 6.dp, y = (-14).dp)
+                    .size(22.dp)
+                    .clearAndSetSemantics {},
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text("$badge", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)

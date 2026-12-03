@@ -3,6 +3,7 @@ package dev.sonolink.check.net
 import dev.sonolink.check.bots.Bot
 import dev.sonolink.check.rules.LogEntry
 import dev.sonolink.check.rules.Move
+import dev.sonolink.check.rules.Variants
 import dev.sonolink.core.api.DeliveryReport
 import dev.sonolink.core.api.JoinResult
 import dev.sonolink.core.api.Session
@@ -150,6 +151,21 @@ class NetGameTest {
 
     @Test
     fun fourPlayersAtFivePercentLossEndIdentical() = runTest(timeout = TEST_TIMEOUT) { fullGame(4, 401) }
+
+    @Test
+    fun hostHouseRulesReachEveryPhone() = runTest(timeout = TEST_TIMEOUT) {
+        val seed = 701L
+        val rules = Variants(doubling = false, stacking = false, jackOnAnything = true, handSize = 3)
+        val phones = table(3, seed, loss = 0.05)
+        assertEquals(null, phones[0].game.start(rules))
+        val finished = awaitFinished(phones, seed)
+        for ((i, f) in finished.withIndex()) {
+            assertEquals(rules, f.log.start.variants, "seed $seed: rules of ${phones[i].name}")
+            assertEquals(rules, f.log.state.variants, "seed $seed: state rules of ${phones[i].name}")
+        }
+        val plays = finished.first().log.entries.mapNotNull { (it as? LogEntry.ByPlayer)?.move as? Move.Play }
+        assertTrue(plays.all { it.cards.size == 1 }, "seed $seed: a multi-card play without doubling: $plays")
+    }
 
     @Test
     fun lostEntryIsRecoveredThroughStatus() = runTest(timeout = TEST_TIMEOUT) {

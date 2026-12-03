@@ -59,6 +59,7 @@ fun LobbyScreen(
             }
             Spacer(Modifier.height(16.dp))
             Text(view.status, style = MaterialTheme.typography.bodyMedium)
+            Text(view.rulesText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
             if (!view.isHost) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp))
         }
         volumeHint?.let { VolumeHint(it) }

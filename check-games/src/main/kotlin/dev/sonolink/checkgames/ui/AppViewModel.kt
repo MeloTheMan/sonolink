@@ -20,7 +20,6 @@ import dev.sonolink.checkgames.settings.SettingsStore
 import dev.sonolink.core.api.JoinResult
 import dev.sonolink.core.api.SonoEvent
 import dev.sonolink.core.api.SonoLinkConfig
-import dev.sonolink.core.phy.Profile
 import dev.sonolink.core.util.SessionId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -54,8 +53,11 @@ sealed interface Screen {
     /** List of nearby tables. */
     data object JoinList : Screen
 
-    /** Name and sound profile. */
+    /** Name, sound profile and house rules. */
     data object Settings : Screen
+
+    /** How to play. */
+    data object Rules : Screen
 
     /** A game in progress (practice or multiplayer). */
     data object Table : Screen
@@ -133,7 +135,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 combine(g.phase, starting) { phase, isStarting ->
                     (phase as? NetPhase.Lobby)?.let {
-                        LobbyPresenter.lobby(isHost = hosting, it.players, g.selfAddress, isStarting)
+                        LobbyPresenter.lobby(
+                            isHost = hosting, it.players, g.selfAddress, isStarting,
+                            hostVariants = if (hosting) _settings.value.variants else null,
+                        )
                     }
                 }
             }
@@ -190,7 +195,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     /** Starts a practice game against [botCount] bots with a random seed. */
     fun startPractice(botCount: Int) {
         closeGame()
-        controller.value = PracticeController(_settings.value.name, botCount, Random.nextLong(), viewModelScope)
+        val s = _settings.value
+        controller.value =
+            PracticeController(s.name, botCount, Random.nextLong(), viewModelScope, variants = s.variants)
         _screen.value = Screen.Table
     }
 
@@ -199,14 +206,22 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         _screen.value = Screen.Settings
     }
 
-    /** Saves new settings; the sound link is rebuilt with them on next use. */
-    fun updateSettings(name: String, profile: Profile) {
-        val clean = Settings.cleanName(name) ?: _settings.value.name
-        val next = Settings(clean, profile)
-        if (next == _settings.value) return
+    /** Opens How to play. */
+    fun openRules() {
+        _screen.value = Screen.Rules
+    }
+
+    /** Saves new settings; the sound link is rebuilt on next use when the name or the profile changed. */
+    fun updateSettings(edited: Settings) {
+        val clean = Settings.cleanName(edited.name) ?: _settings.value.name
+        val next = edited.copy(name = clean)
+        val previous = _settings.value
+        if (next == previous) return
         _settings.value = next
         settingsStore.save(next)
-        viewModelScope.launch { multiplayer.reset() }
+        if (next.name != previous.name || next.profile != previous.profile) {
+            viewModelScope.launch { multiplayer.reset() }
+        }
     }
 
     /** Records the microphone permission answer. */
@@ -273,7 +288,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         if (starting.value) return
         starting.value = true
         viewModelScope.launch {
-            game.start()?.let { _message.value = it.message }
+            game.start(_settings.value.variants)?.let { _message.value = it.message }
             starting.value = false
         }
     }

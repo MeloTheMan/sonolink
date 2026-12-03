@@ -30,6 +30,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -197,8 +201,13 @@ private fun ActionsRow(view: TableView, actions: TableActions, onJackPlay: () ->
             Text(view.drawLabel)
         }
         if (view.showCheckToggle) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Switch(checked = view.checkOn, onCheckedChange = actions.onCheck)
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .toggleable(value = view.checkOn, role = Role.Switch, onValueChange = actions.onCheck)
+                    .semantics { contentDescription = "Announce CHECK" },
+            ) {
+                Switch(checked = view.checkOn, onCheckedChange = null)
                 Text("CHECK", style = MaterialTheme.typography.labelSmall, color = Pumpkin)
             }
         }

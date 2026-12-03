@@ -129,6 +129,19 @@ object TablePresenter {
     fun sortHand(hand: List<Card>): List<Card> =
         hand.sortedWith(compareBy<Card> { it.suit?.ordinal ?: Suit.entries.size }.thenBy { it.rank })
 
+    /** Card name for screen readers: "7 of hearts", "Jack of spades", "Joker". */
+    fun spokenName(card: Card): String {
+        val suit = card.suit ?: return "Joker"
+        val rank = when (card.rank) {
+            Card.ACE -> "Ace"
+            Card.JACK -> "Jack"
+            Card.QUEEN -> "Queen"
+            Card.KING -> "King"
+            else -> card.rank.toString()
+        }
+        return "$rank of ${suit.name.lowercase()}"
+    }
+
     /** "Play", "Play 1 card", "Play 3 cards". */
     fun playLabel(count: Int): String = when (count) {
         0 -> "Play"
