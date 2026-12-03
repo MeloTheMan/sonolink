@@ -148,7 +148,12 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R12.1–12.4_
 
-- [ ] S14. Android audio layer and factory (0.5 h)
+- [x] S14. Android audio layer and factory (0.5 h)
+  - Note: `create` runs the protocol and the demodulator each on `Dispatchers.Default.limitedParallelism(1)`
+    (two separate scopes), so core state stays single-threaded while the modem has its own thread budget.
+    Pure helpers: `Pcm`, `CaptureSource.choose`, `AudioBuffers`, `VolumeRatio`. `dispose(link)` unbinds a link
+    from the process lifecycle. Device checks of S-R13.2/13.4 (permission, background pause) not run yet: the
+    test phone was locked during the phase 4 run (`DEVICE_FEEDBACK.md`, run 2026-12-03 04:39).
   - `sonolink-android`: `AndroidAudioIo`, audio source choice, PCM helpers, `SonoLinkAndroid.create`, permission
     check, `ProcessLifecycleOwner` pause/resume, `mediaVolumeRatio`, logger bridge. Manifest declares
     `RECORD_AUDIO` only.

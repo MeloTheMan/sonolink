@@ -162,8 +162,10 @@ class NetGame(session: Session, scope: CoroutineScope, clock: Clock) : GameContr
   - n > log length: keep it aside, send `SYNC_REQUEST(fromIndex = length)` to the sender.
   - n < log length: an `Out` from the host replaces a move at the same index (rollback by replay); otherwise ignore.
 - **`STATUS(length, hash)`** from the host: if behind, `SYNC_REQUEST` to the host. If ahead, only the author of the
-  first entry the host lacks answers with `LOG` (one reply, no channel flood).
-- **Host duties** (host = START sender while present, else lowest address among remaining players):
+  first entry the host lacks answers with `LOG` (one reply, no channel flood). The reply is a reliable broadcast,
+  so every phone that missed the same entry catches up at once (`LOG` only ever extends a log).
+- **Host duties** (host = the first seat whose phone is still in the session; the START sender takes seat 0, so it
+  is host while present; a player a phone has never seen in its member list counts as present):
   `STATUS` after 20 s without progress, then every 20 s; `Out` for the current player once they are gone from
   `session.members`.
 - **Link status** for the UI: `Idle`, `Sending(progress)`, `WaitingFor(name)`, `Resyncing`, `Lost`.
@@ -172,7 +174,10 @@ class NetGame(session: Session, scope: CoroutineScope, clock: Clock) : GameContr
 ### 7.3 Fairness and limits
 
 Hands are derived from the seed on every phone and only hidden by the UI; a modified app could read them. This is
-stated in How to play and in the README. Players are capped at 4 over sound to keep a round of moves under about 25 s.
+stated in How to play and in the README. `NetGame` supports up to 4 players, but the app caps tables at 3
+(ROADMAP checkpoint after phase 4, cut item 6): `NetGameTest` measured 10.2 s per move at 4 players and 5 % loss
+(6.9 s at 3), above the 10 s threshold. Each move is one data frame plus one ACK slot per recipient (about 1.2 s
+each), so the cost grows with every extra phone.
 
 ## 8. UI (`check-games/ui`)
 

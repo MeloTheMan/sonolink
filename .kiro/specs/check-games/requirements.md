@@ -23,7 +23,7 @@ listed variants.
 - **CHECK**: the announcement a player must make when a move leaves them with exactly one card.
 - **Move log**: the ordered list of moves since the start; with the seed, variants and player order it determines
   the whole game state on every device.
-- **Host**: the player who created the game; if the host leaves, the remaining player with the lowest address.
+- **Host**: the player who created the game (seat 0); if the host leaves, the remaining player with the lowest seat.
 
 ## Requirements
 
@@ -112,8 +112,8 @@ other phones.
 **User story:** As a group of friends, I want to play one game across our phones by sound, so that each phone shows
 the same table.
 
-1. THE host SHALL create a game (a SonoLink session with app tag `0x20`, capacity 4); other phones SHALL see it in a
-   list of nearby games and join it.
+1. THE host SHALL create a game (a SonoLink session with app tag `0x20`, capacity 3 in the app; the engine
+   supports 4, see design §7.3); other phones SHALL see it in a list of nearby games and join it.
 2. WHEN the host starts the game with 2 to 4 players THE host SHALL close the session to new members and broadcast
    a `START` message with the seed, the variants and the player order.
 3. WHEN it is a player's turn THE player's phone SHALL broadcast a `PLAY` message with the move, the new log length
@@ -124,7 +124,7 @@ the same table.
    hash), at most every 20 s, so that a phone that missed the last move asks for it.
 6. IF the player whose turn it is has left the session (timeout or leave) THEN THE host SHALL broadcast an `OUT`
    message that removes that player, puts their cards at the bottom of the draw pile and passes the turn.
-7. WHEN the host leaves THE remaining player with the lowest address SHALL take over the host duties.
+7. WHEN the host leaves THE remaining player with the lowest seat SHALL take over the host duties.
 8. WHEN every message is delivered THE game state SHALL be identical on all phones after each move.
 9. WHEN complete games of 2, 3 and 4 players are run over the frame-level simulated medium with 5 % loss THE final
    state SHALL be identical on all phones.

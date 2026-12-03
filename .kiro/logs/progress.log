@@ -9,3 +9,7 @@
 2026-12-03T04:10:11+0100 sonolink-sdk 12/18, check-games 7/11, sonoclip 1/7 | next: S13. Public API facade | device feedback open: 0
 2026-12-03T04:13:12+0100 sonolink-sdk 13/18, check-games 7/11, sonoclip 1/7 | next: S16. Waveform end-to-end test | device feedback open: 0
 2026-12-03T04:22:44+0100 sonolink-sdk 14/18, check-games 7/11, sonoclip 1/7 | next: S14. Android audio layer and factory | device feedback open: 0
+2026-12-03T04:57:06+0100 sonolink-sdk 15/18, check-games 7/11, sonoclip 1/7 | next: C8. Multiplayer messages | device feedback open: 0
+2026-12-03T04:58:54+0100 sonolink-sdk 15/18, check-games 8/11, sonoclip 1/7 | next: C9. Replicated multiplayer game | device feedback open: 0
+2026-12-03T05:10:06+0100 sonolink-sdk 15/18, check-games 9/11, sonoclip 1/7 | next: C10. Multiplayer UI | device feedback open: 0
+2026-12-03T05:39:24+0100 sonolink-sdk 15/18, check-games 10/11, sonoclip 1/7 | next: K2. Clip message codec | device feedback open: 0

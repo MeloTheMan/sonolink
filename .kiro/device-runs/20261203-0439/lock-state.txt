@@ -1,0 +1,5 @@
+  mCurrentFocus=Window{a57e5f0 u0 NotificationShade}
+    isKeyguardShowing=true
+Trust manager state:
+ User "Propietario" (id=0, flags=0xc13) (current): trusted=0, trustManaged=0, deviceLocked=1, strongAuthRequired=0x0
+   Enabled agents:

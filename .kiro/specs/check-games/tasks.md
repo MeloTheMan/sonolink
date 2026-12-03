@@ -60,13 +60,23 @@ ticked. Estimates are agent hours.
   - Note: Home shows only Practice for now; Host, Join, How to play and Settings are added by C10 and C11.
     Smoke-checked on the Galaxy A21s (release APK): deal, select, play, bots, winner dialog, Play again, Back.
 
-- [ ] C8. Multiplayer messages (0.2 h)
+- [x] C8. Multiplayer messages (0.2 h)
+  - Note: codecs in `NetCodec`; trailing bytes are rejected too. A single-card `Entry` is 8 + 1 = 9 bytes.
   - `net`: `NetMessage` sealed interface (`Start`, `Entry`, `SyncRequest`, `Log`, `Status`) with codecs.
   - Tests `NetMessagesTest` (round trips, truncated or unknown input → null, sizes: a single-card `Entry` ≤ 9 bytes).
   - Done when: `:check-engine:test` passes.
   - _Requirements: C-R7.2–7.5_
 
-- [ ] C9. Replicated multiplayer game (1.0 h)
+- [x] C9. Replicated multiplayer game (1.0 h)
+  - Note: host = first seat still in the session (seat 0 = START sender) instead of the lowest address, so a
+    `START` forwarded on a `needStart` request cannot change the host. The author's answer to `STATUS` is a
+    reliable broadcast of `LOG`. Entries of a game whose `START` was missed are kept and trigger
+    `SYNC_REQUEST(needStart)`. Design §7.2 updated. `NetGame.start/playAgain` take/return values instead of
+    throwing; `NetGame` also takes a seeded `Random` (game id and seed) and has `sessionLost()` for the app.
+  - Measured (`NetGameTest`, 5 % loss, bots think 0.5 s): 2 players 5.3 s, 3 players 6.9 s, 4 players 10.2 s per
+    move (seeds 402–410 at 4 players: 8.2–12.5 s). Above 10 s at 4 players, so the ROADMAP checkpoint applies:
+    the app caps tables at 3 (cut item 6, size only; host hand-over is implemented and tested, so it stays).
+    The engine keeps 4 players and its 4-player test. Whole class runs in about 4 s wall time.
   - `net`: `NetGame` actor (lobby, start, local and remote entries, validation of sender and legality, hash check,
     pending future entries, `SyncRequest`/`Log`, host `Status` and `Out`, host hand-over, `playAgain`,
     `LinkStatus`).
@@ -77,7 +87,11 @@ ticked. Estimates are agent hours.
   - Done when: `:check-engine:test` passes.
   - _Requirements: C-R7.1–7.9_
 
-- [ ] C10. Multiplayer UI (0.9 h)
+- [x] C10. Multiplayer UI (0.9 h)
+  - Note: tables are capped at 3 phones (`LobbyPresenter.MAX_TABLE_PLAYERS`, see C9). `MultiplayerManager`
+    (pure Kotlin) owns the link: created on first Host/Join after the permission, stopped on Home, rebuilt after
+    a settings change (`SonoLinkAndroid.dispose` added for that). Settings screen holds name and profile only;
+    variants come with C11. Guests see the winner dialog without "Play again"; the host's new `START` replaces it.
   - `multiplayer`: `SonoLinkAndroid.create` on first use (after permission), HostLobby (player list, Start when
     2–4), JoinList (discovered games with player counts, join with progress and failure reasons), Table reuse with
     link status, leave confirmation, media volume hint, permission denial card.

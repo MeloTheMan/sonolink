@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
@@ -22,11 +24,20 @@ import dev.sonolink.check.cards.Suit
 import dev.sonolink.checkgames.practice.PracticeController
 import dev.sonolink.checkgames.ui.components.PlayingCard
 
-/** Home screen: the entry points of the app. */
+/** Entry points of the Home screen. */
+data class HomeActions(
+    val onPractice: () -> Unit,
+    val onHost: () -> Unit,
+    val onJoin: () -> Unit,
+    val onSettings: () -> Unit,
+    val onRetryPermission: () -> Unit,
+)
+
+/** Home screen: the entry points of the app; [permissionText] explains a refused microphone permission. */
 @Composable
-fun HomeScreen(onPractice: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(actions: HomeActions, playerName: String, permissionText: String?, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.fillMaxSize().padding(24.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -42,9 +53,30 @@ fun HomeScreen(onPractice: () -> Unit, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(top = 8.dp),
         )
+        Text(
+            "Playing as $playerName",
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp),
+        )
         Spacer(Modifier.height(32.dp))
-        Button(onClick = onPractice, modifier = Modifier.widthIn(min = 240.dp)) {
+        Button(onClick = actions.onPractice, modifier = Modifier.widthIn(min = 240.dp)) {
             Text("Practice against bots")
+        }
+        Button(onClick = actions.onHost, modifier = Modifier.widthIn(min = 240.dp).padding(top = 8.dp)) {
+            Text("Host a game")
+        }
+        Button(onClick = actions.onJoin, modifier = Modifier.widthIn(min = 240.dp).padding(top = 8.dp)) {
+            Text("Join a game")
+        }
+        FilledTonalButton(
+            onClick = actions.onSettings,
+            modifier = Modifier.widthIn(min = 240.dp).padding(top = 8.dp),
+        ) {
+            Text("Settings")
+        }
+        permissionText?.let {
+            Spacer(Modifier.height(24.dp))
+            PermissionCard(it, actions.onRetryPermission)
         }
     }
 }
