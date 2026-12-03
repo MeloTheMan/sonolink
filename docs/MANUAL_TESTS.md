@@ -4,6 +4,26 @@ The JVM test suite covers the modem, the protocol and both apps' logic on a simu
 what only a real phone shows: the microphone, the speaker, the permission flow and the Android lifecycle.
 Results of the runs on the test phone (Samsung Galaxy A21s, Android 12) are in `.kiro/specs/DEVICE_FEEDBACK.md`.
 
+## Two-device run, 2026-12-03
+
+The two-device checks below were first run on 2026-12-03 (21:31 to 22:19 CET) with the phase 7 release APKs on a
+Galaxy A21s (Android 12) and a Lenovo Tab M8 TB-8505X (Android 10), Audible profile, 30 cm to 1 m apart, media
+volume 15 of 15. Details and timings: `.kiro/specs/DEVICE_FEEDBACK.md`, run "first two-device run".
+
+| Check | Result on 2026-12-03 |
+|---|---|
+| C6, C7 | PASS: table found in under 10 s, join about 10 s, deal reaches the guest in about 15 s, identical tables |
+| C8 | PASS: about 30 moves, single moves 2 to 8 s (typically 3 to 4 s), doubles about 9 s; 7, Joker, Jack command, Ace skip, CHECK badge and winner dialog agree on both devices |
+| C9, C10 | Not run |
+| K2 | Not run as written (both devices used a group code, see K9) |
+| K3 | PASS both ways: received about 9 s after the tap, receiver clipboard replaced |
+| K9 | PASS with two devices: private group with the lock icon on both; the "C stays apart" part not run |
+| K10 | Partial: plain texts shared both ways in the coded group; sensitive text and the phone without code not run |
+| K11 | Partial: with "Share every copy" on, a copy made inside SonoClip reached B in 11 s; copy in another app and "returning again sends nothing" not run |
+| K12 | Not run |
+
+Open item from this run: DF-4 (the "about 4 s" estimate is shorter than the 9 s seen on the receiver).
+
 ## Setup
 
 - Build: `.\gradlew.bat assembleRelease`, then install

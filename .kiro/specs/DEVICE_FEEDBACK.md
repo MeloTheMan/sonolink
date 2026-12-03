@@ -1,5 +1,71 @@
 # Device feedback
 
+## Run 2026-12-03 20:31 UTC (21:31 to 22:19 CET): first two-device run, Galaxy A21s + Lenovo Tab M8, both apps
+Run by the owner, with Claude Code driving the UIs over adb (uiautomator taps); the owner played the end of the game by
+hand. Release APKs built 2026-12-03 13:23 local (phase 7). Devices: phone A = Samsung Galaxy A21s (Android 12), tablet B =
+Lenovo Tab M8 TB-8505X (Android 10). Media volume 15 of 15 on the speaker on both, 30 cm to 1 m apart, profile
+`AUDIBLE_ROBUST` on both (ultrasonic had been checked on one phone in the earlier runs). Run folder:
+`.kiro/device-runs/20261203-2131-two-devices/` (cg-check-badge-phoneA.png, cg-settings-audible-tabletB.png,
+cg-win-phoneA.png, cg-win-tabletB.png). Timings below were read from the screens and logcat by the owner.
+
+No crash of `dev.sonolink.*` on either device. The crash buffers hold about 45 "UiAutomationService already registered"
+crashes of the uiautomator tool itself (overlapping dumps), unrelated to the apps.
+
+### Check Games (A hosts, B joins), default house rules, 5 cards
+
+| Check | Result | Evidence |
+|---|---|---|
+| C6 B lists "Player574's table" in under 10 s; Join succeeds in about 10 s; both show "2 / 3 players" | PASS | owner notes |
+| C7 Start: the deal reaches B in about 15 s; both screens identical (draw pile 43, top card Q of spades) | PASS | owner notes |
+| C8a Single plays and draws reach the other device in 2 to 8 s (typically 3 to 4 s); doubles (4h+4d, 4c+4s, 5s+5h) in about 9 s | PASS | owner notes |
+| C8b 7 of spades: the other side shows "+2" and "stack, block or draw 2" (5 s). Joker: "stack, block or draw 4" | PASS | owner notes |
+| C8c Jack of spades blocks the +2 and commands hearts; B shows "Commanded" (3 s) | PASS | owner notes |
+| C8d Ace skips: A-h then A-d, the player keeps the turn, both screens agree | PASS | owner notes |
+| C8e CHECK announced on either side shows the "CHECK!" badge on the other device | PASS | cg-check-badge-phoneA.png |
+| C8f Win: A "You win! Your hand is empty. Well played!", B "Player574 wins / Better luck next round." about 4 s later | PASS | cg-win-phoneA.png, cg-win-tabletB.png |
+| C8g Game state identical on both devices for the whole game (about 30 moves) | PASS | owner notes, screenshots |
+| D8 Two-phone multiplayer (NOT RUN in every earlier run) | PASS, now covered by C6 to C8 | |
+| C9 Guest in the background during a game, catch-up | NOT RUN | |
+| C10 Host leaves during the game | NOT RUN | |
+
+### SonoClip (same 6-character group code on both, Audible)
+
+| Check | Result | Evidence |
+|---|---|---|
+| K9 Private encrypted group forms on its own: A "In a private group with <B>", B "In a private group with <A>", lock icon on both | PASS (two devices; the "third phone without code stays apart" part not run) | owner notes |
+| K3/K10a A to B, Share clipboard with "bonsoir": A shows "Sending to 1 phone, about 4 s"; B lists it under Received after 9 s; B's system clipboard replaced (pasting gives "bonsoir"). A logcat: `tx` len=36, airtime 1661 ms, ACK (`rx` len=16) about 3 s later | PASS | owner notes, logcat on A |
+| K3/K10b B to A with "merci": received on A after 9 s; A's clipboard replaced (keyboard clipboard suggestion shows "merci") | PASS | owner notes |
+| K10 sensitive text in the coded group, phone without code receives nothing | NOT RUN (no sensitive text, no third device) | |
+| K11 "Share every copy" on A: Save rejoins the group in 7 s; copying "demain" inside the app sends it automatically, received on B after 11 s. Option turned off again afterwards | PASS (partial: the copy was made inside SonoClip, not in another app; "returning again sends nothing" not checked) | owner notes |
+| K12 Copy on a history entry with "Share every copy" on sends nothing | NOT RUN | |
+| D8 Two-phone clip transfer (NOT RUN in every earlier run) | PASS, now covered by K3, K9, K10a/b, K11 | |
+| Noise: about 5 `rx sync peak with header CRC failure` in 25 min on A, all rejected, no effect on delivery | PASS | logcat on A |
+
+Counts: Check Games 10 PASS, 2 NOT RUN (C9, C10). SonoClip 6 PASS (K9 and K11 partial), 2 NOT RUN (K10 sensitive/third
+phone, K12).
+
+Other observations (no item):
+- Only the host gets "Play again" on the end dialog; the guest has only "Home". This is by design: the `NetGame` API in
+  `check-games/design.md` declares `playAgain()` as host only, and the C10 note in `check-games/tasks.md` says "Guests see the winner dialog
+  without 'Play again'; the host's new `START` replaces it." Not checked in this run: that a guest still on the end dialog
+  is pulled into the new game when the host taps Play again. A line such as "Waiting for the host to start again" on the
+  guest dialog would make the design visible; not filed as an item.
+- The header CRC failure rate (about 1 per 5 min with Audible, two devices beaconing) matches the idle rate seen on one
+  phone in the 07:14 and 12:47 runs. No lost frame was traced to it.
+
+### Open items
+- [ ] DF-4 (sonoclip, minor) The send-time estimate is optimistic. A shows "Sending to 1 phone, about 4 s" for a 7-character
+  text, but B shows the text about 9 s after the tap (9 s for "bonsoir" and "merci", 11 s for "demain" with Share every
+  copy). The frame itself is 1661 ms of airtime (len=36) and the ACK arrives about 3 s after the send on A; the rest is
+  channel access, ACK and UI. The estimate should include channel access and the ACK round trip, or the text should say
+  "about 4 to 10 s". Repro: two phones, same code, Audible, share a short text, time the receiver. Evidence: owner notes,
+  logcat on A.
+- DF-5 not filed: "Play again" only on the host is the intended design (see observations above).
+
+Verification of earlier items: DF-1, DF-2 and DF-3 stay closed; nothing in this run contradicts them. The D8 / K9 to K12
+NOT RUN rows of the 07:14, 10:01 and 12:47 runs are covered by this run as listed above (K10 sensitive part and K12
+still open as checks, not as defects).
+
 ## Run 2026-12-03 12:47 UTC: Galaxy A21s, Android 12, SonoClip release APK (phase 7: group code, "Share every copy")
 Check Games not tested (not changed in a user-visible way). Phone unlocked, installed with `-r -g` from
 `sonoclip/build/outputs/apk/release/sonoclip-release.apk` (1,317,783 bytes, versionName 1.0, copy in the run folder). The file's
