@@ -153,7 +153,7 @@ public interface Radio {
 | `BEACON` | 1 | no | no | appTag(1) flags(1: open, protected) members(1) capacity(1) ageSec(2) keyTag(2) nameLen(1) name(≤16 UTF-8) |
 | `JOIN_REQUEST` | 2 | no (retried) | yes | nameLen(1) name(≤16) |
 | `JOIN_REJECT` | 3 | no | no | reason(1): 1 FULL, 2 CLOSED |
-| `MEMBERS` | 4 | yes | yes | version(2) count(1) then per member: address(2) nameLen(1) name — in join order |
+| `MEMBERS` | 4 | yes | yes | version(2) flags(1: open) capacity(1) count(1) then per member: address(2) nameLen(1) name — in join order |
 | `HEARTBEAT` | 5 | no | yes | membersVersion(2) membersHash(2) |
 | `LEAVE` | 6 | no (sent twice) | yes | empty |
 | `DATA` | 7 | yes | yes | app message fragment (section 7) |
@@ -161,16 +161,25 @@ public interface Radio {
 
 ## 6. Channel access (`ChannelAccess`)
 
-One transmitter coroutine owns the radio. Requests carry a priority:
+One transmission at a time (a mutex in `ChannelAccess`). Requests carry a priority:
 
 | Priority | Rule |
 |---|---|
 | `RESPONSE` (ACK) | Transmit at the requested instant; if the channel is busy, wait up to 300 ms for idle, else drop. |
 | `BURST` (2nd and later fragment of a burst) | Transmit 60 ms after the previous frame, no carrier sense. |
-| `NORMAL` | Wait for `idle ≥ difs (180 ms)` and no reservation, then count down `backoff ∈ [0, cw)` slots of 60 ms, freezing while busy or reserved; then transmit. |
+| `NORMAL` | Wait for `idle ≥ difs (180 ms)` (own transmissions count as activity) and no reservation, then count down `backoff ∈ [0, cw)` slots of 150 ms, freezing while busy or reserved; each time the countdown is interrupted it resumes after a new DIFS with `[0, 2·cwMin)` extra slots, and a frame that had to defer to another device before counting gets the same extra slots; then transmit. |
 
 - `cw` starts at 4 slots, doubles on each failed round (no complete ACK set), capped at 32, reset on success.
-- `reserve(untilMs)` is called by the transport for every heard frame with `ackSlots > 0`.
+- `reserve(untilMs)` is called by the transport for every heard frame with `ackSlots > 0`. `hold(untilMs)` blocks
+  the device's own NORMAL frames while it waits for its own ACKs (released early once every ACK is in).
+- Why a 150 ms slot: a frame becomes audible to the others only after the audio latency plus detection delay
+  (120 ms in the frame simulator), so two nodes whose countdowns end less than that apart collide; the slot must be
+  longer than this delay. Why the extra slots on resume: nodes deferred by the same frame keep their difference
+  of counters, and two equal counters collide for sure. Measured on `SimulatedFrameMedium` (3 saturated nodes ×
+  10 frames, 40 seeds): plain freeze with cw 4 gives 51 % collision-free frames, cw 32 gives 91 % but 2.3 s of
+  mean backoff, freeze + extra slots with cw 4 gives 97 %. The extra slots are bounded by `cwMin`, not `cw`:
+  scaled with a doubled window they added up to 9.6 s per interruption, and a member-list send to one silent
+  recipient took 139 s.
 
 ## 7. Transport
 
@@ -186,21 +195,27 @@ Maximum message size 4,096 bytes (74 fragments). The whole payload is sealed whe
 
 - One send at a time per device (a `Mutex`), ACK handling runs concurrently.
 - Fragments are processed in windows of 8 consecutive indices. For each window, up to `maxRounds` (6) rounds:
-  1. Send, as one burst, every fragment of the window that at least one remaining recipient misses. The last frame
-     has `ACK_REQUEST`, `ackSlots = n` and lists the `n` recipients that still miss something in this window.
-  2. Wait `latencyMargin (500 ms) + n · ackSlotMs` after the burst, where `ackSlotMs = airtime(ACK) + 350 ms`.
-  3. Merge the ACK bitmaps. A round with no ACK at all is followed by a **probe** round that sends only the last
-     missing fragment, to collect bitmaps cheaply.
+  1. Send, as one burst, the fragments of the window: in the first round every fragment; in later rounds the
+     fragments that a recipient whose bitmap is known (it answered at least once in this window) still misses.
+     When only recipients without a known bitmap remain, send a **probe**: only the last missing fragment, to
+     collect bitmaps cheaply instead of resending the whole window. The last frame has `ACK_REQUEST`,
+     `ackSlots = n` and lists the `n` recipients that still miss something in this window.
+  2. Wait up to `latencyMargin (500 ms) + n · ackSlotMs` after the burst, where `ackSlotMs = airtime(ACK) + 350 ms`;
+     stop waiting as soon as all `n` ACKs are in. The device holds its own NORMAL frames during the wait.
+  3. Merge the ACK bitmaps.
 - After `maxRounds`, recipients still missing fragments of the window are marked failed and dropped from later
   windows. The result is `DeliveryReport(delivered: Set<Address>, failed: Set<Address>)`.
 - Progress = fragments confirmed by every remaining recipient / fragCount, reported after each round.
 - Cancellation (coroutine cancel) stops after the current frame; the report is not produced.
-- `estimateMs(bytes, recipients)` = Σ windows (difs + mean backoff + Σ airtime + gaps + margin + n · ackSlot),
-  × 1.15 for expected repairs.
+- `estimateMs(bytes, recipients)` = Σ windows (difs + mean backoff + Σ (airtime + 100 ms latency) + gaps +
+  sifs + n · ackSlot − ackGuard + 100 ms), × 1.15 for expected repairs (the last term is when the last ACK is in).
 
 ### 7.3 Receiving
 
 - Reassembly keyed by (session, source, sequence); fragments stored by index; delivered when complete, in order.
+  Expiry is checked when a fragment arrives (no timer), which bounds memory by the traffic actually heard.
+- `DATA` from a source not (yet) in the local member list is still delivered (sender name `"?"`): a new member's
+  first message can arrive before its `MEMBERS` update.
 - A completed key goes into an LRU set of 256 entries; duplicates are re-acknowledged with a full bitmap and not
   delivered again. Incomplete entries expire after 60 s without a new fragment.
 - On a frame with `ACK_REQUEST` that lists this device at rank `r`: send `ACK` at
@@ -217,15 +232,19 @@ Maximum message size 4,096 bytes (74 fragments). The whole payload is sealed whe
   same rule from its own list.
 - **Discovery**: beacons of the configured app tag update `discoveredSessions` (expiry 35 s). Always on while the
   link runs, including while in a session.
-- **Join**: `JOIN_REQUEST` to the advertiser (sealed if protected), retried every 4 s, 3 retries. The advertiser
-  checks capacity and open flag, appends the joiner, increments the members version and sends `MEMBERS` reliably to
+- **Join**: `JOIN_REQUEST` to the advertiser of the latest beacon heard (sealed if protected), retried every 4 s,
+  3 retries; the wait is extended while `MEMBERS` fragments of that session are on the air. The member the request
+  is addressed to (normally the advertiser; any member answers, because the joiner's beacon may predate an
+  advertiser change) checks capacity and open flag, appends the joiner, increments the members version and sends `MEMBERS` reliably to
   all members including the joiner. The joiner is in when it receives `MEMBERS` that contain its address.
   Result: `JoinResult.Joined(session)` or `JoinResult.Failed(reason: TIMEOUT | FULL | CLOSED | WRONG_PASSPHRASE)`.
   `WRONG_PASSPHRASE` is returned without any transmission when the beacon key tag does not match the local key.
 - **Members**: a list in join order with a version. A received `MEMBERS` with a higher version (or equal version
   and different hash, from the advertiser) replaces the local list. Members hash = CRC-16 of the encoded list.
 - **Heartbeat**: when the device has sent nothing for 20 s (± 3 s), send `HEARTBEAT(version, hash)`. If the
-  advertiser hears a different hash or a lower version, it resends `MEMBERS` (at most once per 10 s).
+  advertiser hears a different hash, a lower version, or a heartbeat from a device that is not in its list, it
+  resends `MEMBERS` (at most once per 10 s); a device that is not in that list then emits `SessionLost(REMOVED)`.
+  This also resolves the rare race where two members admit two joiners at the same version.
 - **Liveness**: any packet of the session from a member refreshes its `lastHeard`. After 60 s of silence the member
   is removed locally (`MemberLeft(TIMEOUT)`); the advertiser also sends the new `MEMBERS`. A device that receives a
   newer `MEMBERS` without its own address emits `SessionLost(REMOVED)`.

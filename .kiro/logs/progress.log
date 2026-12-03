@@ -2,3 +2,10 @@
 2026-12-03T02:55:05+0100 sonolink-sdk 1/18, check-games 7/11, sonoclip 1/7 | next: S2. DSP primitives | device feedback open: 0
 2026-12-03T03:07:42+0100 sonolink-sdk 2/18, check-games 7/11, sonoclip 1/7 | next: S4. Profiles and frame modulator | device feedback open: 0
 2026-12-03T03:13:17+0100 sonolink-sdk 5/18, check-games 7/11, sonoclip 1/7 | next: S6. Streaming receiver and channel activity | device feedback open: 0
+2026-12-03T03:44:14+0100 sonolink-sdk 8/18, check-games 7/11, sonoclip 1/7 | next: S9. Frame-level simulated medium | device feedback open: 0
+2026-12-03T03:47:59+0100 sonolink-sdk 9/18, check-games 7/11, sonoclip 1/7 | next: S10. Channel access | device feedback open: 0
+2026-12-03T03:53:59+0100 sonolink-sdk 10/18, check-games 7/11, sonoclip 1/7 | next: S11. Reliable transport | device feedback open: 0
+2026-12-03T04:00:33+0100 sonolink-sdk 11/18, check-games 7/11, sonoclip 1/7 | next: S12. Discovery and sessions | device feedback open: 0
+2026-12-03T04:10:11+0100 sonolink-sdk 12/18, check-games 7/11, sonoclip 1/7 | next: S13. Public API facade | device feedback open: 0
+2026-12-03T04:13:12+0100 sonolink-sdk 13/18, check-games 7/11, sonoclip 1/7 | next: S16. Waveform end-to-end test | device feedback open: 0
+2026-12-03T04:22:44+0100 sonolink-sdk 14/18, check-games 7/11, sonoclip 1/7 | next: S14. Android audio layer and factory | device feedback open: 0

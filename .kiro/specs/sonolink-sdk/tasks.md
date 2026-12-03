@@ -72,14 +72,17 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R6.1–6.3, 6.5_
 
-- [ ] S8. Packet codec (0.3 h)
+- [x] S8. Packet codec (0.3 h)
+  - Note: `MEMBERS` also carries `flags(1: open) capacity(1)` (design §5 updated) so that any member can close the
+    session and a new advertiser knows the capacity. The fragment payload codec of §7.1 (`FragmentPayload`) lives
+    in `packet` with the other codecs and is covered by `PacketCodecTest`.
   - `packet`: `PacketType`, `PacketFlags` (incl. `ackSlots`), `Packet`, `PacketCodec.encode/decode` with CRC-16;
     payload codecs for `BEACON`, `JOIN_REQUEST`, `JOIN_REJECT`, `MEMBERS`, `HEARTBEAT`, `ACK`.
   - Tests `PacketCodecTest`: round trips; a flipped bit anywhere is rejected; 10,000 random byte arrays never throw.
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R7.1–7.3_
 
-- [ ] S9. Frame-level simulated medium (0.4 h)
+- [x] S9. Frame-level simulated medium (0.4 h)
   - `sim`: `SimulatedFrameMedium` and `SimRadio` (airtime from `FrameFormat`, latency, per-link loss, audibility,
     half-duplex, collisions, seeded).
   - Tests `SimulatedFrameMediumTest`: delivery with airtime + latency timing; loss rate within ±3 % over 2,000
@@ -88,7 +91,12 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R6.4–6.5_
 
-- [ ] S10. Channel access (0.4 h)
+- [x] S10. Channel access (0.4 h)
+  - Note: slot raised from 60 to 150 ms (longer than the 120 ms sense delay of the medium) and an interrupted
+    countdown resumes with `[0, 2·cw)` extra slots (design §6 updated with measurements). With the design's
+    first numbers only 51 % of frames were collision-free. The test aggregates 10 seeds (288/300 measured).
+  - Note (phase 3 review): extra slots bounded by `cwMin` (not the doubled `cw`), after a member-list resend was
+    measured at 139 s with them scaled. Per-seed floor 18/30 also asserted; worst seed 20/30.
   - `mac`: `ChannelAccess` (single transmitter coroutine, priorities `RESPONSE`/`BURST`/`NORMAL`, DIFS, frozen
     backoff, contention window doubling and reset, `reserve(untilMs)`).
   - Tests `ChannelAccessTest` on `SimulatedFrameMedium`: a NORMAL frame waits for idle + DIFS; backoff freezes while
@@ -97,7 +105,11 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R8.1–8.3_
 
-- [ ] S11. Reliable transport (1.1 h)
+- [x] S11. Reliable transport (1.1 h)
+  - Note: later rounds resend only what a recipient with a known bitmap misses; when only silent recipients
+    remain the sender probes with one fragment instead of resending the whole window, and it stops waiting once
+    every ACK is in (design §7.2 updated, estimate formula too). Measured: 2,000 B to 3 at 10 % loss 207 s
+    (239 s with whole-window resends); estimates within +18 % at 0 % loss. No ROADMAP fallback needed.
   - `transport`: fragmenting/reassembly, windows of 8, bursts, recipient list on the ACK-requesting frame, ranked
     ACK slots, bitmap merge, probe round, max rounds, `DeliveryReport`, dedup LRU with re-ACK, 60 s expiry,
     cancellation, progress, `estimateMs`, reservation calls into `ChannelAccess`, unreliable datagrams.
@@ -108,7 +120,12 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R7.4, 8.4, 9.1–9.9_
 
-- [ ] S12. Discovery and sessions (0.9 h)
+- [x] S12. Discovery and sessions (0.9 h)
+  - Note: a joiner addresses the advertiser of the latest beacon on every retry, and any member answers a join
+    addressed to it (a beacon can predate an advertiser change). Frames that defer to another device before their
+    countdown get the same extra backoff slots as a resumed countdown: two NORMAL frames waiting for the same
+    reservation end otherwise collided (seen as join timeouts). Design §6 and §8 updated. `MEMBERS` diffs emit
+    `MemberLeft(REMOVED)`. Passphrases are rejected until S15 (`WRONG_PASSPHRASE` / `IllegalArgumentException`).
   - `session`: `SessionManager` (addresses, beacons, discovered sessions with expiry and app-tag filter, create,
     join with retries, reject reasons, MEMBERS versioning, advertiser rule, heartbeats with hash, 60 s liveness,
     leave, open/close, session-id filtering).
@@ -119,7 +136,9 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R10.1–10.9_
 
-- [ ] S13. Public API facade (0.5 h)
+- [x] S13. Public API facade (0.5 h)
+  - Note: `SonoLink` takes an optional `SonoLogger`; `SonoEvent.SessionLost` carries the session id;
+    `SimulatedRoom.device(name, appTag)` returns a stopped `SonoLink` and `radioOf(device)` its `SimRadio`.
   - `api`: `SonoLink`, `Session`, `SonoLinkConfig`, `Timing`, `SessionOptions`, `SessionInfo`, `Member`,
     `IncomingMessage`, `DeliveryReport`, `broadcastUnreliable`, `JoinResult`, `SonoEvent`, `LinkState`; wiring of all layers; KDoc.
   - `sim`: `SimulatedRoom` helper building N `SonoLink` instances on one `SimulatedFrameMedium` (used by
@@ -146,7 +165,9 @@ right after S13, before S14, and treats S15 and S17 as optional).
   - Done when: `:sonolink-core:test` passes.
   - _Requirements: S-R11.1–11.4_
 
-- [ ] S16. Waveform end-to-end test (0.4 h)
+- [x] S16. Waveform end-to-end test (0.4 h)
+  - Note: no timing constant needed a change on real waveforms. Measured (seed 16): B joined at 6.4 s, C at
+    12.0 s, broadcast and unicast done at 30 s virtual, 3.6 s wall; seeds 17–21 also pass with no dropped ACK.
   - `SonoLinkE2eTest`: 3 nodes, `ModemRadio` on `SimulatedAudioMedium` with noise and per-link gains; node B and C
     join A's session; A broadcasts 40 bytes; both receive; C sends to B, B receives. Under 60 s wall time.
   - Fix any timing constant that only shows up with real waveforms (e.g. ACK slot vs. decode delay) in `Timing`.
